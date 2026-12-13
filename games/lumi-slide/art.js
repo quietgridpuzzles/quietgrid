@@ -10,16 +10,20 @@
     cx.save(); cx.translate(x, y); cx.scale(sq[0], sq[1]);
     // soft shadow
     cx.fillStyle = 'rgba(60,30,40,.28)'; cx.beginPath(); cx.ellipse(0, r * 0.92, r * 0.8, r * 0.2, 0, 0, TAU); cx.fill();
-    // flame tuft
+    // flame hair: three licking tongues
     var fl = Math.sin(t * 9) * 0.08 + Math.sin(t * 13.7) * 0.05;
-    cx.save(); cx.translate(r * 0.05, -r * 0.78); cx.rotate(-0.25 + fl - look[0] * 0.25);
-    var fg = cx.createLinearGradient(0, -r * 0.75, 0, r * 0.2); fg.addColorStop(0, '#fff1a8'); fg.addColorStop(0.5, '#ffb43d'); fg.addColorStop(1, '#ff7a2f');
-    cx.fillStyle = fg; cx.beginPath(); cx.moveTo(0, -r * (0.7 + fl)); cx.bezierCurveTo(r * 0.42, -r * 0.25, r * 0.38, r * 0.2, 0, r * 0.22);
-    cx.bezierCurveTo(-r * 0.38, r * 0.2, -r * 0.3, -r * 0.2, 0, -r * (0.7 + fl)); cx.fill();
-    cx.restore();
+    [[-0.38, 0.95, -0.55], [0.02, 1.35, -0.1], [0.4, 1.0, 0.45]].forEach(function (f, i) {
+      var w2 = Math.sin(t * (8 + i * 3) + i) * 0.07;
+      cx.save(); cx.translate(r * f[0], -r * 0.55); cx.rotate(f[2] + fl + w2 - look[0] * 0.25);
+      var fg = cx.createLinearGradient(0, -r * f[1], 0, r * 0.25); fg.addColorStop(0, '#fff3b0'); fg.addColorStop(0.45, '#ffb032'); fg.addColorStop(1, '#ff6a1f');
+      cx.fillStyle = fg; cx.beginPath(); cx.moveTo(0, -r * (f[1] + w2));
+      cx.bezierCurveTo(r * 0.46, -r * f[1] * 0.35, r * 0.4, r * 0.2, 0, r * 0.3);
+      cx.bezierCurveTo(-r * 0.4, r * 0.2, -r * 0.36, -r * f[1] * 0.3, 0, -r * (f[1] + w2)); cx.fill();
+      cx.restore();
+    });
     // body
     var b = cx.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.05, 0, 0, r * 1.05);
-    b.addColorStop(0, '#fff8de'); b.addColorStop(0.45, '#ffd27a'); b.addColorStop(0.85, '#ff9a45'); b.addColorStop(1, '#f27a35');
+    b.addColorStop(0, '#fffbe0'); b.addColorStop(0.4, '#ffd45a'); b.addColorStop(0.8, '#ffa22e'); b.addColorStop(1, '#f07a1c');
     cx.fillStyle = b; cx.beginPath(); cx.arc(0, 0, r, 0, TAU); cx.fill();
     cx.strokeStyle = '#b8521e'; cx.lineWidth = Math.max(1.5, r * 0.075); cx.stroke();
     // rim light (cool, from the ice)
@@ -70,14 +74,14 @@
       // snow cap
       cx.fillStyle = '#fbfdff'; cx.beginPath();
       cx.moveTo(px - w * 0.78, py - h * 0.42);
-      cx.bezierCurveTo(px - w * 0.5, py - h * 1.02, px + w * 0.55, py - h * 1.05, px + w * 0.8, py - h * 0.4);
-      cx.quadraticCurveTo(px + w * 0.55, py - h * 0.3, px + w * 0.35, py - h * 0.42);
-      cx.quadraticCurveTo(px + w * 0.1, py - h * 0.25, px - w * 0.15, py - h * 0.42);
-      cx.quadraticCurveTo(px - w * 0.45, py - h * 0.3, px - w * 0.78, py - h * 0.42); cx.fill();
+      cx.bezierCurveTo(px - w * 0.55, py - h * 1.15, px + w * 0.6, py - h * 1.18, px + w * 0.86, py - h * 0.36);
+      cx.quadraticCurveTo(px + w * 0.6, py - h * 0.14, px + w * 0.35, py - h * 0.3);
+      cx.quadraticCurveTo(px + w * 0.1, py - h * 0.1, px - w * 0.15, py - h * 0.3);
+      cx.quadraticCurveTo(px - w * 0.5, py - h * 0.12, px - w * 0.84, py - h * 0.36); cx.fill();
       cx.fillStyle = 'rgba(170,200,235,.5)'; cx.beginPath(); cx.ellipse(px + w * 0.25, py - h * 0.5, w * 0.25, h * 0.06, 0, 0, TAU); cx.fill();
     }
-    stone(x + S * (0.48 - flip * 0.06), y + S * 0.6, S * (0.38 + h2 * 0.05), S * 0.54, ['#d2c4b8', '#9a8a80', '#6c5d57']);
-    stone(x + S * (0.5 + flip * 0.28), y + S * 0.74, S * 0.17, S * 0.2, ['#c9b9ad', '#8f7f76', '#62544f']);
+    stone(x + S * (0.48 - flip * 0.06), y + S * 0.6, S * (0.38 + h2 * 0.05), S * 0.54, ['#9b8573', '#6a5649', '#3f322c']);
+    stone(x + S * (0.5 + flip * 0.28), y + S * 0.74, S * 0.17, S * 0.2, ['#93806f', '#634f43', '#3b2f29']);
   }
 
   // Lantern on a wooden post: the exit. (cx0, cy0) = tile centre.

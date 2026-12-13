@@ -335,10 +335,20 @@
     for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = 60 + Math.random() * 220; G.parts.push({ x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6 + Math.random() * 0.6, t: 0, c: col, r: 2 + Math.random() * 3 }); }
   }
 
-  var bgCache = null, bgKey = '';
+  var bgCache = null, bgKey = '', bgImg = new Image(), bgReady = false;
+  bgImg.onload = function () { bgReady = true; bgKey = ''; };
+  bgImg.src = window.LUMI_BG || 'bg.jpg';
   function buildBg() {
     var c = document.createElement('canvas'); c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
     var g = c.getContext('2d'); g.scale(DPR, DPR);
+    if (bgReady) {
+      var iw = bgImg.width, ih = bgImg.height, k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+      g.drawImage(bgImg, (W - dw) / 2, Math.min(0, Math.max(H - dh, (H - dh) * 0.72)), dw, dh);
+      g.fillStyle = 'rgba(20,15,50,.18)'; g.fillRect(0, 0, W, H);
+      var vg0 = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+      vg0.addColorStop(0, 'rgba(0,0,0,0)'); vg0.addColorStop(1, 'rgba(20,0,30,.45)');
+      bgCache = c; bgVig = vg0; return;
+    }
     var sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0a0b26'); sky.addColorStop(0.45, '#2b2a6b'); sky.addColorStop(0.72, '#7a4a78'); sky.addColorStop(1, '#e48a63');
     g.fillStyle = sky; g.fillRect(0, 0, W, H);
     var R = C.rng(7);
@@ -391,7 +401,7 @@
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bgCache, 0, 0); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var wc = WORLDS[G.wi] ? WORLDS[G.wi].color : '#7fd3ff', cols = ['#5dffc4', wc, '#ff8fb8'];
     cx.globalCompositeOperation = 'lighter';
-    for (var b = 0; b < 3; b++) {
+    for (var b = 0; b < (bgReady ? 0 : 3); b++) {
       var y0 = H * (0.1 + b * 0.07);
       var ag = cx.createLinearGradient(0, y0 - H * 0.12, 0, y0 + H * 0.14);
       ag.addColorStop(0, 'rgba(0,0,0,0)'); ag.addColorStop(0.6, cols[b]); ag.addColorStop(1, 'rgba(0,0,0,0)');
