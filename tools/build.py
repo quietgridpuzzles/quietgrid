@@ -55,6 +55,7 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
     write(path, f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="1sZldQqkfM1zsKNEKj28fWg-MgHxnGAKxDJVTQMw3aw">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canon}">
