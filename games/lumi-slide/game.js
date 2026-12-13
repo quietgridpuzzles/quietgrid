@@ -335,6 +335,15 @@
     for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = 60 + Math.random() * 220; G.parts.push({ x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6 + Math.random() * 0.6, t: 0, c: col, r: 2 + Math.random() * 3 }); }
   }
 
+  var SPR = {}, sprLeft = 0, SPR_NAMES = ['tile_ice', 'tile_crack', 'tile_hole', 'rock1', 'rock2', 'rock3', 'lantern_off', 'lantern_on', 'spark', 'crate', 'snowmound', 'arrow', 'lumi_idle', 'lumi_slide', 'lumi_ouch', 'lumi_happy'];
+  SPR_NAMES.forEach(function (n) { var im = new Image(); sprLeft++; im.onload = function () { SPR[n] = im; sprLeft--; }; im.onerror = function () { sprLeft = 1e9; }; im.src = (window.LUMI_SPR && window.LUMI_SPR[n]) || ('sprites/' + n + '.webp'); });
+  function sprOk() { return sprLeft === 0; }
+  // draw sprite n centred on x with its bottom at by, height h (or width w if wide)
+  function spr(n, x, by, size, flip, rot) {
+    var im = SPR[n], k = size / Math.max(im.width, im.height), w = im.width * k, h = im.height * k;
+    cx.save(); cx.translate(x, by - h / 2); if (rot) cx.rotate(rot); if (flip) cx.scale(-1, 1);
+    cx.drawImage(im, -w / 2, -h / 2, w, h); cx.restore();
+  }
   var bgCache = null, bgKey = '', bgImg = new Image(), bgReady = false;
   bgImg.onload = function () { bgReady = true; bgKey = ''; };
   bgImg.src = window.LUMI_BG || 'bg.jpg';
@@ -462,8 +471,17 @@
     cx.fillStyle = '#1c2c52'; rr(OX - TS * 0.03, OY - TS * 0.03, L.w * TS + TS * 0.06, L.h * TS + TS * 0.06, TS * 0.16); cx.fill();
     var lip = TS * 0.11, m = Math.max(1.5, TS * 0.035), rad = TS * 0.16;
     // pass 1: floor tiles with bevel + lip
+    var SP = sprOk();
     for (var i = 0; i < L.tiles.length; i++) {
       var x = OX + (i % L.w) * TS, y = OY + Math.floor(i / L.w) * TS, tt = L.tiles[i];
+      if (SP) {
+        var ti = TS * 0.02, isH = C.isHole(L, view, i), fl2 = (L.holeAt[i] !== undefined) || (L.crackAt[i] !== undefined && (fill & (1 << (16 + L.crackAt[i]))));
+        cx.drawImage(SPR[isH ? 'tile_hole' : (tt === 'c' && !fl2) ? 'tile_crack' : 'tile_ice'], x + ti, y + ti, TS - ti * 2, TS - ti * 2);
+        if (!isH) { cx.fillStyle = 'rgba(225,240,255,.22)'; rr(x + ti, y + ti, TS - ti * 2, TS - ti * 2, TS * 0.1); cx.fill(); }
+        if (fl2 && !isH) { cx.fillStyle = 'rgba(70,55,50,.55)'; rr(x + ti, y + ti, TS - ti * 2, TS - ti * 2, TS * 0.1); cx.fill(); }
+        if (C.ARROW[tt] !== undefined && !isH) { var ar = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][C.ARROW[tt]]; cx.save(); cx.translate(x + TS / 2, y + TS / 2); cx.rotate(ar); var aim = SPR.arrow, ak = TS * 0.92 / aim.width; cx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 4); cx.drawImage(aim, -aim.width * ak / 2, -aim.height * ak / 2, aim.width * ak, aim.height * ak); cx.globalAlpha = 1; cx.restore(); }
+        continue;
+      }
       if (C.isHole(L, view, i)) {
         var wg = cx.createLinearGradient(0, y, 0, y + TS); wg.addColorStop(0, '#020817'); wg.addColorStop(0.45, '#0b2a5c'); wg.addColorStop(1, '#1d4f8f');
         cx.fillStyle = wg; rr(x + m, y + m, TS - m * 2, TS - m * 2, rad); cx.fill();
@@ -497,6 +515,13 @@
     // pass 2: things with height (drawn top-to-bottom so they overlap correctly)
     for (i = 0; i < L.tiles.length; i++) {
       x = OX + (i % L.w) * TS; y = OY + Math.floor(i / L.w) * TS; tt = L.tiles[i];
+      if (SP) {
+        if (tt === '#') spr('rock' + (1 + (LumiArt.hash(i * 7 + L.w) * 3 | 0)), x + TS / 2, y + TS * 1.0, TS * 1.16);
+        else if (tt === 's' && !C.isHole(L, view, i)) spr('snowmound', x + TS / 2, y + TS * 0.95, TS * 0.98);
+        if (i === L.exit) spr(allGot ? 'lantern_on' : 'lantern_off', x + TS / 2, y + TS * 0.95, TS * 1.45);
+        if (i === L.exit && !allGot) { cx.fillStyle = 'rgba(30,20,40,.75)'; cx.beginPath(); cx.arc(x + TS * 0.8, y + TS * 0.22, TS * 0.17, 0, 6.283); cx.fill(); cx.fillStyle = '#ffe9b0'; cx.font = 'bold ' + Math.round(TS * 0.22) + 'px "Trebuchet MS",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(L.sparks.length - popcount(got)), x + TS * 0.8, y + TS * 0.23); }
+        continue;
+      }
       if (tt === '#') {
         LumiArt.rock(cx, x, y, TS, i + 1);
       } else if (tt === 's' && !C.isHole(L, view, i)) {
@@ -510,11 +535,13 @@
     L.sparks.forEach(function (c, k) {
       if (got & (1 << k)) return;
       var p = cxy(c), bob = Math.sin(t * 3 + k) * TS * 0.05;
+      if (SP) { spr('spark', p[0], p[1] + TS * 0.33 + bob, TS * (0.66 + 0.04 * Math.sin(t * 5 + k))); return; }
       cx.shadowColor = '#ffd75e'; cx.shadowBlur = TS * 0.4; cx.fillStyle = '#ffd75e';
       drawStar(p[0], p[1] + bob, TS * 0.27, t * 0.8 + k); cx.fill(); cx.shadowBlur = 0; cx.strokeStyle = '#e07b1f'; cx.lineWidth = Math.max(1.5, TS * 0.035); cx.lineJoin = 'round'; cx.stroke();
     });
     // blocks
     function drawBlock(px, py) {
+      if (SP) { spr('crate', px, py + TS * 0.46, TS * 0.98); return; }
       var h = TS * 0.14, sz = TS * 0.74;
       cx.fillStyle = 'rgba(10,30,70,.35)'; cx.beginPath(); cx.ellipse(px, py + TS * 0.3, TS * 0.42, TS * 0.13, 0, 0, 6.283); cx.fill();
       cx.fillStyle = '#7a5733'; rr(px - sz / 2, py - sz / 2 - h + h, sz, sz, TS * 0.14); cx.fill();
@@ -566,6 +593,13 @@
     var sx = 1 + (d[1] ? sq : -sq * 0.5), sy = 1 + (d[0] ? sq : -sq * 0.5);
     var mood = G.over ? 'happy' : (G.ouchT > 0 || G.fallT) ? 'ouch' : G.anim ? 'slide' : 'idle';
     if (COVER) mood = 'happy';
+    if (sprOk()) {
+      var n = mood === 'happy' ? 'lumi_happy' : mood === 'ouch' ? 'lumi_ouch' : (mood === 'slide' && d[0]) ? 'lumi_slide' : 'lumi_idle';
+      cx.save(); cx.translate(x, y + r * 0.95); cx.scale(sx, sy);
+      cx.fillStyle = 'rgba(40,20,30,.3)'; cx.beginPath(); cx.ellipse(0, -r * 0.05, r * 0.8, r * 0.2, 0, 0, 6.283); cx.fill();
+      spr(n, 0, 0, r * (n === 'lumi_slide' ? 3.4 : 3.0), d[0] < 0, 0);
+      cx.restore(); return;
+    }
     LumiArt.lumi(cx, x, y + Math.sin(t * 3) * TS * 0.02, r, { t: t, look: d, mood: mood, sq: [sx, sy] });
   }
 
