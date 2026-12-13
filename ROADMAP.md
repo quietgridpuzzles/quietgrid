@@ -14,7 +14,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Mother's Day / Father's Day, summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
 
 ## Guides (/guides/, 1-3 per week, 1,000+ words, diagrams drawn by our own engine)
-- [ ] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams
+- [x] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams
 - [ ] How to solve logic grid puzzles: full worked example, step by step
 - [ ] Futoshiki strategy guide; skyscrapers strategy guide
 - [ ] Puzzle activities for seniors and care homes (practical, no health claims)
@@ -22,7 +22,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Host a mystery puzzle party (uses whodunit puzzles)
 
 ## Engine work (unique content competitors can't copy)
-- [ ] Technique-graded sudoku solver (naked/hidden pairs, pointing, box-line, X-wing); real "expert" level
+- [x] Technique-graded sudoku solver (naked/hidden pairs, pointing, box-line, X-wing); real "expert" level
       and technique-practice pages ("X-wing sudoku puzzles")
 - [ ] Nonograms / picross generator (unique-solution check) + section
 - [ ] Cryptograms (public-domain quotes) + section

@@ -7,11 +7,21 @@ import make_puzzles as M
 import ws, maze
 from themes import THEMES
 
+def graded_hard(rng):
+    """A hard puzzle that needs at least one technique beyond singles (but nothing past pairs)."""
+    import sudoku_pool, grader
+    while True:
+        g, s = sudoku_pool.minimal(rng)
+        ok, used, h = grader.grade(g)
+        if ok and h in ("pointing pair", "box/line reduction", "naked pair", "hidden pair"):
+            return dict(level="hard", grid=g, sol=s, givens=sum(1 for x in g if x), used=sorted(set(used), key=grader.RANK.get))
+
 def make_day(d):
     seed = int(d.strftime("%Y%m%d")) * 7 + 13
     rng = random.Random(seed)
     out = dict(date=d.isoformat())
-    out["sudoku"] = {lv: M.make_sudoku(lv, rng) for lv in ("easy", "medium", "hard")}
+    out["sudoku"] = {lv: M.make_sudoku(lv, rng) for lv in ("easy", "medium")}
+    out["sudoku"]["hard"] = graded_hard(rng)
     themes = ws.load_themes(os.path.join(ROOT, "gen", "ws_themes.txt"))
     names = sorted(themes)
     name = names[(d.toordinal() * 37) % len(names)]

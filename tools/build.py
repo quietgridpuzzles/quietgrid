@@ -1,6 +1,7 @@
 """Render the static site into _site/ from data/library.json and data/daily/*.json."""
 import os, json, glob, html, shutil, datetime, re
 import content as C
+import guide_sudoku as GS, diagrams as DG
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
@@ -33,7 +34,7 @@ def write(path, text):
     open(full, "w").write(text)
 
 NAV = [("Sudoku", "/sudoku/"), ("Logic Puzzles", "/logic-puzzles/"), ("Word Search", "/word-search/"),
-       ("Mazes", "/mazes/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Books", "/books/")]
+       ("Mazes", "/mazes/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Guides", "/guides/"), ("Books", "/books/")]
 PAGES = []  # (path, priority) for sitemap
 
 def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None):
@@ -219,23 +220,85 @@ def sky_html(p, solved=False):
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 # ---------- pages ----------
+HARD_T = ["pointing pair", "box/line reduction", "naked pair", "hidden pair"]
+EXPERT_T = ["swordfish", "hidden triple", "naked triple", "x-wing"]
+
+def graded_sets(pool):
+    def take(techs, n, skip=set()):
+        out, k = [], 0
+        lists = [[p for p in pool.get(t, []) if id(p) not in skip] for t in techs]
+        while len(out) < n and any(lists):
+            l = lists[k % len(lists)]
+            if l: out.append(l.pop(0))
+            k += 1
+        return out
+    hard = take(HARD_T, 8)
+    expert = take(EXPERT_T, 8)
+    used = {id(p) for p in expert}
+    xw = [p for p in pool.get("x-wing", []) if id(p) not in used][:8]
+    return hard, expert, xw
+
+def techline(p):
+    t = [x for x in p.get("used", []) if x not in ("naked single", "hidden single")]
+    return f'<p class="small">Techniques needed beyond singles: {", ".join(t)}.</p>' if t else ""
+
 def build_sudoku(lib):
-    lv_names = {"easy": "Easy", "medium": "Medium", "hard": "Hard", "large-print": "Large Print"}
+    lv_names = {"easy": "Easy", "medium": "Medium", "hard": "Hard", "expert": "Expert", "large-print": "Large Print", "x-wing": "X-Wing"}
+    pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
+    lib["sudoku"]["hard"], lib["sudoku"]["expert"], lib["sudoku"]["x-wing"] = graded_sets(pool)
+    if len(lib["sudoku"]["x-wing"]) < 4: del lib["sudoku"]["x-wing"]; del lv_names["x-wing"]
     cards = "".join(f'<a class="card" href="{BASE}/sudoku/{lv}/"><strong>{lv_names[lv]} sudoku</strong><span>{len(lib["sudoku"][lv])} free puzzles</span></a>' for lv in lv_names)
+    cards += f'<a class="card" href="{BASE}/guides/how-to-solve-sudoku/"><strong>How to solve sudoku</strong><span>Illustrated guide, beginner to X-wing</span></a>'
     first = lib["sudoku"]["easy"][0]
     body = (C.SUDOKU_HUB + f'<div class="cards noprint">{cards}</div>'
             + f'<section class="puzzle"><h2>Try one now: easy sudoku</h2>{sudoku_html(first, pid="s0")}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(first)}</details></section>'
-            + C.SUDOKU_TIPS + promo("sudoku") + sampler())
-    page("/sudoku/", "Free Printable Sudoku Puzzles with Answers", "Free printable sudoku puzzles in easy, medium, hard and large print, each with answers. Print them or play online. No sign-up.",
+            + C.SUDOKU_TIPS + f'<p>Ready for more? Our <a href="{BASE}/guides/how-to-solve-sudoku/">illustrated sudoku guide</a> covers pointing pairs, naked pairs and the X-wing with diagrams.</p>' + promo("sudoku") + sampler())
+    page("/sudoku/", "Free Printable Sudoku Puzzles with Answers", "Free printable sudoku in easy, medium, hard, expert and large print, each with answers and graded by solving technique. Print or play online.",
          body, h1="Free Printable Sudoku Puzzles")
     for lv, (title, desc, intro) in C.SUDOKU_LEVEL.items():
+        if lv not in lv_names: continue
         big = lv == "large-print"
         ps = lib["sudoku"][lv]
         secs = "".join(f'<section class="puzzle"><h2>{lv_names[lv]} sudoku #{i+1}</h2>{sudoku_html(p, big, f"s{i}")}'
-                       f'<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p, big)}</details></section>' for i, p in enumerate(ps))
+                       f'<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p, big)}{techline(p)}</details></section>' for i, p in enumerate(ps))
         others = " · ".join(f'<a href="{BASE}/sudoku/{o}/">{lv_names[o]}</a>' for o in lv_names if o != lv)
-        page(f"/sudoku/{lv}/", title, desc, intro + secs + f'<p class="noprint">More sudoku: {others} · <a href="{BASE}/daily/">Today\'s daily sudoku</a></p>' + promo("sudoku"),
+        page(f"/sudoku/{lv}/", title, desc, intro.replace("{base}", BASE) + secs + f'<p class="noprint">More sudoku: {others} · <a href="{BASE}/daily/">Today\'s daily sudoku</a></p>' + promo("sudoku"),
              crumbs=[("Sudoku", "/sudoku/")], h1=title.split(":")[0])
+
+def build_guides():
+    pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
+    allp = [p for v in pool.values() for p in v]
+    body = ('<p>Sudoku looks like a numbers game, but it is really a game of elimination. This guide takes you from the very first technique to the X-wing, '
+            'one step at a time. Every diagram is a real moment from one of our puzzles, captured by our solver as it worked through the grid the way a person would.</p>'
+            '<p>Squares are named by row and column: <strong>R3C7</strong> means row 3, column 7. Rows count from the top, columns from the left.</p>'
+            '<nav class="toc noprint"><strong>Contents</strong><ol>' + "".join(f'<li><a href="#{slug(h[3:] if h[0].isdigit() else h)}">{E(h)}</a></li>' for _, h, _, _ in GS.SECTIONS) + '</ol></nav>')
+    for tech, head, cands, text in GS.SECTIONS:
+        anchor = slug(head[3:] if head[0].isdigit() else head)
+        body += f'<h2 id="{anchor}">{E(head)}</h2>{text}'
+        if tech:
+            srcs = [tech] if tech in pool else None
+            ex = GS.find(pool, tech, sources=srcs) if srcs else None
+            if ex is None:
+                for p in allp:
+                    ex = DG.capture(p["grid"], tech)
+                    if ex: break
+            if ex:
+                body += f'<figure>{DG.svg(ex, cands)}<figcaption>{E(GS.caption(ex))}</figcaption></figure>'
+    body += GS.OUTRO
+    body += (f'<h2>Practice puzzles</h2><p>Put each technique to work: <a href="{BASE}/sudoku/easy/">easy</a> and <a href="{BASE}/sudoku/medium/">medium</a> puzzles need only singles; '
+             f'<a href="{BASE}/sudoku/hard/">hard</a> puzzles need pointing pairs or pairs; <a href="{BASE}/sudoku/expert/">expert</a> puzzles need an X-wing, swordfish or triple'
+             + (f'; and our <a href="{BASE}/sudoku/x-wing/">X-wing practice set</a> needs exactly that.' if os.path.exists(os.path.join(OUT, "sudoku", "x-wing")) else ".") + "</p>")
+    body += promo("sudoku")
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "How to Solve Sudoku: An Illustrated Guide from Beginner to X-Wing",
+           "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}, "datePublished": "2026-12-13"}
+    page("/guides/how-to-solve-sudoku/", "How to Solve Sudoku: Illustrated Guide from Beginner to X-Wing",
+         "Learn to solve sudoku step by step: hidden singles, pencil marks, pointing pairs, naked pairs, hidden pairs, X-wing and swordfish, each shown on a real puzzle.",
+         body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Sudoku: From First Steps to the X-Wing")
+    guides = [("How to solve sudoku", "/guides/how-to-solve-sudoku/", "Every technique from hidden singles to the swordfish, with diagrams from real puzzles.")]
+    page("/guides/", "Puzzle Guides: How to Solve Sudoku, Logic Puzzles and More", "Illustrated, step-by-step guides to solving sudoku, logic grid puzzles and other puzzles, from beginner to expert.",
+         "<p>Step-by-step guides written around real puzzles from this site.</p>" + '<div class="cards">' + "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>' for t, u, d in guides) + "</div>"
+         + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',
+         printable=False, h1="Puzzle Guides")
 
 def build_logic(lib):
     cards = "".join(f'<a class="card" href="{BASE}/logic-puzzles/{lv}/"><strong>{lv.title()} logic puzzles</strong><span>{len(lib["logic"][lv])} free puzzles</span></a>' for lv in lib["logic"])
@@ -295,7 +358,7 @@ def build_daily():
         s = f'<p class="date">{nice}</p>'
         for lv in ("easy", "medium", "hard"):
             p = d["sudoku"][lv]
-            s += f'<section class="puzzle"><h2>Daily sudoku: {lv}</h2>{sudoku_html(p, pid="d"+lv)}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p)}</details></section>'
+            s += f'<section class="puzzle"><h2>Daily sudoku: {lv}</h2>{sudoku_html(p, pid="d"+lv)}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p)}{techline(p)}</details></section>'
         w = d["wordsearch"]
         s += f'<section class="puzzle"><h2>Daily word search: {E(w["theme"])}</h2>{ws_html(w)}<details class="solution"><summary>Show answer</summary>{ws_html(w, True)}</details></section>'
         m = d["maze"]
@@ -354,7 +417,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today)
+    today = build_daily(); build_books(); build_home(lib, today); build_guides()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
