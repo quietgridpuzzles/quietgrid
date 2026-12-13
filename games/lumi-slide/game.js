@@ -64,13 +64,42 @@
   /* ---------- Audio (synthesised, no files) ---------- */
   var Audio = {
     ctx: null, master: null, sdkMute: false, adMuted: false,
+    buf: {}, music: null,
     ensure: function () {
       if (!this.ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination); this.apply();
+        this.loadAll();
       }
       if (this.ctx.state === 'suspended') this.ctx.resume();
+      this.startMusic();
     },
+    loadAll: function () {
+      var self = this, names = ['spark1', 'spark2', 'spark3', 'bump1', 'bump2', 'bump3', 'crack1', 'crack2', 'snow1', 'snow2', 'push1', 'fall', 'open', 'click', 'undo', 'win', 'win3'];
+      names.forEach(function (n) {
+        var src = (window.LUMI_SFX && window.LUMI_SFX[n]) || ('sfx/' + n + '.mp3');
+        var got = function (ab) { try { self.ctx.decodeAudioData(ab, function (b) { self.buf[n] = b; }, function () { }); } catch (e) { } };
+        if (src.indexOf('data:') === 0) { var bin = atob(src.split(',')[1]), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); got(u.buffer); }
+        else { try { fetch(src).then(function (r) { return r.arrayBuffer(); }).then(got).catch(function () { }); } catch (e) { } }
+      });
+    },
+    startMusic: function () {
+      if (this.music || !this.ctx) return;
+      try {
+        var el = new window.Audio(window.LUMI_MUSIC || 'music.mp3'); el.loop = true; el.crossOrigin = 'anonymous';
+        var src = this.ctx.createMediaElementSource(el), g = this.ctx.createGain(); g.gain.value = 0.28;
+        src.connect(g); g.connect(this.master); this.music = el; el.play().catch(function () { });
+      } catch (e) { this.music = 1; }
+    },
+    play: function (n, vol, rate) {
+      var b = this.buf[n]; if (!b || !this.ctx || this.muted()) return !!b;
+      var s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = vol == null ? 0.8 : vol;
+      s.connect(g); g.connect(this.master); s.start(); return true;
+    },
+    pick: function (a) { return a[Math.random() * a.length | 0]; },
+    click: function () { this.play('click', 0.5); },
+    undoS: function () { this.play('undo', 0.5); },
+    snow: function () { this.play(this.pick(['snow1', 'snow2']), 0.9) || this.bump(); },
     muted: function () { return save.muted || this.sdkMute || this.adMuted; },
     apply: function () { if (this.master) this.master.gain.value = this.muted() ? 0 : 0.5; },
     adMute: function (m) { this.adMuted = m; this.apply(); },
@@ -91,14 +120,14 @@
       s.buffer = b; fl.type = 'bandpass'; fl.frequency.value = f; g.gain.value = vol;
       s.connect(fl); fl.connect(g); g.connect(this.master); s.start();
     },
-    slide: function (d) { this.noise(Math.min(0.5, d), 2400, 0.35); },
-    bump: function () { this.tone(140, 0.12, 'triangle', 0.35, 70); },
-    spark: function (k) { this.tone(880 * Math.pow(1.122, k || 0), 0.18, 'sine', 0.25); this.tone(1760 * Math.pow(1.122, k || 0), 0.12, 'sine', 0.1, null, 0.03); },
-    crack: function () { this.noise(0.12, 900, 0.5); },
-    push: function () { this.tone(110, 0.25, 'sawtooth', 0.12, 60); },
-    splash: function () { this.noise(0.35, 500, 0.6); this.tone(300, 0.3, 'sine', 0.2, 80); },
-    win: function () { var n = [523, 659, 784, 1047]; for (var i = 0; i < 4; i++) this.tone(n[i], 0.3, 'triangle', 0.25, null, i * 0.09); },
-    open: function () { this.tone(660, 0.4, 'sine', 0.2, 1320); }
+    slide: function (d) { this.noise(Math.min(0.45, d), 1600, 0.16); },
+    bump: function () { this.play(this.pick(['bump1', 'bump2', 'bump3']), 0.9, 0.95 + Math.random() * 0.1) || this.tone(140, 0.12, 'triangle', 0.35, 70); },
+    spark: function (k) { if (this.play(this.pick(['spark1', 'spark2', 'spark3']), 0.7, Math.pow(1.122, k || 0))) return; this.tone(880 * Math.pow(1.122, k || 0), 0.18, 'sine', 0.25); this.tone(1760 * Math.pow(1.122, k || 0), 0.12, 'sine', 0.1, null, 0.03); },
+    crack: function () { this.play(this.pick(['crack1', 'crack2']), 0.7) || this.noise(0.12, 900, 0.5); },
+    push: function () { this.play('push1', 0.8) || this.tone(110, 0.25, 'sawtooth', 0.12, 60); },
+    splash: function () { this.play('fall', 0.8); this.noise(0.35, 500, 0.35); this.tone(300, 0.3, 'sine', 0.12, 80); },
+    win: function (perfect) { if (this.play(perfect ? 'win3' : 'win', 0.75)) return; var n = [523, 659, 784, 1047]; for (var i = 0; i < 4; i++) this.tone(n[i], 0.3, 'triangle', 0.25, null, i * 0.09); },
+    open: function () { this.play('open', 0.6) || this.tone(660, 0.4, 'sine', 0.2, 1320); }
   };
 
   /* ---------- Game state ---------- */
@@ -192,13 +221,13 @@
     G.hist.push(G.s); G.s = r.s; G.moves++;
     G.squash = 1;
     if (r.result === 'win') { winLevel(); return; }
-    if (r.path.length > 1) { Audio.bump(); dust(r.s.p); if (r.path.length > 3) G.shake = 0.12; }
+    if (r.path.length > 1) { if (G.L.tiles[r.s.p] === 's') Audio.snow(); else Audio.bump(); dust(r.s.p); if (r.path.length > 3) G.shake = 0.12; }
     hud();
     if (G.queue.length) tryMove(G.queue.shift());
   }
   function undo() {
     if (G.anim || G.over || !G.hist.length) return;
-    G.s = G.hist.pop(); G.moves = Math.max(0, G.moves - 1); G.hintDir = -1; hud();
+    G.s = G.hist.pop(); Audio.undoS(); G.moves = Math.max(0, G.moves - 1); G.hintDir = -1; hud();
   }
   function restart() {
     if (G.anim || G.over) return;
@@ -229,8 +258,8 @@
   }
 
   function winLevel() {
-    G.over = true; SDK.stop(); Audio.win(); SDK.happy();
-    var st = starsFor(G.moves, G.lv.par), exitC = G.L.exit;
+    G.over = true; SDK.stop(); SDK.happy();
+    var st = starsFor(G.moves, G.lv.par); Audio.win(st === 3); var exitC = G.L.exit;
     burst(exitC, '#ffd75e', 40); burst(exitC, '#9fffd6', 24);
     var extra = '';
     if (G.mode === 'daily') {
@@ -665,7 +694,7 @@
   window.addEventListener('touchend', function () { Audio.ensure(); }, { passive: true });
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-  function bind(id, f) { $(id).addEventListener('click', function (e) { Audio.ensure(); e.stopPropagation(); f(); $(id).blur(); }); }
+  function bind(id, f) { $(id).addEventListener('click', function (e) { Audio.ensure(); if (id !== 'bUndo') Audio.click(); e.stopPropagation(); f(); $(id).blur(); }); }
   bind('bMenu', openMenu); bind('bUndo', undo); bind('bRestart', restart); bind('hint', hint);
   bind('bSound', function () { save.muted = !save.muted; persist(); Audio.apply(); hud(); });
   bind('bReplay', function () { if (G.mode === 'daily') { $('win').classList.remove('on'); G.over = false; restart(); SDK.start(); } else loadLevel(G.wi, G.li); });
@@ -675,6 +704,7 @@
 
   window.__load = function (wi, li) { loadLevel(wi, li); };
   window.__busy = function () { return !!G.anim; };
+  window.__snd = function () { return Object.keys(Audio.buf).length + (Audio.music ? 100 : 0); };
   /* ---------- Boot ---------- */
   SDK.init().then(function () {
     SDK.call(function (s) { s.game.loadingStart(); });

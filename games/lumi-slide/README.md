@@ -13,3 +13,6 @@ between levels (from level 6), rewarded ad for +2 hints (only when out of hints)
 setting honoured, progress saved via SDK data module (localStorage elsewhere).
 
 Upload zip: index.html, core.js, art.js, levels.js, game.js, bg.jpg, sprites/ (background and sprites: AI images supplied by Jay, 13 Dec; sources in project files games/lumi-slide/art-src).
+
+Audio: sound effects from Kenney's Impact Sounds, Interface Sounds and Music Jingles (CC0, kenney.nl);
+music "winter gaming beat" by osynthw from Pixabay (Pixabay Content License).
