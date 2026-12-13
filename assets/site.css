@@ -1,0 +1,128 @@
+:root{--ink:#1d2b36;--muted:#5b6770;--teal:#24575f;--teal2:#2f6f79;--paper:#fbf8f2;--card:#fff;--line:#d9d2c3;--accent:#e3a857;--hit:#fde3a7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,header,nav,button,.btn,.card,.lvl,.small,footer{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:2rem;line-height:1.2;margin:.6em 0 .4em;color:var(--teal)}
+h2{font-size:1.3rem;margin:1.6em 0 .5em}
+a{color:var(--teal2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:var(--teal);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.mark{width:22px;height:22px;border-radius:5px;background:var(--accent);box-shadow:inset 0 0 0 5px #f6f1e7}
+nav.main a{color:#e8f1f0;text-decoration:none;margin-left:14px;font-size:.95rem}
+nav.main a:hover{color:#fff;text-decoration:underline}
+.crumbs{font-size:.85rem;margin-top:14px;color:var(--muted);font-family:system-ui,sans-serif}
+.lead{font-size:1.15rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--teal2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card strong{display:block;color:var(--teal)}
+.card span{font-size:.9rem;color:var(--muted)}
+.printbar{margin:4px 0 16px}
+button,.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:8px 14px;font-size:.95rem;cursor:pointer;text-decoration:none;margin:0 6px 6px 0}
+button:hover,.btn:hover{background:var(--teal2)}
+.actions button{background:#e9e3d6;color:var(--ink)}
+.msg{font-family:system-ui,sans-serif;font-size:.95rem}
+.puzzle{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px 16px;margin:22px 0}
+.puzzle h2{margin-top:.8em}
+.lvl{font-size:.75rem;font-weight:600;background:#e8efe9;color:#2b5a3d;border-radius:20px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+details.solution{margin-top:12px}
+details.solution summary{cursor:pointer;color:var(--teal2);font-family:system-ui,sans-serif}
+.promo{background:#eef4f3;border:1px solid #c9dcd9;border-radius:12px;padding:4px 20px 10px;margin:28px 0}
+.promo.soft{background:#fdf6e8;border-color:#efdcb3}
+.promo h2{margin-top:.8em}
+.small{font-size:.85rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;color:var(--muted);font-size:.92rem}
+.date{font-family:system-ui,sans-serif;color:var(--muted)}
+/* sudoku */
+table.sudoku{border-collapse:collapse;margin:10px auto;border:3px solid var(--ink)}
+table.sudoku td{width:2.6em;height:2.6em;border:1px solid #9aa3a8;text-align:center;font:600 1.35rem/1 system-ui,sans-serif;padding:0}
+table.sudoku tr:nth-child(3n) td{border-bottom:2.5px solid var(--ink)}
+table.sudoku td:nth-child(3n){border-right:2.5px solid var(--ink)}
+table.sudoku td.given{color:var(--ink)}
+table.sudoku input{width:100%;height:2.6em;border:0;text-align:center;font:500 1.35rem system-ui,sans-serif;color:#2f6f79;background:transparent;padding:0}
+table.sudoku input:focus{background:#fff6dc;outline:none}
+table.sudoku input.bad{color:#c0392b;background:#fde8e6}
+table.sudoku.big td{width:3.4em;height:3.4em;font-size:1.9rem}
+table.sudoku.big input{height:3.4em;font-size:1.9rem}
+table.sudoku.small td{width:1.7em;height:1.7em;font-size:.95rem}
+table.sudoku.small td.filled{color:#2f6f79;font-weight:400}
+table.sudoku.small.big td{width:2.3em;height:2.3em;font-size:1.3rem}
+/* logic */
+.logicwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+ol.clues{flex:1 1 300px;margin:0;padding-left:1.4em}
+ol.clues li{margin-bottom:.35em}
+table.lgrid{border-collapse:collapse;font:13px system-ui,sans-serif;margin:0 auto}
+table.lgrid th.v{height:92px;vertical-align:bottom;padding:2px 0;border:1px solid #9aa3a8;border-bottom:2px solid var(--ink)}
+table.lgrid th.v span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:400}
+table.lgrid th.cat{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid #9aa3a8}
+table.lgrid th.h{text-align:right;padding:0 6px;white-space:nowrap;font-weight:400;border:1px solid #9aa3a8;border-right:2px solid var(--ink)}
+table.lgrid th.rcat{width:18px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table.lgrid th.rcat span{writing-mode:vertical-rl;transform:rotate(180deg)}
+table.lgrid td.m{width:24px;height:24px;border:1px solid #9aa3a8;text-align:center;cursor:pointer;user-select:none;font-size:15px}
+table.lgrid .sep{border-left:2px solid var(--ink)!important}
+table.lgrid tr.gsep td.m,table.lgrid tr.gsep th.h{border-top:2px solid var(--ink)}
+table.lgrid td.void{border:0}
+table.lgrid td.x{color:#c0392b}
+table.lgrid td.o{color:#1d6b3a;font-weight:700}
+.evidence{background:#fdf6e8;border-left:4px solid var(--accent);padding:8px 12px}
+table.answer{border-collapse:collapse;font:15px system-ui,sans-serif;margin:8px 0}
+table.answer th,table.answer td{border:1px solid var(--line);padding:4px 10px;text-align:left}
+table.answer th{background:#f3efe6}
+/* word search */
+table.ws{border-collapse:collapse;margin:10px auto;font:600 1.25rem/1 "Courier New",monospace}
+table.ws td{width:1.75em;height:1.75em;text-align:center;cursor:pointer;user-select:none;border-radius:50%}
+table.ws td.sel{background:var(--hit)}
+table.ws.small{font-size:.9rem}
+table.ws.small td{cursor:default}
+table.ws td.hit{background:var(--hit);color:#7a4b00;border-radius:3px}
+ul.words{columns:3 9em;list-style:none;padding:0;margin:14px auto;max-width:640px;font:600 1rem system-ui,sans-serif;letter-spacing:.03em}
+ul.words li{margin:.2em 0}
+/* mazes */
+svg.maze{display:block;margin:10px auto;max-width:100%;height:auto;max-height:80vh}
+details svg.maze{max-width:360px}
+/* futoshiki & skyscrapers */
+.fut{display:grid;grid-template-columns:repeat(calc(var(--n)*2 - 1),auto);justify-content:center;margin:12px auto;font:600 1.5rem system-ui,sans-serif}
+.fut .c{width:2.4em;height:2.4em;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.fut .s{min-width:1.1em;min-height:1.1em;display:flex;align-items:center;justify-content:center;color:#2f6f79;font-size:1.2rem}
+.fut.small{font-size:.95rem}
+table.sky{border-collapse:collapse;margin:12px auto;font:600 1.5rem system-ui,sans-serif}
+table.sky td{width:2.3em;height:2.3em;text-align:center}
+table.sky td.c{border:2px solid var(--ink)}
+table.sky td.k{color:#2f6f79;font-size:1.15rem}
+table.sky.small{font-size:.95rem}
+.given{color:var(--ink)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px 10px}
+.book h2{font-size:1.1rem}
+@media (max-width:600px){
+ body{font-size:16px} h1{font-size:1.6rem}
+ nav.main a{margin:0 12px 0 0}
+ table.sudoku td,table.sudoku input{width:9.6vw;height:9.6vw;font-size:1.1rem}
+ table.sudoku.big td,table.sudoku.big input{width:9.6vw;height:9.6vw;font-size:1.4rem}
+ table.ws{font-size:4vw} table.ws td{width:6.4vw;height:6.4vw}
+ .puzzle{padding:4px 10px 12px}
+}
+@media print{
+ @page{margin:12mm}
+ body{background:#fff;font-size:12pt}
+ .noprint,header,footer,.crumbs,.printbar,.promo,.actions,main>p,main>h2,main>ol,main>ul,.cards,summary{display:none!important}
+ h1{font-size:16pt;margin:0 0 6pt}
+ .puzzle{border:0;padding:0;margin:0;page-break-after:always;break-after:page}
+ .puzzle:last-of-type{page-break-after:auto}
+ details.solution{display:none}
+ body.with-answers details.solution{display:block}
+ body.with-answers .puzzle details.solution{page-break-before:always;break-before:page}
+ table.sudoku td,table.sudoku input{width:17mm;height:17mm;font-size:20pt}
+ table.sudoku.big td,table.sudoku.big input{width:20mm;height:20mm;font-size:28pt}
+ table.sudoku.small td{width:9mm;height:9mm;font-size:12pt}
+ table.ws{font-size:17pt} table.ws td{width:11mm;height:11mm}
+ table.ws.small{font-size:11pt} table.ws.small td{width:7mm;height:7mm}
+ svg.maze{max-height:220mm;width:100%}
+ details svg.maze{max-width:120mm}
+ table.sudoku input{color:#000}
+ table.lgrid{font-size:10.5pt} table.lgrid td.m{width:6.5mm;height:6.5mm} table.lgrid th.v{height:30mm}
+ ol.clues{font-size:12pt}
+}

@@ -1,0 +1,11 @@
+function qgPrint(ans){document.body.classList.toggle('with-answers',ans);document.querySelectorAll('details.solution').forEach(function(d){d.open=ans});window.print();}
+function qgCheckSudoku(btn){var t=btn.closest('.puzzle').querySelector('table.sudoku'),sol=t.dataset.sol,cells=t.querySelectorAll('td'),bad=0,empty=0;
+cells.forEach(function(td,i){var inp=td.querySelector('input');if(!inp)return;var v=inp.value.trim();inp.classList.remove('bad');if(!v){empty++;return}if(v!==sol[i]){bad++;inp.classList.add('bad')}});
+var m=btn.parentNode.querySelector('.msg');m.textContent=bad?bad+' square'+(bad>1?'s are':' is')+' wrong (shown in red).':empty?'So far so good! '+empty+' squares to go.':'Solved! Well done.';save(t)}
+function qgClear(btn){var t=btn.closest('.puzzle').querySelector('table.sudoku');t.querySelectorAll('input').forEach(function(i){i.value='';i.classList.remove('bad')});btn.parentNode.querySelector('.msg').textContent='';save(t)}
+function key(t){return 'qg:'+location.pathname+':'+(t.id||'')}
+function save(t){try{localStorage.setItem(key(t),Array.prototype.map.call(t.querySelectorAll('input'),function(i){return i.value||'.'}).join(''))}catch(e){}}
+document.querySelectorAll('table.sudoku[data-sol]').forEach(function(t){var ins=t.querySelectorAll('input');try{var s=localStorage.getItem(key(t));if(s&&s.length===ins.length)ins.forEach(function(i,k){if(s[k]!=='.')i.value=s[k]})}catch(e){}
+ins.forEach(function(i){i.addEventListener('input',function(){i.value=i.value.replace(/[^1-9]/g,'').slice(-1);i.classList.remove('bad');save(t)})})});
+document.querySelectorAll('table.lgrid td.m').forEach(function(td){td.addEventListener('click',function(){if(td.classList.contains('x')){td.classList.remove('x');td.classList.add('o');td.textContent='●'}else if(td.classList.contains('o')){td.classList.remove('o');td.textContent=''}else{td.classList.add('x');td.textContent='✕'}})});
+document.querySelectorAll('table.ws:not(.small) td').forEach(function(td){td.addEventListener('click',function(){td.classList.toggle('sel')})});

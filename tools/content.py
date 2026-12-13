@@ -1,0 +1,144 @@
+"""Hand-written page copy. Keep every page useful on its own: real tips, not filler."""
+
+SUDOKU_HUB = """
+<p>Sudoku is a 9 by 9 grid split into nine 3 by 3 boxes. Fill every empty square with a digit from 1 to 9 so that each row, each column and each box contains every digit exactly once. You never need arithmetic: the numbers are only symbols, and every puzzle here can be finished by logic alone, without guessing.</p>
+<p>All of our free sudoku puzzles are made and checked by computer to have exactly one solution. You can print them (one puzzle per sheet, answers on a separate page) or fill them in right here on screen and press <em>Check</em> when you are done.</p>
+"""
+
+SUDOKU_TIPS = """
+<h2>How to solve sudoku: three techniques that crack most puzzles</h2>
+<ol>
+<li><strong>Scan for a missing digit.</strong> Pick a digit, say 5, and look at one box. If 5s in neighbouring rows and columns block every square but one, that last square must be the 5. Work through 1 to 9 box by box.</li>
+<li><strong>Find the only candidate.</strong> Look at a single empty square and rule out every digit already in its row, column and box. If only one digit is left, write it in.</li>
+<li><strong>Use pencil marks.</strong> On harder puzzles, write the possible digits small in the corner of each square. As the grid fills up, the marks disappear one by one until a square has a single option.</li>
+</ol>
+<p>If you get stuck, step away for a minute. A fresh look nearly always reveals a square you missed. And if you made a mistake, the answers below every puzzle let you check your work.</p>
+"""
+
+SUDOKU_LEVEL = {
+ "easy": ("Easy Sudoku Printable: Free Puzzles with Answers",
+          "Free printable easy sudoku puzzles with answers. 36 to 40 starting numbers, one puzzle per page, solvable without guessing. Print or play online.",
+          """<p>These easy sudoku puzzles start with 36 to 40 numbers already filled in, so you can solve them using just the two basic techniques: scanning a box for a missing digit and finding a square with only one possible number. They are ideal for beginners, children learning logic, or a relaxed coffee break.</p>
+<p>Each puzzle prints on its own sheet in large, clear squares with room for pencil marks. Answers come on a separate page so nobody peeks by accident.</p>"""),
+ "medium": ("Medium Sudoku Printable: Free Puzzles with Answers",
+          "Free printable medium sudoku puzzles with answers. 28 to 31 starting numbers, one per page, logic only. Print them or solve online.",
+          """<p>Medium sudoku puzzles start with 28 to 31 numbers. You will need to look across the whole grid more often, and pencil marks start to pay off. Every puzzle still yields to pure logic: if you are stuck, there is always a square somewhere that has only one possible digit.</p>
+<p>A good habit at this level is to finish the most crowded box or row first. Each digit you add there opens up the rows and columns around it.</p>"""),
+ "hard": ("Hard Sudoku Printable: Free Puzzles with Answers",
+          "Free printable hard sudoku puzzles with answers. Only 22 to 26 starting numbers, one per page, no guessing needed. Print or play online.",
+          """<p>Hard sudoku puzzles give you only 22 to 26 starting numbers, so early progress is slow and you will need to track candidates carefully. Write small pencil marks in each square and update them every time you place a digit. The breakthrough often comes from a digit that can only go in one spot within a row or column, even though several digits fit the square itself.</p>
+<p>Every hard puzzle here has exactly one solution and was checked to be solvable without trial and error.</p>"""),
+ "large-print": ("Large Print Sudoku Printable: Free Easy Puzzles",
+          "Free large print sudoku: one big 9x9 grid per page with extra-large bold numbers. Easy puzzles for seniors and anyone who wants to skip the squinting.",
+          """<p>These large print sudoku puzzles fill a whole sheet of paper with one grid, using big bold digits and wide squares that leave plenty of room for notes. They are easy-level puzzles, which makes them a calm, enjoyable daily habit for seniors, for people with low vision, or for anyone who simply prefers a bigger page.</p>
+<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type.</p>"""),
+}
+
+LOGIC_HUB = """
+<p>A logic grid puzzle tells a short story with a few people and their choices: who baked which pie, who caught which train, who scored how many points. A list of clues gives you just enough information to work out every match. The grid helps you keep track: mark an <strong>X</strong> when a clue rules a pairing out, and a <strong>dot</strong> when you know a pairing is true.</p>
+<p>Our free logic grid puzzles are original, printable and come with full answers. Each one was checked by computer to have exactly one solution that can be reached by reasoning alone. On screen you can click the grid squares to cycle between blank, X and dot.</p>
+"""
+
+LOGIC_TIPS = """
+<h2>How to solve logic grid puzzles</h2>
+<ol>
+<li><strong>Start with the direct clues.</strong> "Zoe scored 70" gives you a dot straight away. Put X marks in the rest of that row and column, because each person matches exactly one item in each category.</li>
+<li><strong>Turn "not" clues into X marks.</strong> "The cherry pie baker did not use the lattice crust" is an X in the Pie by Crust section.</li>
+<li><strong>Read comparison clues twice.</strong> "Priya scored 15 more than the rocket student" tells you three things: Priya did not study rockets, Priya did not get the lowest score, and the rocket student did not get the highest.</li>
+<li><strong>Share what you know across sections.</strong> If Priya has the cherry pie, and Priya has 8 points, then cherry pie and 8 points belong together too. Copying dots and X marks between sections is where most puzzles open up.</li>
+</ol>
+"""
+
+LOGIC_LEVEL = {
+ "easy": ("Easy Logic Grid Puzzles Printable with Answers",
+          "Free printable easy logic grid puzzles with answers. Four people, three categories and short clue lists. Great for beginners and classrooms.",
+          """<p>Easy logic grid puzzles have four people and three categories, with up to nine clues each. They are perfect for learning how the grid works, for older kids and teens, or for a quick warm-up. Most of the reasoning is direct: a clue tells you a match or rules one out, and you follow the consequences.</p>"""),
+ "medium": ("Medium Logic Grid Puzzles Printable with Answers",
+          "Free printable medium logic grid puzzles with answers. Four people, four categories and trickier comparison clues. Print or solve online.",
+          """<p>Medium logic puzzles add a fourth category, so you are juggling three grids of facts at once. Expect more comparison clues ("two days later than", "scored more than") and "either/or" clues where one of two people matches. The key skill at this level is carrying a dot from one section into the others.</p>"""),
+ "hard": ("Hard Logic Grid Puzzles Printable with Answers",
+          "Free printable hard logic grid puzzles for adults, with answers. Five people, four categories and tightly trimmed clue lists. No guessing needed.",
+          """<p>Hard logic grid puzzles have five people and four categories, and the clue lists were trimmed so that no clue is wasted. Several chains of reasoning are needed before the first dot appears. If you enjoy the classic Einstein puzzle, these are for you. Take your time and keep your grid tidy.</p>"""),
+}
+
+MYSTERY = ("Printable Mystery Logic Puzzles: Free Whodunits with Answers",
+           "Free printable whodunit logic puzzles for adults. Fill the logic grid, then use the evidence to name the culprit. Cozy, no violence, answers included.",
+           """<p>Each of these mystery logic puzzles is a small, cozy whodunit: a missing brooch at a country house, salt in the sugar tin at a village bake-off, a scarecrow prank at the allotments. Solve it like a normal logic grid puzzle, then read the evidence line. It points to one detail, and only one suspect fits it.</p>
+<p>They make a fun activity for a book club, a party or a family evening. Print one per person and see who names the culprit first. Every puzzle has exactly one solution, and the answer at the bottom reveals the full grid and the guilty party.</p>""")
+
+WS_HUB = """
+<p>Find every word in the list hidden in the grid of letters. Words run in straight lines: forward, down or diagonally on the easier puzzles, and in any of the eight directions, including backwards, on the harder ones. Circle each word as you find it and cross it off the list.</p>
+<p>Every themed page below has two free printable word searches: a gentle one with words only running forward, down and diagonally down, and a challenging one where words can run in all directions. Each word appears exactly once, which our computer checks for every grid. Answers are included. The grids use large, clear letters, so they work well as large print word searches for seniors too.</p>
+"""
+
+WS_THEMES = {
+ "Christmas": "Stockings, tinsel, reindeer and gingerbread: this Christmas word search is a cosy activity for the holidays. Print a stack for the kids' table at Christmas dinner, tuck one into a card, or bring them along for a quiet hour with grandparents.",
+ "Winter Weather": "Snowflakes, icicles, mittens and a blizzard outside the window. This winter word search suits a snow day at home, a classroom in January, or a warm drink by the radiator.",
+ "New Year": "Countdowns, confetti, resolutions and a fresh calendar. Use this New Year word search at a New Year's Eve party for kids, as a January morning work sheet in class, or for yourself while you plan the year ahead.",
+ "Valentines Day": "Roses, chocolate, Cupid and lockets. This Valentine's Day word search makes a sweet classroom activity, a party table filler, or a little puzzle to slip into a card.",
+ "Easter": "Bunnies, baskets, chicks and daffodils. Add this Easter word search to the egg hunt afternoon, a Sunday school class, or a spring break rainy day.",
+ "Spring": "Blossom, seedlings and longer days. This spring word search is a light, cheerful puzzle for March and April.",
+ "Summer": "Sunshine, ice cream and holidays. Take this summer word search on a road trip, to the beach, or into the last week of the school year.",
+ "Autumn": "Falling leaves, conkers, harvest and woolly jumpers. A calm autumn (fall) word search for September to November.",
+ "Halloween": "Pumpkins, cauldrons, cobwebs and a witch on a broomstick. This Halloween word search is spooky but friendly, good for a class party or a quiet break between trick-or-treat rounds.",
+ "Thanksgiving": "Turkey, cranberries, pie and gratitude. Set this Thanksgiving word search at the kids' table or hand it out while the turkey rests.",
+ "Garden Birds": "Robins, wrens, finches and thrushes. A bird-themed word search for birdwatchers, garden lovers and anyone who keeps a feeder full.",
+ "In the Garden": "Trowels, compost, seedlings and a wheelbarrow. A gardening word search for green-fingered puzzlers and for days when the weather keeps you indoors.",
+ "Baking Day": "Flour, whisks, sponges and scones. A baking word search for anyone who loves a kitchen full of good smells.",
+ "By the Sea": "Waves, shells, lighthouses and sandcastles. A seaside word search to bring the beach home.",
+ "Ocean Life": "Dolphins, octopus, coral and whales. An ocean animals word search that is popular with kids and makes a good companion to a science lesson.",
+ "Woodland Animals": "Foxes, badgers, owls and hedgehogs. A woodland animals word search for nature lovers of every age.",
+ "Space": "Planets, comets, astronauts and galaxies. A space word search for curious kids and stargazers.",
+ "Camping": "Tents, campfires, lanterns and marshmallows. A camping word search for the trip itself or for dreaming about the next one.",
+ "Tea Time": "Teapots, scones, saucers and biscuits. A gentle, British-flavoured word search to enjoy with a cup.",
+ "Board Games": "Chess, dominoes, dice and pawns. A word search for game night fans.",
+ "On the Farm": "Tractors, barns, piglets and hay bales. A farm word search that young kids love.",
+ "Pets": "Puppies, kittens, hamsters and goldfish. A pet word search for animal lovers of every age.",
+}
+
+MAZE_HUB = """
+<p>Our free printable mazes for kids start at the green arrow in the top left and finish at the red arrow in the bottom right. Every maze has exactly one path through, and the answer is shown in a separate picture underneath.</p>
+<p>Mazes build planning, patience and pencil control. Easy mazes suit ages 4 to 6, medium mazes ages 6 to 8, and hard mazes ages 8 and up (and plenty of grown-ups). They print in bold, clean lines on one page each.</p>
+"""
+MAZE_LEVEL = {
+ "easy": ("Easy Mazes for Kids: Free Printable with Answers", "Free printable easy mazes for kids ages 4 to 6. Bold lines, one maze per page, answers included.",
+          "<p>Easy mazes use a small 8 by 10 grid with wide corridors, so young children can trace the path with a crayon or a finger. A great first step into puzzles, and a quiet five minutes for the grown-ups.</p>"),
+ "medium": ("Medium Mazes for Kids: Free Printable with Answers", "Free printable medium mazes for kids ages 6 to 8. One maze per page, clear lines, answers included.",
+          "<p>Medium mazes use a 12 by 15 grid with more dead ends. Encourage kids to look ahead before they draw: following a corridor with their eyes first is the skill that makes mazes easier.</p>"),
+ "hard": ("Hard Mazes for Kids: Free Printable with Answers", "Free printable hard mazes for kids ages 8 and up. Big 18 by 22 grids, one per page, answers included.",
+          "<p>Hard mazes use an 18 by 22 grid with long, winding corridors. A useful trick: solve from both ends. Trace a little from the start, then a little backwards from the finish, and see where the two meet.</p>"),
+}
+
+FUTOSHIKI = ("Futoshiki Puzzles Printable: Free with Answers",
+             "Free printable futoshiki puzzles (5x5 and 6x6) with answers. Sudoku-like number logic with greater-than and less-than signs. Rules and tips included.",
+             """<p>Futoshiki is a Japanese number puzzle on a small square grid. Fill every row and every column with the numbers 1 to 5 (or 1 to 6 on the bigger grids), each exactly once. The greater-than and less-than signs between squares must be obeyed: the open side of the sign faces the larger number. A few starting numbers may be given.</p>
+<h2>Futoshiki tips</h2>
+<ul>
+<li>A square that is smaller than a neighbour can never hold the largest number, and a square that is larger than a neighbour can never hold a 1.</li>
+<li>Chains matter: if A &lt; B &lt; C, then A is at most 3 on a 5 by 5 grid, and C is at least 3.</li>
+<li>Look for the 1 and the largest number first. They are the most restricted values.</li>
+</ul>
+<p>Every puzzle here has exactly one solution and was checked by computer. If you like futoshiki, try our <a href="{base}/skyscrapers/">skyscraper puzzles</a> next.</p>""")
+
+SKYSCRAPERS = ("Skyscraper Puzzles Printable: Free with Answers",
+               "Free printable skyscraper puzzles (5x5 and 6x6) with answers. Place buildings so the edge clues show how many you can see. Rules and tips included.",
+               """<p>In a skyscraper puzzle every square holds a building of height 1 to 5 (or 1 to 6 on bigger grids). Each row and each column contains every height exactly once. The numbers around the edge tell you how many buildings you can see from that side, looking along the row or column. Taller buildings hide shorter ones behind them.</p>
+<h2>Skyscraper tips</h2>
+<ul>
+<li>A clue of 1 means the tallest building stands right next to that clue.</li>
+<li>A clue equal to the grid size (5 on a 5 by 5) means the buildings rise in order: 1, 2, 3, 4, 5.</li>
+<li>A high clue pushes tall buildings away from its edge; a low clue pulls them close.</li>
+</ul>
+<p>Every puzzle has exactly one solution and was checked by computer. Enjoyed these? Try our <a href="{base}/futoshiki/">futoshiki puzzles</a>.</p>""")
+
+ABOUT = """
+<p>Quiet Grid Puzzles makes calm, carefully checked puzzles: sudoku, logic grid puzzles, word searches, mazes and number logic. Every puzzle on this site is original and generated by our own software, which also checks that each one has exactly one solution that can be reached without guessing. That matters to us. Nothing is more frustrating than a puzzle that turns out to be broken.</p>
+<p>The puzzles on this site are free for personal, family and classroom use. Print as many as you like. If you would like a whole book of them, take a look at <a href="{base}/books/">our puzzle books and printable packs</a>. Buying one is the best way to keep this site going.</p>
+<p>Want a weekly puzzle feature for your newspaper, newsletter or community magazine? We offer a ready-to-print weekly puzzle column. <a href="https://payhip.com/b/g3PEp">Download a free sample</a>.</p>
+"""
+
+PRIVACY = """
+<p>This website does not use cookies, does not run analytics or advertising trackers, and does not collect any personal information. Puzzle progress you enter on screen stays in your own browser and is not sent anywhere.</p>
+<p>The site is hosted by GitHub Pages. GitHub may log technical information such as IP addresses for security purposes; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+<p>Links to our shop go to Payhip, and links to our books go to Amazon. Those sites have their own privacy policies. If this policy changes (for example if we add analytics or advertising), we will update this page first.</p>
+"""

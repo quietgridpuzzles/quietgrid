@@ -1,0 +1,367 @@
+"""Render the static site into _site/ from data/library.json and data/daily/*.json."""
+import os, json, glob, html, shutil, datetime, re
+import content as C
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "_site")
+SITE = os.environ.get("SITE_URL", "https://quietgridpuzzles.github.io/quietgrid").rstrip("/")
+BASE = re.sub(r"^https?://[^/]+", "", SITE)  # "/quietgrid"
+NAME = "Quiet Grid Puzzles"
+E = html.escape
+
+SHOP = "https://payhip.com/QuietGridPuzzles"
+PAY = {k: "https://payhip.com/b/" + v for k, v in dict(sampler="QmsLw", bundle="0xCqY", mazes="yJ4w0", numlogic="Oy6s5",
+       sudoku="Iov5w", logic2="oDJb6", logic1="XwvQP", column="g3PEp").items()}
+AMAZON = "https://www.amazon.com/s?k=%22Quiet+Grid+Puzzles%22&i=stripbooks"
+
+PROMO = {
+ "sudoku": ("Want 100 more?", "<em>Large Print Sudoku for Adults</em>: 100 easy and medium puzzles, one big grid per page, with answers.",
+            [("Paperback on Amazon", AMAZON), ("Printable PDF, $3.99", PAY["sudoku"])]),
+ "logic": ("Love logic grids?", "<em>Logic Grid Puzzles for Adults</em>, Volumes 1 and 2: 200 original puzzles with solving grids and full answers.",
+           [("Paperbacks on Amazon", AMAZON), ("Volume 1 printable PDF", PAY["logic1"]), ("Volume 2 printable PDF", PAY["logic2"])]),
+ "ws": ("A whole book of these", "<em>Large Print Word Search for Adults</em>: 100 themed puzzles in big, bold letters, one per page, with answers.",
+        [("Paperback on Amazon", AMAZON)]),
+ "maze": ("100 mazes in one pack", "<em>Mazes for Kids Ages 6 to 9</em>: 100 mazes from easy to challenge, one per page, with answers. Print as many copies as you need.",
+          [("Printable PDF, $3.99", PAY["mazes"])]),
+ "numlogic": ("100 more number puzzles", "<em>Number Logic Puzzles</em>: 50 futoshiki and 50 skyscraper puzzles, 5x5 and 6x6, with rules, tips and answers.",
+              [("Printable PDF, $3.99", PAY["numlogic"])]),
+}
+
+def write(path, text):
+    full = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith((".xml", ".txt", ".html", ".css", ".js")) else os.path.join(OUT, path.strip("/"))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w").write(text)
+
+NAV = [("Sudoku", "/sudoku/"), ("Logic Puzzles", "/logic-puzzles/"), ("Word Search", "/word-search/"),
+       ("Mazes", "/mazes/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Books", "/books/")]
+PAGES = []  # (path, priority) for sitemap
+
+def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None):
+    if not noindex: PAGES.append(path)
+    canon = SITE + path
+    nav = "".join(f'<a href="{BASE}{u}">{E(t)}</a>' for t, u in NAV)
+    bc = ""
+    if crumbs:
+        bc = '<nav class="crumbs" aria-label="Breadcrumb"><a href="' + BASE + '/">Home</a>' + "".join(
+            f' / <a href="{BASE}{u}">{E(t)}</a>' for t, u in crumbs) + "</nav>"
+        items = [("Home", "/")] + crumbs + [(h1 or title, path)]
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + u} for i, (t, u) in enumerate(items)]}
+        jsonld = (jsonld or []) + [ld]
+    tools = ('<div class="printbar noprint"><button onclick="qgPrint(false)">Print puzzles</button>'
+             '<button onclick="qgPrint(true)">Print with answers</button></div>') if printable else ""
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (jsonld or []))
+    full_title = title if title.endswith(NAME) or path == "/" else f"{title} | {NAME}"
+    write(path, f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(full_title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{canon}">
+{'<meta name="robots" content="noindex,follow">' if noindex else ''}
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="{NAME}">
+<link rel="icon" href="{BASE}/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{BASE}/assets/site.css">
+{ld}
+</head><body>
+<header class="noprint"><div class="wrap"><a class="logo" href="{BASE}/"><span class="mark"></span>{NAME}</a><nav class="main">{nav}</nav></div></header>
+<main class="wrap">{bc}<h1>{E(h1 or title)}</h1>{tools}
+{body}
+</main>
+<footer class="noprint"><div class="wrap">
+<p><strong>{NAME}</strong>: free printable puzzles, checked by computer for exactly one solution.</p>
+<p><a href="{BASE}/books/">Puzzle books</a> · <a href="{SHOP}">Printable shop</a> · <a href="{BASE}/about/">About</a> · <a href="{BASE}/privacy/">Privacy</a></p>
+<p class="small">Free for personal, family and classroom use. © {datetime.date.today().year} {NAME}</p>
+</div></footer>
+<script src="{BASE}/assets/site.js"></script>
+</body></html>""")
+
+def promo(key):
+    h, t, links = PROMO[key]
+    btns = "".join(f'<a class="btn" href="{u}">{E(l)}</a>' for l, u in links)
+    return f'<aside class="promo noprint"><h2>{E(h)}</h2><p>{t}</p><p>{btns}</p></aside>'
+
+def sampler():
+    return (f'<aside class="promo soft noprint"><h2>Free puzzle sampler</h2><p>Get a free printable sampler with a few puzzles from every one of our books. '
+            f'Download it, print it, and see which kind you like best.</p><p><a class="btn" href="{PAY["sampler"]}">Get the free sampler</a></p></aside>')
+
+# ---------- puzzle renderers ----------
+def sudoku_html(p, big=False, pid=""):
+    g = p["grid"]; rows = []
+    for r in range(9):
+        cells = []
+        for c in range(9):
+            v = g[r*9+c]
+            cells.append(f'<td class="given">{v}</td>' if v else '<td><input inputmode="numeric" maxlength="1" aria-label="row %d column %d"></td>' % (r+1, c+1))
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    sol = "".join(map(str, p["sol"]))
+    return f'<table class="sudoku{" big" if big else ""}" data-sol="{sol}" id="{pid}">' + "".join(rows) + "</table>" + \
+           '<p class="noprint actions"><button onclick="qgCheckSudoku(this)">Check</button> <button onclick="qgClear(this)">Clear</button> <span class="msg"></span></p>'
+
+def sudoku_sol_html(p, big=False):
+    s = p["sol"]; g = p["grid"]
+    rows = ["<tr>" + "".join(f'<td class="{"given" if g[r*9+c] else "filled"}">{s[r*9+c]}</td>' for c in range(9)) + "</tr>" for r in range(9)]
+    return f'<table class="sudoku small{" big" if big else ""}">' + "".join(rows) + "</table>"
+
+def logic_grid_html(p):
+    cats = p["cats"]; k = p["k"]; n = p["n"]
+    cols = cats[1:]                      # column categories: 1..k-1
+    rowcats = [cats[0]] + cats[:0:-1][:-1]  # 0, k-1, ..., 2
+    h = ['<table class="lgrid"><thead><tr><th class="corner" colspan="2"></th>']
+    for c in cols: h.append(f'<th class="cat" colspan="{n}">{E(c["label"])}</th>')
+    h.append('</tr><tr><th class="corner" colspan="2"></th>')
+    for ci, c in enumerate(cols):
+        for j, it in enumerate(c["items"]):
+            h.append(f'<th class="v{" sep" if j == 0 and ci else ""}"><span>{E(it)}</span></th>')
+    h.append("</tr></thead><tbody>")
+    for ri, rc in enumerate(rowcats):
+        ncols = len(cols) if ri == 0 else (k - 1 - ri)  # staircase
+        for j, it in enumerate(rc["items"]):
+            cls = ' class="gsep"' if j == 0 and ri else ""
+            h.append(f"<tr{cls}>")
+            if j == 0: h.append(f'<th class="rcat" rowspan="{n}"><span>{E(rc["label"])}</span></th>')
+            h.append(f'<th class="h">{E(it)}</th>')
+            for ci in range(len(cols)):
+                for jj in range(n):
+                    if ci < ncols: h.append(f'<td class="m{" sep" if jj == 0 and ci else ""}"></td>')
+                    else: h.append('<td class="void"></td>')
+            h.append("</tr>")
+    h.append("</tbody></table>")
+    return "".join(h)
+
+def logic_sol_html(p):
+    cats = p["cats"]; n = p["n"]
+    head = "".join(f"<th>{E(c['label'])}</th>" for c in cats)
+    rows = []
+    for i in range(n):
+        rows.append("<tr>" + "".join(f"<td>{E(c['items'][p['sol'][ci][i]])}</td>" for ci, c in enumerate(cats)) + "</tr>")
+    return f'<table class="answer"><tr>{head}</tr>{"".join(rows)}</table>'
+
+def logic_html(p, num, mystery=False):
+    clues = "".join(f"<li>{E(c)}</li>" for c in p["clues"])
+    ev = f'<p class="evidence"><strong>The evidence:</strong> {E(p["evidence"])} <strong>Who did it?</strong> ________________</p>' if mystery else ""
+    ans = logic_sol_html(p) + (f'<p><strong>Culprit:</strong> {E(p["culprit"])}</p>' if mystery else "")
+    return (f'<section class="puzzle"><h2>{num}{": " if isinstance(num, str) else ". "}{E(p["title"])} <span class="lvl">{p["level"].title()}</span></h2>'
+            f'<p class="intro">{E(p["intro"])}</p><div class="logicwrap"><ol class="clues">{clues}</ol>{logic_grid_html(p)}</div>{ev}'
+            f'<details class="solution"><summary>Show answer</summary>{ans}</details></section>')
+
+def ws_html(p, show=False):
+    N = p["N"]; hit = set()
+    if show:
+        for w, (x, y, dx, dy) in p["place"].items():
+            for i in range(len(w)): hit.add((x+dx*i, y+dy*i))
+    rows = []
+    for y, row in enumerate(p["grid"]):
+        rows.append("<tr>" + "".join(f'<td{" class=hit" if (x, y) in hit else ""}>{ch}</td>' for x, ch in enumerate(row)) + "</tr>")
+    t = f'<table class="ws{" small" if show else ""}">' + "".join(rows) + "</table>"
+    if show: return t
+    words = "".join(f"<li>{w}</li>" for w in sorted(p["words"]))
+    return t + f'<ul class="words">{words}</ul>'
+
+def maze_svg(m, solve=False, scale=None):
+    w, h, g = m["w"], m["h"], m["grid"]
+    s = scale or min(36, int(560 / max(w, h * 0.8)))
+    pad = s
+    W, H = w*s + 2*pad, h*s + 2*pad
+    L = []
+    for y in range(h):
+        for x in range(w):
+            o = g[y][x]; X, Y = pad + x*s, pad + y*s
+            if "N" not in o and not (x == 0 and y == 0): L.append(f"M{X} {Y}h{s}")
+            if "W" not in o: L.append(f"M{X} {Y}v{s}")
+            if x == w-1: L.append(f"M{X+s} {Y}v{s}")
+            if y == h-1 and x != w-1: L.append(f"M{X} {Y+s}h{s}")
+    sw = max(2, s // 9)
+    out = [f'<svg class="maze" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{m["level"]} maze">',
+           f'<path d="{"".join(L)}" stroke="#1d2b36" stroke-width="{sw}" stroke-linecap="square" fill="none"/>']
+    a = s * 0.35
+    out.append(f'<path d="M{pad + s/2} {pad - s*0.85} v{s*0.6} m-{a/2} -{a/2} l{a/2} {a/2} l{a/2} -{a/2}" stroke="#2e8b57" stroke-width="{sw}" fill="none"/>')
+    ex, ey = pad + (w-1)*s + s/2, pad + h*s + s*0.25
+    out.append(f'<path d="M{ex} {ey} v{s*0.6} m-{a/2} -{a/2} l{a/2} {a/2} l{a/2} -{a/2}" stroke="#c0392b" stroke-width="{sw}" fill="none"/>')
+    if solve:
+        pts = " ".join(f"{pad + x*s + s/2},{pad + y*s + s/2}" for x, y in m["path"])
+        out.append(f'<polyline points="{pad + s/2},{pad - s*0.3} {pts} {ex},{pad + h*s + s*0.3}" stroke="#d9534f" stroke-width="{max(2, s//5)}" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+def fut_html(p, solved=False):
+    n = p["n"]; giv = {(r, c): v for r, c, v in p["givens"]}
+    sign = {}
+    for a, b in p["ineq"]:
+        (r1, c1), (r2, c2) = a, b
+        if r1 == r2: sign[("h", r1, min(c1, c2))] = "&lt;" if c1 < c2 else "&gt;"
+        else: sign[("v", min(r1, r2), c1)] = "∧" if r1 < r2 else "∨"
+    cells = []
+    for R in range(2*n - 1):
+        for Cc in range(2*n - 1):
+            r, c = R // 2, Cc // 2
+            if R % 2 == 0 and Cc % 2 == 0:
+                v = p["sol"][r][c] if solved else giv.get((r, c), "")
+                cls = "c given" if (r, c) in giv else "c"
+                cells.append(f'<div class="{cls}">{v}</div>')
+            elif R % 2 == 0: cells.append(f'<div class="s">{sign.get(("h", r, c), "")}</div>')
+            elif Cc % 2 == 0: cells.append(f'<div class="s">{sign.get(("v", r, c), "")}</div>')
+            else: cells.append('<div class="s"></div>')
+    return f'<div class="fut{" small" if solved else ""}" style="--n:{n}">' + "".join(cells) + "</div>"
+
+def sky_html(p, solved=False):
+    n = p["n"]; cl = p["clues"]; giv = {(r, c): v for r, c, v in p["givens"]}
+    def z(v): return v if v else ""
+    rows = ["<tr><td class=k></td>" + "".join(f"<td class=k>{z(cl['top'][c])}</td>" for c in range(n)) + "<td class=k></td></tr>"]
+    for r in range(n):
+        cells = "".join(f'<td class="c{" given" if (r, c) in giv else ""}">{p["sol"][r][c] if solved else giv.get((r, c), "")}</td>' for c in range(n))
+        rows.append(f"<tr><td class=k>{z(cl['left'][r])}</td>{cells}<td class=k>{z(cl['right'][r])}</td></tr>")
+    rows.append("<tr><td class=k></td>" + "".join(f"<td class=k>{z(cl['bottom'][c])}</td>" for c in range(n)) + "<td class=k></td></tr>")
+    return f'<table class="sky{" small" if solved else ""}">' + "".join(rows) + "</table>"
+
+def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+# ---------- pages ----------
+def build_sudoku(lib):
+    lv_names = {"easy": "Easy", "medium": "Medium", "hard": "Hard", "large-print": "Large Print"}
+    cards = "".join(f'<a class="card" href="{BASE}/sudoku/{lv}/"><strong>{lv_names[lv]} sudoku</strong><span>{len(lib["sudoku"][lv])} free puzzles</span></a>' for lv in lv_names)
+    first = lib["sudoku"]["easy"][0]
+    body = (C.SUDOKU_HUB + f'<div class="cards noprint">{cards}</div>'
+            + f'<section class="puzzle"><h2>Try one now: easy sudoku</h2>{sudoku_html(first, pid="s0")}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(first)}</details></section>'
+            + C.SUDOKU_TIPS + promo("sudoku") + sampler())
+    page("/sudoku/", "Free Printable Sudoku Puzzles with Answers", "Free printable sudoku puzzles in easy, medium, hard and large print, each with answers. Print them or play online. No sign-up.",
+         body, h1="Free Printable Sudoku Puzzles")
+    for lv, (title, desc, intro) in C.SUDOKU_LEVEL.items():
+        big = lv == "large-print"
+        ps = lib["sudoku"][lv]
+        secs = "".join(f'<section class="puzzle"><h2>{lv_names[lv]} sudoku #{i+1}</h2>{sudoku_html(p, big, f"s{i}")}'
+                       f'<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p, big)}</details></section>' for i, p in enumerate(ps))
+        others = " · ".join(f'<a href="{BASE}/sudoku/{o}/">{lv_names[o]}</a>' for o in lv_names if o != lv)
+        page(f"/sudoku/{lv}/", title, desc, intro + secs + f'<p class="noprint">More sudoku: {others} · <a href="{BASE}/daily/">Today\'s daily sudoku</a></p>' + promo("sudoku"),
+             crumbs=[("Sudoku", "/sudoku/")], h1=title.split(":")[0])
+
+def build_logic(lib):
+    cards = "".join(f'<a class="card" href="{BASE}/logic-puzzles/{lv}/"><strong>{lv.title()} logic puzzles</strong><span>{len(lib["logic"][lv])} free puzzles</span></a>' for lv in lib["logic"])
+    cards += f'<a class="card" href="{BASE}/mystery-logic-puzzles/"><strong>Mystery whodunits</strong><span>{len(lib["mystery"])} free puzzles</span></a>'
+    body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + promo("logic") + sampler()
+    page("/logic-puzzles/", "Free Printable Logic Grid Puzzles with Answers", "Free printable logic grid puzzles for adults and kids, easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
+         body, h1="Free Printable Logic Grid Puzzles")
+    for lv, (title, desc, intro) in C.LOGIC_LEVEL.items():
+        secs = "".join(logic_html(p, i+1) for i, p in enumerate(lib["logic"][lv]))
+        others = " · ".join(f'<a href="{BASE}/logic-puzzles/{o}/">{o.title()}</a>' for o in lib["logic"] if o != lv)
+        page(f"/logic-puzzles/{lv}/", title, desc, intro + secs + f'<p class="noprint">More logic puzzles: {others} · <a href="{BASE}/mystery-logic-puzzles/">Mystery whodunits</a></p>' + promo("logic"),
+             crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1=title.replace(" with Answers", ""))
+    title, desc, intro = C.MYSTERY
+    secs = "".join(logic_html(p, i+1, mystery=True) for i, p in enumerate(lib["mystery"]))
+    page("/mystery-logic-puzzles/", title, desc, intro + secs + C.LOGIC_TIPS + promo("logic"), crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Printable Mystery Logic Puzzles")
+
+def build_ws(lib):
+    cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine&#39;s"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
+    page("/word-search/", "Free Printable Word Search Puzzles with Answers", "Free printable word searches by theme: Christmas, winter, Halloween, animals, gardens and more. Large clear letters, two levels, answers included.",
+         C.WS_HUB + f'<div class="cards noprint">{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
+    for t, (easy, hard) in lib["wordsearch"].items():
+        nice = t.replace("Valentines", "Valentine's")
+        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
+        secs = (f'<section class="puzzle"><h2>{E(nice)} word search (gentle)</h2>{ws_html(easy)}<details class="solution"><summary>Show answer</summary>{ws_html(easy, True)}</details></section>'
+                f'<section class="puzzle"><h2>{E(nice)} word search (challenging)</h2>{ws_html(hard)}<details class="solution"><summary>Show answer</summary>{ws_html(hard, True)}</details></section>')
+        rel = [x for x in lib["wordsearch"] if x != t]
+        i = list(lib["wordsearch"]).index(t)
+        more = " · ".join(f'<a href="{BASE}/word-search/{slug(x)}/">{E(x.replace("Valentines", "Valentine&#39;s"))}</a>' for x in (rel[i:] + rel[:i])[:6])
+        page(f"/word-search/{slug(t)}/", f"{nice} Word Search Printable (Free, with Answers)",
+             f"Free printable {nice.lower()} word search puzzles with answers: one gentle, one challenging. Large clear letters, one puzzle per page.",
+             intro + secs + f'<p class="noprint">More word searches: {more} · <a href="{BASE}/word-search/">All themes</a></p>' + promo("ws"),
+             crumbs=[("Word Search", "/word-search/")], h1=f"{nice} Word Search Printable")
+
+def build_mazes(lib):
+    cards = "".join(f'<a class="card" href="{BASE}/mazes/{lv}/"><strong>{lv.title()} mazes</strong><span>{len(lib["maze"][lv])} free mazes</span></a>' for lv in lib["maze"])
+    m0 = lib["maze"]["easy"][0]
+    page("/mazes/", "Free Printable Mazes for Kids with Answers", "Free printable mazes for kids in easy, medium and hard, one per page with answer keys. Bold lines, great for ages 4 to 10.",
+         C.MAZE_HUB + f'<div class="cards noprint">{cards}</div><section class="puzzle"><h2>Try one: easy maze</h2>{maze_svg(m0)}<details class="solution"><summary>Show answer</summary>{maze_svg(m0, True, 18)}</details></section>' + promo("maze") + sampler(),
+         h1="Free Printable Mazes for Kids")
+    for lv, (title, desc, intro) in C.MAZE_LEVEL.items():
+        secs = "".join(f'<section class="puzzle"><h2>{lv.title()} maze #{i+1}</h2>{maze_svg(m)}<details class="solution"><summary>Show answer</summary>{maze_svg(m, True, 14)}</details></section>' for i, m in enumerate(lib["maze"][lv]))
+        others = " · ".join(f'<a href="{BASE}/mazes/{o}/">{o.title()}</a>' for o in lib["maze"] if o != lv)
+        page(f"/mazes/{lv}/", title, desc, intro + secs + f'<p class="noprint">More mazes: {others}</p>' + promo("maze"), crumbs=[("Mazes", "/mazes/")], h1=title.split(":")[0])
+
+def build_numlogic(lib):
+    for key, (title, desc, intro), fn in (("futoshiki", C.FUTOSHIKI, fut_html), ("skyscrapers", C.SKYSCRAPERS, sky_html)):
+        secs = "".join(f'<section class="puzzle"><h2>{key.title()} #{i+1} <span class="lvl">{p["n"]}x{p["n"]}</span></h2>{fn(p)}<details class="solution"><summary>Show answer</summary>{fn(p, True)}</details></section>'
+                       for i, p in enumerate(lib[key]))
+        page(f"/{key}/", title, desc, intro.replace("{base}", BASE) + secs + promo("numlogic") + sampler(), h1=title.split(":")[0])
+
+def build_daily():
+    files = sorted(glob.glob(os.path.join(ROOT, "data", "daily", "*.json")))
+    if not files: return None
+    days = [json.load(open(f)) for f in files]
+    def daybody(d):
+        dt = datetime.date.fromisoformat(d["date"]); nice = dt.strftime("%A %-d %B %Y")
+        s = f'<p class="date">{nice}</p>'
+        for lv in ("easy", "medium", "hard"):
+            p = d["sudoku"][lv]
+            s += f'<section class="puzzle"><h2>Daily sudoku: {lv}</h2>{sudoku_html(p, pid="d"+lv)}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p)}</details></section>'
+        w = d["wordsearch"]
+        s += f'<section class="puzzle"><h2>Daily word search: {E(w["theme"])}</h2>{ws_html(w)}<details class="solution"><summary>Show answer</summary>{ws_html(w, True)}</details></section>'
+        m = d["maze"]
+        s += f'<section class="puzzle"><h2>Daily maze</h2>{maze_svg(m)}<details class="solution"><summary>Show answer</summary>{maze_svg(m, True, 14)}</details></section>'
+        if d.get("logic"): s += logic_html(d["logic"], "Daily logic puzzle")
+        return s
+    today = days[-1]
+    recent = list(reversed(days[-31:-1]))
+    arch = "".join(f'<li><a href="{BASE}/daily/{d["date"]}/">{datetime.date.fromisoformat(d["date"]).strftime("%A %-d %B %Y")}</a></li>' for d in recent)
+    intro = ("<p>Fresh puzzles every day: three daily sudoku puzzles (easy, medium and hard), a themed word search, a maze and a logic puzzle. "
+             "New puzzles appear each morning (European time). Print them, or solve the sudoku right on screen.</p>")
+    page("/daily/", "Daily Sudoku, Word Search and Logic Puzzle (Free, Printable)", "Free daily sudoku in three levels, plus a daily word search, maze and logic grid puzzle. New every morning, printable, with answers.",
+         intro + daybody(today) + (f'<h2 class="noprint">Previous days</h2><ul class="noprint">{arch}</ul>' if arch else "") + promo("sudoku"), h1="Today's Daily Puzzles")
+    for i, d in enumerate(days[:-1]):
+        nice = datetime.date.fromisoformat(d["date"]).strftime("%-d %B %Y")
+        page(f"/daily/{d['date']}/", f"Daily Puzzles for {nice}", f"Daily sudoku, word search, maze and logic puzzle for {nice}, with answers.",
+             daybody(d) + f'<p class="noprint"><a href="{BASE}/daily/">Today\'s puzzles</a></p>', crumbs=[("Daily", "/daily/")], noindex=True)
+    return today
+
+def build_books():
+    items = [
+      ("Logic Grid Puzzles for Adults", "100 original logic grid puzzles from easy to hard, with a solving grid on every page and full answers.", [("Paperback on Amazon", AMAZON), ("Printable PDF", PAY["logic1"])]),
+      ("Logic Grid Puzzles for Adults, Volume 2", "100 hard and expert logic grid puzzles for experienced solvers.", [("Paperback on Amazon", AMAZON), ("Printable PDF", PAY["logic2"])]),
+      ("Large Print Sudoku for Adults", "100 easy and medium sudoku, one extra-large grid per page.", [("Paperback on Amazon", AMAZON), ("Printable PDF", PAY["sudoku"])]),
+      ("Large Print Word Search for Adults", "100 themed word searches in big, bold letters, one per page.", [("Paperback on Amazon", AMAZON)]),
+      ("Number Logic Puzzles: Futoshiki and Skyscrapers", "50 futoshiki and 50 skyscraper puzzles with rules, tips and answers.", [("Printable PDF", PAY["numlogic"])]),
+      ("Mazes for Kids Ages 6 to 9", "100 mazes from easy to challenge, one per page, with answers.", [("Printable PDF", PAY["mazes"])]),
+      ("The Complete Printable Bundle", "Every printable pack in one download, at a discount.", [("Get the bundle", PAY["bundle"])]),
+    ]
+    body = ("<p>Every puzzle in our books is original and checked by computer for exactly one solution. Paperbacks ship from Amazon. "
+            "Printable PDFs come in US Letter and A4 sizes, so you can print as many copies as you need for your family or classroom.</p>")
+    body += '<div class="books">' + "".join(f'<div class="book"><h2>{E(t)}</h2><p>{E(d)}</p><p>' + "".join(f'<a class="btn" href="{u}">{E(l)}</a>' for l, u in ls) + "</p></div>" for t, d, ls in items) + "</div>"
+    body += sampler() + f'<p>Run a newspaper, newsletter or community magazine? <a href="{PAY["column"]}">Download a free sample of our weekly puzzle column</a>.</p>'
+    page("/books/", "Puzzle Books and Printable Puzzle Packs", "Puzzle books and printable PDF packs from Quiet Grid Puzzles: logic grids, large print sudoku, word search, mazes for kids and number logic.", body, printable=False)
+
+def build_home(lib, today):
+    tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
+             ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", "22 themes, two levels each"),
+             ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
+             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day")]
+    cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
+    teaser = ""
+    if today:
+        p = today["sudoku"]["easy"]
+        teaser = f'<section class="puzzle"><h2>Today\'s easy sudoku</h2>{sudoku_html(p, pid="home")}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p)}</details><p class="noprint"><a href="{BASE}/daily/">See all of today\'s puzzles</a></p></section>'
+    body = ("<p class=lead>Free printable puzzles for adults and kids: sudoku, logic grid puzzles, word searches, mazes and number logic. "
+            "Every puzzle is original, prints on its own page, comes with the answer, and was checked by computer to have exactly one solution. No sign-up, no clutter.</p>"
+            f'<div class="cards">{cards}</div>' + teaser + sampler())
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}]
+    page("/", f"Free Printable Puzzles with Answers | {NAME}", "Free printable sudoku, logic grid puzzles, word searches, mazes and futoshiki, with answers. Original puzzles, one per page, plus new daily puzzles.",
+         body, printable=False, jsonld=ld, h1="Free Printable Puzzles")
+
+def main():
+    lib = json.load(open(os.path.join(ROOT, "data", "library.json")))
+    if os.path.exists(OUT): shutil.rmtree(OUT)
+    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    PAGES.clear()
+    build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
+    today = build_daily(); build_books(); build_home(lib, today)
+    page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
+    page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
+    write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
+    lastmod = datetime.date.today().isoformat()
+    sm = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{lastmod}</lastmod></url>" for p in PAGES)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    print(f"built {len(PAGES)} indexable pages")
+
+if __name__ == "__main__":
+    main()
