@@ -7,10 +7,10 @@ mass-produced near-duplicate pages, no medical or invented claims.
 Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 
 ## Seasonal (publish 4-6 weeks before demand peaks)
-- [ ] New Year + January set (done for word search; add New Year maze + logic puzzle page) by 20 Dec
+- [x] Holiday packs (/holidays/): Christmas, New Year, Valentine's = word scramble + themed logic puzzles (gen/seasonal_themes.py, tools/make_seasonal.py)
 - [ ] Valentine's Day printable puzzle pack page (word search, maze, logic, cryptogram) by 5 Jan
-- [ ] St Patrick's Day word search + maze by 1 Feb
-- [ ] Easter pack (word search exists; add mazes, egg-hunt logic puzzle) by 20 Feb
+- [ ] St Patrick's Day pack (word search + scramble + logic theme) by 1 Feb
+- [ ] Easter pack (word search exists; add scramble + egg-hunt logic theme) by 20 Feb
 - [ ] Mother's Day / Father's Day, summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
 
 ## Guides (/guides/, 1-3 per week, 1,000+ words, diagrams drawn by our own engine)

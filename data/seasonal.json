@@ -1,0 +1,794 @@
+{
+"christmas": {
+"scramble": [
+{
+"clue": "SOINKTCG",
+"answer": "STOCKING"
+},
+{
+"clue": "SNTLEI",
+"answer": "TINSEL"
+},
+{
+"clue": "DEEREINR",
+"answer": "REINDEER"
+},
+{
+"clue": "SLCOAR",
+"answer": "CAROLS"
+},
+{
+"clue": "TNNEROAM",
+"answer": "ORNAMENT"
+},
+{
+"clue": "EWRAHT",
+"answer": "WREATH"
+},
+{
+"clue": "LNEADC",
+"answer": "CANDLE"
+},
+{
+"clue": "HIELGS",
+"answer": "SLEIGH"
+},
+{
+"clue": "SESEPNRT",
+"answer": "PRESENTS"
+},
+{
+"clue": "YLOLH",
+"answer": "HOLLY"
+},
+{
+"clue": "OMESETTLI",
+"answer": "MISTLETOE"
+},
+{
+"clue": "EGALN",
+"answer": "ANGEL"
+},
+{
+"clue": "ASRT",
+"answer": "STAR"
+},
+{
+"clue": "MOSNNWA",
+"answer": "SNOWMAN"
+},
+{
+"clue": "RCEKRAC",
+"answer": "CRACKER"
+},
+{
+"clue": "RKETYU",
+"answer": "TURKEY"
+}
+],
+"logic": [
+{
+"title": "The Cookie Swap",
+"intro": "Four neighbours met for the annual Christmas cookie swap. Use the clues to match each person to their cookies and tin.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Mila",
+"Oscar",
+"Tara",
+"Victor"
+]
+},
+{
+"label": "Cookies",
+"items": [
+"12",
+"18",
+"24",
+"30"
+]
+},
+{
+"label": "Tin",
+"items": [
+"blue",
+"green",
+"red",
+"tartan"
+]
+}
+],
+"clues": [
+"Mila brought 24 cookies.",
+"Oscar did not bring the tartan tin.",
+"Mila brought the blue tin.",
+"Victor brought 30 cookies.",
+"Tara brought 18 cookies.",
+"The neighbour with the green tin brought more cookies than Tara."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+0,
+1,
+3
+],
+[
+0,
+2,
+3,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 3,
+"level": "easy"
+},
+{
+"title": "The Cookie Swap",
+"intro": "Four neighbours met for the annual Christmas cookie swap. Use the clues to match each person to their cookie, tin and cookies.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Iris",
+"Jonas",
+"Sam",
+"Wren"
+]
+},
+{
+"label": "Cookie",
+"items": [
+"biscotti",
+"florentines",
+"gingerbread",
+"snickerdoodles"
+]
+},
+{
+"label": "Tin",
+"items": [
+"blue",
+"gold",
+"green",
+"tartan"
+]
+},
+{
+"label": "Cookies",
+"items": [
+"12",
+"18",
+"24",
+"30"
+]
+}
+],
+"clues": [
+"The neighbour with the blue tin brought more cookies than Jonas.",
+"Iris is either the neighbour with the gold tin or the snickerdoodles baker.",
+"Sam did not bake snickerdoodles.",
+"The neighbour with the blue tin brought more cookies than Sam.",
+"The florentines baker did not bring 12 cookies.",
+"The biscotti baker brought 12 more cookies than the gingerbread baker.",
+"The neighbour with the gold tin brought 18 cookies.",
+"The gingerbread baker is either the neighbour who brought 30 cookies or Iris.",
+"Jonas brought the tartan tin."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+3,
+1,
+0
+],
+[
+1,
+3,
+2,
+0
+],
+[
+1,
+0,
+2,
+3
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 8,
+"level": "medium"
+},
+{
+"title": "Carol Singers",
+"intro": "Four carol singers went door to door on Christmas Eve. Use the clues to match each person to their minutes and carol.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Clara",
+"Mila",
+"Sam",
+"Tara"
+]
+},
+{
+"label": "Minutes",
+"items": [
+"5 min",
+"10 min",
+"15 min",
+"20 min"
+]
+},
+{
+"label": "Carol",
+"items": [
+"Deck the Halls",
+"Jingle Bells",
+"O Holy Night",
+"Silent Night"
+]
+}
+],
+"clues": [
+"The singer who chose Silent Night sang 5 minutes longer than Tara.",
+"Sam sang 15 minutes longer than Mila.",
+"Mila chose O Holy Night.",
+"Tara chose Deck the Halls.",
+"Clara sang 5 minutes longer than Tara."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+0,
+3,
+1
+],
+[
+3,
+2,
+1,
+0
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 4,
+"level": "easy"
+},
+{
+"title": "Carol Singers",
+"intro": "Four carol singers went door to door on Christmas Eve. Use the clues to match each person to their carol, minutes and instrument.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Elena",
+"Priya",
+"Wren",
+"Yusuf"
+]
+},
+{
+"label": "Carol",
+"items": [
+"Away in a Manger",
+"Jingle Bells",
+"O Holy Night",
+"Silent Night"
+]
+},
+{
+"label": "Minutes",
+"items": [
+"5 min",
+"10 min",
+"15 min",
+"20 min"
+]
+},
+{
+"label": "Instrument",
+"items": [
+"flute",
+"guitar",
+"recorder",
+"violin"
+]
+}
+],
+"clues": [
+"The singer who chose Silent Night sang 5 minutes longer than Yusuf.",
+"The singer who chose Silent Night is either the singer who sang for 15 minutes or Yusuf.",
+"Elena chose Silent Night.",
+"The singer with the flute sang 10 minutes longer than the singer with the violin.",
+"The singer with the guitar sang 10 minutes longer than the singer who chose Away in a Manger.",
+"The singer who sang for 5 minutes is either Elena or the singer who chose O Holy Night.",
+"Priya sang for 20 minutes."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+1,
+2,
+0
+],
+[
+2,
+3,
+0,
+1
+],
+[
+0,
+1,
+3,
+2
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 8,
+"level": "medium"
+}
+]
+},
+"new-year": {
+"scramble": [
+{
+"clue": "SUTRIEONOL",
+"answer": "RESOLUTION"
+},
+{
+"clue": "DARLCENA",
+"answer": "CALENDAR"
+},
+{
+"clue": "SOLGA",
+"answer": "GOALS"
+},
+{
+"clue": "YAUJNRA",
+"answer": "JANUARY"
+},
+{
+"clue": "OTSTA",
+"answer": "TOAST"
+},
+{
+"clue": "TCEONIFT",
+"answer": "CONFETTI"
+},
+{
+"clue": "INIDHGTM",
+"answer": "MIDNIGHT"
+},
+{
+"clue": "FKRWORSEI",
+"answer": "FIREWORKS"
+},
+{
+"clue": "EANNLPR",
+"answer": "PLANNER"
+},
+{
+"clue": "TWUDONONC",
+"answer": "COUNTDOWN"
+},
+{
+"clue": "SRFEH",
+"answer": "FRESH"
+},
+{
+"clue": "OHEP",
+"answer": "HOPE"
+},
+{
+"clue": "YIRDA",
+"answer": "DIARY"
+},
+{
+"clue": "HECRSE",
+"answer": "CHEERS"
+},
+{
+"clue": "PESRLRKA",
+"answer": "SPARKLER"
+},
+{
+"clue": "LTREECAEB",
+"answer": "CELEBRATE"
+}
+],
+"logic": [
+{
+"title": "New Year's Resolutions",
+"intro": "Four friends each made a New Year's resolution at midnight. Use the clues to match each person to their hosting month and snack.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Bruno",
+"Clara",
+"Priya",
+"Yusuf"
+]
+},
+{
+"label": "Month",
+"items": [
+"January",
+"February",
+"March",
+"April"
+]
+},
+{
+"label": "Snack",
+"items": [
+"chocolate",
+"olives",
+"popcorn",
+"sausage rolls"
+]
+}
+],
+"clues": [
+"Bruno started 2 months later than the friend who brought popcorn.",
+"Clara started in January.",
+"The friend who brought chocolate started 2 months later than Yusuf.",
+"Priya started 1 month later than Bruno.",
+"The friend who started in February did not bring sausage rolls."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+0,
+3,
+1
+],
+[
+3,
+2,
+0,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 4,
+"level": "easy"
+},
+{
+"title": "New Year's Resolutions",
+"intro": "Four friends each made a New Year's resolution at midnight. Use the clues to match each person to their resolution, hosting month and snack.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Felix",
+"Oscar",
+"Priya",
+"Zoe"
+]
+},
+{
+"label": "Resolution",
+"items": [
+"Spanish",
+"baking bread",
+"cycling",
+"running"
+]
+},
+{
+"label": "Month",
+"items": [
+"January",
+"February",
+"March",
+"April"
+]
+},
+{
+"label": "Snack",
+"items": [
+"cheese straws",
+"chocolate",
+"mince pies",
+"sausage rolls"
+]
+}
+],
+"clues": [
+"Zoe did not bring chocolate.",
+"Zoe started 2 months later than the friend who resolved to take up baking bread.",
+"Oscar started 1 month later than the friend who resolved to take up baking bread.",
+"The friend who resolved to take up cycling is either the friend who brought sausage rolls or the friend who started in February.",
+"Felix resolved to take up Spanish.",
+"Zoe started 3 months later than the friend who brought mince pies.",
+"The friend who resolved to take up cycling started 1 month later than the friend who resolved to take up baking bread."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+2,
+1,
+3
+],
+[
+0,
+2,
+1,
+3
+],
+[
+2,
+3,
+1,
+0
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 5,
+"level": "medium"
+}
+]
+},
+"valentines": {
+"scramble": [
+{
+"clue": "SSOER",
+"answer": "ROSES"
+},
+{
+"clue": "HCECOALTO",
+"answer": "CHOCOLATE"
+},
+{
+"clue": "CIUPD",
+"answer": "CUPID"
+},
+{
+"clue": "TEHAR",
+"answer": "HEART"
+},
+{
+"clue": "ATEWHERTES",
+"answer": "SWEETHEART"
+},
+{
+"clue": "SDNALCE",
+"answer": "CANDLES"
+},
+{
+"clue": "OMPE",
+"answer": "POEM"
+},
+{
+"clue": "ONRMCAE",
+"answer": "ROMANCE"
+},
+{
+"clue": "CKTEOL",
+"answer": "LOCKET"
+},
+{
+"clue": "BBIONR",
+"answer": "RIBBON"
+},
+{
+"clue": "IRNGDAL",
+"answer": "DARLING"
+},
+{
+"clue": "ADCR",
+"answer": "CARD"
+},
+{
+"clue": "SSSIKE",
+"answer": "KISSES"
+},
+{
+"clue": "WELRFOS",
+"answer": "FLOWERS"
+},
+{
+"clue": "ITELANNVE",
+"answer": "VALENTINE"
+},
+{
+"clue": "MAERIDR",
+"answer": "ADMIRER"
+}
+],
+"logic": [
+{
+"title": "Valentine's Cards",
+"intro": "Four classmates each made a Valentine's card. Use the clues to match each person to their flower and hearts.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Hugo",
+"Iris",
+"Uma",
+"Victor"
+]
+},
+{
+"label": "Flower",
+"items": [
+"lilies",
+"roses",
+"tulips",
+"violets"
+]
+},
+{
+"label": "Hearts",
+"items": [
+"3 hearts",
+"4 hearts",
+"5 hearts",
+"6 hearts"
+]
+}
+],
+"clues": [
+"Uma stuck on 2 hearts more than Victor.",
+"The classmate who drew violets stuck on 3 hearts more than Hugo.",
+"The classmate who stuck on 4 hearts did not draw lilies.",
+"The classmate who drew tulips stuck on 2 hearts more than Hugo."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+2,
+3,
+1
+],
+[
+0,
+2,
+3,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 4,
+"level": "easy"
+},
+{
+"title": "Valentine's Cards",
+"intro": "Four classmates each made a Valentine's card. Use the clues to match each person to their envelope, hearts and flower.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Iris",
+"Kira",
+"Leo",
+"Yusuf"
+]
+},
+{
+"label": "Envelope",
+"items": [
+"gold",
+"pink",
+"purple",
+"red"
+]
+},
+{
+"label": "Hearts",
+"items": [
+"3 hearts",
+"4 hearts",
+"5 hearts",
+"6 hearts"
+]
+},
+{
+"label": "Flower",
+"items": [
+"lilies",
+"sunflowers",
+"tulips",
+"violets"
+]
+}
+],
+"clues": [
+"Of the classmate who stuck on 4 hearts and the classmate who stuck on 5 hearts, one is Kira and the other is Iris.",
+"The classmate who drew violets stuck on more hearts than the classmate who drew lilies.",
+"Iris stuck on 2 hearts more than Leo.",
+"The classmate with the pink envelope did not draw violets.",
+"Yusuf used a purple envelope.",
+"The classmate who drew tulips is either the classmate who stuck on 4 hearts or the classmate who stuck on 5 hearts.",
+"The classmate with the red envelope stuck on 1 heart more than the classmate who drew violets."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+0,
+1,
+2
+],
+[
+2,
+1,
+0,
+3
+],
+[
+2,
+3,
+0,
+1
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 4,
+"level": "medium"
+}
+]
+}
+}

@@ -150,3 +150,39 @@ PRIVACY = """
 <p>The site is hosted by GitHub Pages. GitHub may log technical information such as IP addresses for security purposes; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <p>Links to our shop go to Payhip, and links to our books go to Amazon. Those sites have their own privacy policies. If this policy changes (for example if we add analytics or advertising), we will update this page first.</p>
 """
+
+HOLIDAYS = {
+ "christmas": dict(
+   name="Christmas", ws=["christmas", "winter-weather"],
+   title="Free Printable Christmas Puzzles: Word Scramble and Logic Puzzles",
+   desc="Free printable Christmas puzzles with answers: a Christmas word scramble and four festive logic grid puzzles (cookie swap, carol singers). Great for family games and classrooms.",
+   intro="""<p>A small pack of Christmas puzzles to print for the holidays: a Christmas word scramble with sixteen festive words, and four Christmas logic puzzles, an easy and a medium version of two stories. At a cookie swap, neighbours compare their tins; on Christmas Eve, a group of carol singers goes from door to door. Everything here is free, original and comes with answers.</p>""",
+   ideas="""<h2>Ways to use these Christmas puzzles</h2>
+<ul>
+<li><strong>Scramble race at the table.</strong> Hand out the word scramble while the turkey rests. The first person to unscramble ten words picks the first cracker.</li>
+<li><strong>Logic puzzle in pairs.</strong> The easy cookie swap puzzle is a good first logic puzzle for kids from about age 9, especially with a grown-up reading the clues aloud.</li>
+<li><strong>Classroom countdown.</strong> Use one puzzle a day in the last week of term, then finish with the <a href="{base}/word-search/christmas/">Christmas word search</a>.</li>
+</ul>"""),
+ "new-year": dict(
+   name="New Year", ws=["new-year", "winter-weather"],
+   title="Free Printable New Year Puzzles: Word Scramble and Logic Puzzles",
+   desc="Free printable New Year puzzles with answers: a New Year's Eve word scramble and a New Year's resolutions logic puzzle in two levels. For parties, families and classrooms.",
+   intro="""<p>Puzzles for the turn of the year: a New Year word scramble with sixteen words from <em>countdown</em> to <em>confetti</em>, and a logic puzzle about five friends and their New Year's resolutions, in an easy and a medium version. Print a few for a New Year's Eve party, or use them as a calm first-day-back activity in January.</p>""",
+   ideas="""<h2>Ideas for New Year's Eve and January</h2>
+<ul>
+<li><strong>Countdown challenge.</strong> Start the word scramble at 11:45 pm. Whoever has the most words at midnight wins the first toast.</li>
+<li><strong>Back to school.</strong> The resolutions puzzle works well as a January morning task and leads nicely into pupils writing their own resolutions.</li>
+<li>Pair it with the <a href="{base}/word-search/new-year/">New Year word search</a> for a three-puzzle set.</li>
+</ul>"""),
+ "valentines": dict(
+   name="Valentine's Day", ws=["valentines-day"],
+   title="Free Printable Valentine's Day Puzzles: Word Scramble and Logic Puzzle",
+   desc="Free printable Valentine's Day puzzles with answers: a Valentine word scramble and a Valentine's cards logic puzzle in two levels. Great for class parties and cards.",
+   intro="""<p>Sweet and simple Valentine's Day puzzles: a Valentine word scramble with sixteen words from <em>Cupid</em> to <em>sweetheart</em>, and a logic puzzle about a class making Valentine's cards, in an easy and a medium version. They suit a class party, a rainy February afternoon, or a little puzzle slipped inside a card.</p>""",
+   ideas="""<h2>Valentine's Day puzzle ideas</h2>
+<ul>
+<li><strong>Class party station.</strong> Put the scramble on one table and the <a href="{base}/word-search/valentines-day/">Valentine's word search</a> on another, and let children rotate.</li>
+<li><strong>Puzzle in a card.</strong> Fold the easy logic puzzle into a card with the answer in a sealed envelope.</li>
+<li><strong>For couples.</strong> Solve the medium logic puzzle together over breakfast. It takes about fifteen minutes.</li>
+</ul>"""),
+}

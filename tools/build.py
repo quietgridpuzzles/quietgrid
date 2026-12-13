@@ -265,6 +265,32 @@ def build_sudoku(lib):
         page(f"/sudoku/{lv}/", title, desc, intro.replace("{base}", BASE) + secs + f'<p class="noprint">More sudoku: {others} · <a href="{BASE}/daily/">Today\'s daily sudoku</a></p>' + promo("sudoku"),
              crumbs=[("Sudoku", "/sudoku/")], h1=title.split(":")[0])
 
+def scramble_html(items, show=False):
+    if show:
+        return '<ol class="scr ans">' + "".join(f"<li><span>{x['clue']}</span> {x['answer']}</li>" for x in items) + "</ol>"
+    return '<ol class="scr">' + "".join(f"<li><span>{x['clue']}</span> <i></i></li>" for x in items) + "</ol>"
+
+def build_holidays(lib):
+    data = json.load(open(os.path.join(ROOT, "data", "seasonal.json")))
+    cards = []
+    for key, H in C.HOLIDAYS.items():
+        d = data[key]; nm = H["name"]
+        body = H["intro"]
+        body += (f'<section class="puzzle"><h2>{E(nm)} word scramble</h2><p>Unscramble the letters to find {len(d["scramble"])} {E(nm)} words.</p>'
+                 f'{scramble_html(d["scramble"])}<details class="solution"><summary>Show answers</summary>{scramble_html(d["scramble"], True)}</details></section>')
+        for i, p in enumerate(d["logic"]):
+            body += logic_html(p, f"{nm} logic puzzle {i+1}")
+        body += H["ideas"].replace("{base}", BASE)
+        more = " · ".join(f'<a href="{BASE}/word-search/{w}/">{E(w.replace("-", " ").title())} word search</a>' for w in H["ws"])
+        body += f'<p class="noprint">More {E(nm)} printables: {more} · <a href="{BASE}/holidays/">All holiday puzzles</a></p>' + promo("logic") + sampler()
+        path = f"/holidays/{key}-puzzles/"
+        page(path, H["title"], H["desc"], body, crumbs=[("Holiday Puzzles", "/holidays/")], h1=f"{nm} Puzzles Printable")
+        cards.append(f'<a class="card" href="{BASE}{path}"><strong>{E(nm)} puzzles</strong><span>Word scramble and {len(d["logic"])} logic puzzles</span></a>')
+    page("/holidays/", "Free Printable Holiday Puzzles for Every Season", "Free printable holiday puzzles: Christmas, New Year and Valentine's Day word scrambles, logic puzzles and word searches, with answers.",
+         "<p>Seasonal puzzle packs for the holidays, each with an original word scramble and themed logic puzzles, plus matching word searches. New packs are added a few weeks before each holiday.</p>"
+         f'<div class="cards">{"".join(cards)}</div>' + f'<p>Seasonal word searches: <a href="{BASE}/word-search/halloween/">Halloween</a> · <a href="{BASE}/word-search/thanksgiving/">Thanksgiving</a> · <a href="{BASE}/word-search/easter/">Easter</a> · <a href="{BASE}/word-search/">all themes</a></p>',
+         printable=False, h1="Holiday Puzzles")
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -398,7 +424,7 @@ def build_home(lib, today):
     tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
              ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", "22 themes, two levels each"),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
-             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day")]
+             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples")]
     cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
     teaser = ""
     if today:
@@ -417,7 +443,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_guides()
+    today = build_daily(); build_books(); build_home(lib, today); build_guides(); build_holidays(lib)
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
