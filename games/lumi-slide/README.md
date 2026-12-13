@@ -12,4 +12,4 @@ SDK use: gameplayStart/Stop, loadingStart/Stop, happytime, midgame ad every 3+ l
 between levels (from level 6), rewarded ad for +2 hints (only when out of hints), muteAudio
 setting honoured, progress saved via SDK data module (localStorage elsewhere).
 
-Upload zip: index.html, core.js, levels.js, game.js.
+Upload zip: index.html, core.js, art.js, levels.js, game.js.
