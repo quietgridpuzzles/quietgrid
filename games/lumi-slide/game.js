@@ -433,7 +433,7 @@
     function light(x, y, r, col, a) { var g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace('A', a)); g.addColorStop(1, col.replace('A', 0)); cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2); }
     if (G.lumiPos) light(G.lumiPos[0], G.lumiPos[1], TS * 2.4, 'rgba(255,170,80,A)', 0.2);
     var got = G.anim ? G.anim.prev.got : G.s.got;
-    G.L.sparks.forEach(function (c, k) { if (!(got & (1 << k))) { var p = cxy(c); light(p[0], p[1], TS * 1.1, 'rgba(255,210,90,A)', 0.22 + 0.06 * Math.sin(t * 3 + k)); } });
+    G.L.sparks.forEach(function (c, k) { if (!(got & (1 << k))) { var p = cxy(c); light(p[0], p[1], TS * 0.8, 'rgba(255,210,90,A)', 0.14); } });
     if (G.L.exit >= 0 && C.allGot(G.L, G.s)) { var e = cxy(G.L.exit); light(e[0], e[1], TS * 2, 'rgba(255,220,120,A)', 0.35); }
     cx.globalCompositeOperation = 'source-over';
     cx.fillStyle = bgVig; cx.fillRect(0, 0, W, H);
@@ -476,10 +476,21 @@
       var x = OX + (i % L.w) * TS, y = OY + Math.floor(i / L.w) * TS, tt = L.tiles[i];
       if (SP) {
         var ti = TS * 0.02, isH = C.isHole(L, view, i), fl2 = (L.holeAt[i] !== undefined) || (L.crackAt[i] !== undefined && (fill & (1 << (16 + L.crackAt[i]))));
-        cx.drawImage(SPR[isH ? 'tile_hole' : (tt === 'c' && !fl2) ? 'tile_crack' : 'tile_ice'], x + ti, y + ti, TS - ti * 2, TS - ti * 2);
-        if (!isH) { cx.fillStyle = 'rgba(225,240,255,.22)'; rr(x + ti, y + ti, TS - ti * 2, TS - ti * 2, TS * 0.1); cx.fill(); }
-        if (fl2 && !isH) { cx.fillStyle = 'rgba(70,55,50,.55)'; rr(x + ti, y + ti, TS - ti * 2, TS - ti * 2, TS * 0.1); cx.fill(); }
-        if (C.ARROW[tt] !== undefined && !isH) { var ar = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][C.ARROW[tt]]; cx.save(); cx.translate(x + TS / 2, y + TS / 2); cx.rotate(ar); var aim = SPR.arrow, ak = TS * 0.92 / aim.width; cx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 4); cx.drawImage(aim, -aim.width * ak / 2, -aim.height * ak / 2, aim.width * ak, aim.height * ak); cx.globalAlpha = 1; cx.restore(); }
+        if (isH) { cx.drawImage(SPR.tile_hole, x + ti, y + ti, TS - ti * 2, TS - ti * 2); cx.fillStyle = 'rgba(15,25,60,.3)'; rr(x + ti, y + ti, TS - ti * 2, TS - ti * 2, TS * 0.12); cx.fill(); }
+        else {
+          var lp2 = TS * 0.07, top2 = fl2 ? ['#b5aaa2', '#978a82', '#6f625c'] : ['#d7eefa', '#b4dbf1', '#86b7da'];
+          cx.fillStyle = top2[2]; rr(x + ti, y + ti + lp2, TS - ti * 2, TS - ti * 2 - lp2, TS * 0.12); cx.fill();
+          var tg2 = cx.createLinearGradient(x, y, x, y + TS); tg2.addColorStop(0, top2[0]); tg2.addColorStop(1, top2[1]);
+          cx.fillStyle = tg2; rr(x + ti, y + ti, TS - ti * 2, TS - ti * 2 - lp2, TS * 0.12); cx.fill();
+          cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = Math.max(1, TS * 0.02); rr(x + ti + 1, y + ti + 1, TS - ti * 2 - 2, TS - ti * 2 - lp2 - 2, TS * 0.11); cx.stroke();
+          if (!fl2) { cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.moveTo(x + TS * 0.2, y + TS * 0.5); cx.lineTo(x + TS * 0.45, y + TS * 0.22); cx.lineTo(x + TS * 0.53, y + TS * 0.22); cx.lineTo(x + TS * 0.28, y + TS * 0.5); cx.fill(); }
+          if (tt === 'c' && !fl2) {
+            cx.strokeStyle = 'rgba(90,140,190,.85)'; cx.lineWidth = Math.max(1.2, TS * 0.03); cx.lineCap = 'round'; cx.beginPath();
+            cx.moveTo(x + TS * 0.18, y + TS * 0.24); cx.lineTo(x + TS * 0.45, y + TS * 0.46); cx.lineTo(x + TS * 0.38, y + TS * 0.76);
+            cx.moveTo(x + TS * 0.45, y + TS * 0.46); cx.lineTo(x + TS * 0.82, y + TS * 0.38); cx.moveTo(x + TS * 0.62, y + TS * 0.42); cx.lineTo(x + TS * 0.7, y + TS * 0.7); cx.stroke();
+          }
+        }
+        if (C.ARROW[tt] !== undefined && !isH) { var ar = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][C.ARROW[tt]]; cx.save(); cx.translate(x + TS / 2, y + TS / 2 - TS * 0.03); cx.rotate(ar); var aim = SPR.arrow, ak = TS * 0.78 / aim.width; cx.globalAlpha = 0.75; cx.drawImage(aim, -aim.width * ak / 2, -aim.height * ak / 2, aim.width * ak, aim.height * ak); cx.globalAlpha = 1; cx.restore(); }
         continue;
       }
       if (C.isHole(L, view, i)) {
@@ -516,9 +527,9 @@
     for (i = 0; i < L.tiles.length; i++) {
       x = OX + (i % L.w) * TS; y = OY + Math.floor(i / L.w) * TS; tt = L.tiles[i];
       if (SP) {
-        if (tt === '#') spr('rock' + (1 + (LumiArt.hash(i * 7 + L.w) * 3 | 0)), x + TS / 2, y + TS * 1.0, TS * 1.16);
-        else if (tt === 's' && !C.isHole(L, view, i)) spr('snowmound', x + TS / 2, y + TS * 0.95, TS * 0.98);
-        if (i === L.exit) spr(allGot ? 'lantern_on' : 'lantern_off', x + TS / 2, y + TS * 0.95, TS * 1.45);
+        if (tt === '#') spr('rock' + (1 + (LumiArt.hash(i * 7 + L.w) * 3 | 0)), x + TS / 2, y + TS * 0.95, TS * 0.98);
+        else if (tt === 's' && !C.isHole(L, view, i)) spr('snowmound', x + TS / 2, y + TS * 0.9, TS * 0.86);
+        if (i === L.exit) spr(allGot ? 'lantern_on' : 'lantern_off', x + TS / 2, y + TS * 0.92, TS * 1.25);
         if (i === L.exit && !allGot) { cx.fillStyle = 'rgba(30,20,40,.75)'; cx.beginPath(); cx.arc(x + TS * 0.8, y + TS * 0.22, TS * 0.17, 0, 6.283); cx.fill(); cx.fillStyle = '#ffe9b0'; cx.font = 'bold ' + Math.round(TS * 0.22) + 'px "Trebuchet MS",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(L.sparks.length - popcount(got)), x + TS * 0.8, y + TS * 0.23); }
         continue;
       }
@@ -535,13 +546,13 @@
     L.sparks.forEach(function (c, k) {
       if (got & (1 << k)) return;
       var p = cxy(c), bob = Math.sin(t * 3 + k) * TS * 0.05;
-      if (SP) { spr('spark', p[0], p[1] + TS * 0.33 + bob, TS * (0.66 + 0.04 * Math.sin(t * 5 + k))); return; }
+      if (SP) { spr('spark', p[0], p[1] + TS * 0.3 + bob, TS * (0.6 + 0.03 * Math.sin(t * 5 + k))); return; }
       cx.shadowColor = '#ffd75e'; cx.shadowBlur = TS * 0.4; cx.fillStyle = '#ffd75e';
       drawStar(p[0], p[1] + bob, TS * 0.27, t * 0.8 + k); cx.fill(); cx.shadowBlur = 0; cx.strokeStyle = '#e07b1f'; cx.lineWidth = Math.max(1.5, TS * 0.035); cx.lineJoin = 'round'; cx.stroke();
     });
     // blocks
     function drawBlock(px, py) {
-      if (SP) { spr('crate', px, py + TS * 0.46, TS * 0.98); return; }
+      if (SP) { spr('crate', px, py + TS * 0.42, TS * 0.84); return; }
       var h = TS * 0.14, sz = TS * 0.74;
       cx.fillStyle = 'rgba(10,30,70,.35)'; cx.beginPath(); cx.ellipse(px, py + TS * 0.3, TS * 0.42, TS * 0.13, 0, 0, 6.283); cx.fill();
       cx.fillStyle = '#7a5733'; rr(px - sz / 2, py - sz / 2 - h + h, sz, sz, TS * 0.14); cx.fill();
