@@ -1,0 +1,38 @@
+# Site roadmap (work queue for the website sessions)
+
+Goal: search traffic that buys our books and Payhip packs. Rule: fewer, better pages. Every new page must
+be useful on its own (original puzzles, real explanation, worked examples). No templated filler, no
+mass-produced near-duplicate pages, no medical or invented claims.
+
+Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
+
+## Seasonal (publish 4-6 weeks before demand peaks)
+- [ ] New Year + January set (done for word search; add New Year maze + logic puzzle page) by 20 Dec
+- [ ] Valentine's Day printable puzzle pack page (word search, maze, logic, cryptogram) by 5 Jan
+- [ ] St Patrick's Day word search + maze by 1 Feb
+- [ ] Easter pack (word search exists; add mazes, egg-hunt logic puzzle) by 20 Feb
+- [ ] Mother's Day / Father's Day, summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
+
+## Guides (/guides/, 1-3 per week, 1,000+ words, diagrams drawn by our own engine)
+- [ ] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams
+- [ ] How to solve logic grid puzzles: full worked example, step by step
+- [ ] Futoshiki strategy guide; skyscrapers strategy guide
+- [ ] Puzzle activities for seniors and care homes (practical, no health claims)
+- [ ] Puzzles in the classroom: ideas by age, early finisher packs
+- [ ] Host a mystery puzzle party (uses whodunit puzzles)
+
+## Engine work (unique content competitors can't copy)
+- [ ] Technique-graded sudoku solver (naked/hidden pairs, pointing, box-line, X-wing); real "expert" level
+      and technique-practice pages ("X-wing sudoku puzzles")
+- [ ] Nonograms / picross generator (unique-solution check) + section
+- [ ] Cryptograms (public-domain quotes) + section
+- [ ] Kakuro generator + section
+- [ ] Word ladders / kids crosswords
+- [ ] Each new type -> also a KDP book + Payhip pack (hand to the book sessions)
+
+## Site quality
+- [ ] Play online for word search (drag select), futoshiki, skyscrapers; progress saved
+- [ ] Social/OG images per section; Pinterest-ready pin images per page
+- [ ] Amazon links: switch search link to real product links once ASINs known
+- [ ] Bing Webmaster Tools (Jay, project Gmail)
+- [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions
