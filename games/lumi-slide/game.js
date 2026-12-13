@@ -75,7 +75,7 @@
       this.startMusic();
     },
     loadAll: function () {
-      var self = this, names = ['spark1', 'spark2', 'spark3', 'bump1', 'bump2', 'bump3', 'crack1', 'crack2', 'snow1', 'snow2', 'push1', 'fall', 'open', 'click', 'undo', 'win', 'win3'];
+      var self = this, names = ['spark1', 'spark2', 'spark3', 'bump1', 'bump2', 'bump3', 'crack1', 'crack2', 'snow1', 'snow2', 'push1', 'fall', 'open', 'click', 'undo', 'win', 'chime'];
       names.forEach(function (n) {
         var src = (window.LUMI_SFX && window.LUMI_SFX[n]) || ('sfx/' + n + '.mp3');
         var got = function (ab) { try { self.ctx.decodeAudioData(ab, function (b) { self.buf[n] = b; }, function () { }); } catch (e) { } };
@@ -94,8 +94,9 @@
     play: function (n, vol, rate) {
       var b = this.buf[n]; if (!b || !this.ctx || this.muted()) return !!b;
       var s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = vol == null ? 0.8 : vol;
-      s.connect(g); g.connect(this.master); s.start(); return true;
+      s.connect(g); g.connect(this.master); s.start(); this.last = s; return true;
     },
+    stopWin: function () { try { if (this.winSrc) this.winSrc.stop(); } catch (e) { } this.winSrc = null; },
     pick: function (a) { return a[Math.random() * a.length | 0]; },
     click: function () { this.play('click', 0.5); },
     undoS: function () { this.play('undo', 0.5); },
@@ -126,7 +127,9 @@
     crack: function () { this.play(this.pick(['crack1', 'crack2']), 0.7) || this.noise(0.12, 900, 0.5); },
     push: function () { this.play('push1', 0.8) || this.tone(110, 0.25, 'sawtooth', 0.12, 60); },
     splash: function () { this.play('fall', 0.8); this.noise(0.35, 500, 0.35); this.tone(300, 0.3, 'sine', 0.12, 80); },
-    win: function (perfect) { if (this.play(perfect ? 'win3' : 'win', 0.75)) return; var n = [523, 659, 784, 1047]; for (var i = 0; i < 4; i++) this.tone(n[i], 0.3, 'triangle', 0.25, null, i * 0.09); },
+    win: function (perfect, world) {
+      this.stopWin();
+      if (this.play(world ? 'win' : 'chime', world ? 0.7 : 0.75, perfect && !world ? 1.12 : 1)) { this.winSrc = this.last; if (perfect && !world) this.play('spark3', 0.45, 1.5); return; } var n = [523, 659, 784, 1047]; for (var i = 0; i < 4; i++) this.tone(n[i], 0.3, 'triangle', 0.25, null, i * 0.09); },
     open: function () { this.play('open', 0.6) || this.tone(660, 0.4, 'sine', 0.2, 1320); }
   };
 
@@ -173,6 +176,7 @@
     if (daily) { G.dailyKey = todayKey(); G.lv = dailyLevel(G.dailyKey); G.wi = 5; }
     else if (COVER) { G.wi = 3; G.lv = W > H * 1.3 ? { w: 7, h: 4, par: 1, rows: ['.#..*.s', '.......', 'P....*E', '^.#..v.'] } : { w: 5, h: 5, par: 1, rows: ['.#.*.', '.....', 'P..*E', '..#..', 's.^.#'] }; }
     else { G.wi = wi; G.li = li; G.lv = WORLDS[wi].levels[li]; save.cur = [wi, li]; persist(); }
+    Audio.stopWin();
     G.L = C.parse(G.lv); G.s = C.initState(G.L); G.hist = []; G.moves = 0; G.anim = null; G.queue = [];
     G.hintDir = -1; G.over = false; G.parts = []; G.lumiFace = 2; G.idleT = 0;
     hud(); layout(); hidePanels(); SDK.start();
@@ -259,7 +263,7 @@
 
   function winLevel() {
     G.over = true; SDK.stop(); SDK.happy();
-    var st = starsFor(G.moves, G.lv.par); Audio.win(st === 3); var exitC = G.L.exit;
+    var st = starsFor(G.moves, G.lv.par); Audio.win(st === 3, G.mode === 'level' && G.li === WORLDS[G.wi].levels.length - 1); var exitC = G.L.exit;
     burst(exitC, '#ffd75e', 40); burst(exitC, '#9fffd6', 24);
     var extra = '';
     if (G.mode === 'daily') {
