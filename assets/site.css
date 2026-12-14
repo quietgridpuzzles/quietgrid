@@ -152,3 +152,4 @@ svg.linefig{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
 @media print{table.nono td{width:7mm;height:7mm;font-size:10pt} table.nono td.cc{height:5mm} table.nono td.rc{width:5mm} table.nono.big td{width:6mm;height:6mm} table.nono.sol td{width:4mm;height:4mm}}
 table.nono td.rc,table.nono.big td.rc{width:auto;min-width:15px;padding:0 3px}
 nav.main a{margin-left:12px;font-size:.9rem}
+figure.lg{overflow-x:auto}

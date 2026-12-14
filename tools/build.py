@@ -106,7 +106,7 @@ def sudoku_sol_html(p, big=False):
     rows = ["<tr>" + "".join(f'<td class="{"given" if g[r*9+c] else "filled"}">{s[r*9+c]}</td>' for c in range(9)) + "</tr>" for r in range(9)]
     return f'<table class="sudoku small{" big" if big else ""}">' + "".join(rows) + "</table>"
 
-def logic_grid_html(p):
+def logic_grid_html(p, marks=None):
     cats = p["cats"]; k = p["k"]; n = p["n"]
     cols = cats[1:]                      # column categories: 1..k-1
     rowcats = [cats[0]] + cats[:0:-1][:-1]  # 0, k-1, ..., 2
@@ -126,7 +126,9 @@ def logic_grid_html(p):
             h.append(f'<th class="h">{E(it)}</th>')
             for ci in range(len(cols)):
                 for jj in range(n):
-                    if ci < ncols: h.append(f'<td class="m{" sep" if jj == 0 and ci else ""}"></td>')
+                    if ci < ncols:
+                        mk = (marks or {}).get((cats.index(rc), j, cats.index(cols[ci]), jj), "")
+                        h.append(f'<td class="m{" sep" if jj == 0 and ci else ""}{" " + mk if mk else ""}">{ {"x": "✕", "o": "●"}.get(mk, "")}</td>')
                     else: h.append('<td class="void"></td>')
             h.append("</tr>")
     h.append("</tbody></table>")
@@ -361,6 +363,83 @@ def build_nonograms():
         page(f"/nonograms/{lv}/", title, desc, intro + secs + f'<p class="noprint">More: <a href="{BASE}/nonograms/{other}/">{other.title()} nonograms</a> · <a href="{BASE}/nonograms/#how-to-solve">How to solve nonograms</a></p>' + sampler(),
              crumbs=[("Nonograms", "/nonograms/")], h1=title.split(":")[0])
 
+def logic_marks(p, known):
+    """known: {person: {cat: item}}. Dots where two facts belong to the same person; X where a dot rules a pairing out."""
+    k = p["k"]; n = p["n"]
+    facts = {}
+    for person, d in known.items():
+        f = dict(d); f[0] = person
+        facts[person] = f
+    dots = set()
+    for f in facts.values():
+        for a in f:
+            for b in f:
+                if a != b: dots.add((a, f[a], b, f[b]))
+    marks = {}
+    for a in range(k):
+        for b in range(k):
+            if a == b: continue
+            for i in range(n):
+                for j in range(n):
+                    if (a, i, b, j) in dots: marks[(a, i, b, j)] = "o"
+                    elif any((a, i, b, jj) in dots for jj in range(n)) or any((a, ii, b, j) in dots for ii in range(n)):
+                        marks[(a, i, b, j)] = "x"
+    return marks
+
+def build_logic_guide(lib):
+    p = lib["logic"]["easy"][0]
+    nm = {x: i for i, x in enumerate(p["cats"][0]["items"])}
+    SC, PIE = 1, 2
+    stages = [
+      {nm["Dev"]: {PIE: 0}, nm["Mila"]: {PIE: 1}},
+      {nm["Dev"]: {PIE: 0, SC: 1}, nm["Mila"]: {PIE: 1, SC: 3}},
+      {nm["Dev"]: {PIE: 0, SC: 1}, nm["Mila"]: {PIE: 1, SC: 3}, nm["Priya"]: {SC: 0}, nm["Bruno"]: {SC: 2}},
+      {nm["Dev"]: {PIE: 0, SC: 1}, nm["Mila"]: {PIE: 1, SC: 3}, nm["Priya"]: {SC: 0, PIE: 3}, nm["Bruno"]: {SC: 2, PIE: 2}},
+    ]
+    G = [f'<figure class="lg">{logic_grid_html(p, logic_marks(p, st))}</figure>' for st in stages]
+    clues = "".join(f"<li>{E(c)}</li>" for c in p["clues"])
+    body = f"""
+<p>Logic grid puzzles look intimidating the first time: a block of clues and a staircase of little squares. But the method is simple, and once it clicks you can solve puzzles far harder than the one on this page. This guide walks through a complete easy puzzle step by step, then explains every kind of clue you will meet.</p>
+<h2 id="the-grid">How the grid works</h2>
+<p>Each person matches exactly one item in every category. The grid has a section for every pair of categories: names against scores, names against pies, and pies against scores. In each section, a <strong>dot</strong> means "these two go together" and an <strong>✕</strong> means "these two do not". Because each match is one to one, a dot instantly rules out the rest of its row and its column inside that section. That single rule does most of the work.</p>
+<h2 id="example">A worked example: The Village Pie Contest</h2>
+<p>{E(p["intro"])}</p>
+<ol class="clues">{clues}</ol>
+<h3>Step 1: the direct clues</h3>
+<p>Clues 1 and 3 give two matches straight away: Dev baked the blueberry pie and Mila baked the lemon pie. Put a dot in each square, then cross out the rest of their rows and columns in the Name and Pie section. Notice that Bruno and Priya are now left with only pecan and pumpkin between them.</p>
+{G[0]}
+<h3>Step 2: combine the comparison clues</h3>
+<p>Clue 5 says the lemon pie baker, who we now know is Mila, scored 2 points more than Dev. Clue 2 says Dev scored more than Priya, so Dev did not get the lowest score: Dev has 7, 8 or 9. But Mila has 2 more than Dev, and the top score is 9, so Dev can only have 7, and Mila has 9. Two more dots. The Pie and Score section fills in too: the blueberry baker (Dev) has 7 points and the lemon baker (Mila) has 9.</p>
+{G[1]}
+<h3>Step 3: the last scores</h3>
+<p>Dev scored higher than Priya (clue 2), and Dev has 7, so Priya has the only lower score: 6. That leaves 8 for Bruno.</p>
+{G[2]}
+<h3>Step 4: finish with clue 4</h3>
+<p>The pumpkin pie baker scored 6. Priya scored 6, so Priya baked the pumpkin pie, and Bruno, the only person left, baked the pecan pie. Every section is now complete, which is how you know you are done: each row and column of each section has exactly one dot.</p>
+{G[3]}
+<p><strong>Solution:</strong> Bruno, pecan, 8 points. Dev, blueberry, 7 points. Mila, lemon, 9 points. Priya, pumpkin, 6 points.</p>
+<h2 id="clue-types">Every kind of clue, and how to use it</h2>
+<h3>Direct clues</h3><p><em>"Mila baked the lemon pie."</em> A dot. Cross out the rest of the row and column.</p>
+<h3>Negative clues</h3><p><em>"Oscar did not bring the tartan tin."</em> An ✕. On its own it seems weak, but negatives add up: when three of four squares in a row are crossed out, the fourth must be a dot.</p>
+<h3>Comparison clues</h3><p><em>"Dev scored higher than Priya."</em> This says three things. Dev and Priya are different people. Dev is not the lowest score. Priya is not the highest. Mark all three before moving on.</p>
+<h3>Exact difference clues</h3><p><em>"The lemon pie baker scored 2 points more than Dev."</em> Besides the comparison facts, the gap limits both people. With scores 6 to 9, Dev can only be 6 or 7, and the lemon baker only 8 or 9. These clues often crack a puzzle open when combined with another clue, as in step 2.</p>
+<h3>Either/or clues</h3><p><em>"The friend who brought rummy is either the friend drinking lemonade or the friend whose game lasted 30 minutes."</em> The rummy friend is one of those two, and the lemonade drinker and the 30-minute player must be different people (otherwise the clue would be pointless). Cross out lemonade against 30 minutes.</p>
+<h3>"Of these two, one... and the other..." clues</h3><p><em>"Of Oscar and Kira, one is in Ms. Fry's class and the other is in Mr. Cole's class."</em> Oscar and Kira are different people, and the two classes belong to them. So nobody else is in Ms. Fry's or Mr. Cole's class, and Oscar and Kira are in neither of the other classes. That is a lot of crosses from one clue.</p>
+<h2 id="tips">Habits that make you faster</h2>
+<ul>
+<li><strong>Transfer between sections.</strong> When you put a dot in one section, copy what you know into the others. If Dev has blueberry and Dev has 7 points, then blueberry goes with 7 points.</li>
+<li><strong>Re-read the clues after each breakthrough.</strong> A clue that was useless at the start often becomes decisive later.</li>
+<li><strong>Tick off used clues.</strong> Direct clues are finished once marked. Comparison and either/or clues usually need a second look.</li>
+<li><strong>Never guess.</strong> Every puzzle on this site can be solved by reasoning alone. If you are stuck, a mark you could have made is missing.</li>
+</ul>
+<p>Ready to practise? Start with our <a href="{BASE}/logic-puzzles/easy/">easy logic puzzles</a>, then try <a href="{BASE}/logic-puzzles/medium/">medium</a> and <a href="{BASE}/logic-puzzles/hard/">hard</a>, or the <a href="{BASE}/mystery-logic-puzzles/">mystery whodunits</a>.</p>
+""" + promo("logic")
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "How to Solve Logic Grid Puzzles: A Step-by-Step Worked Example",
+           "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}, "datePublished": "2026-12-14"}
+    page("/guides/how-to-solve-logic-grid-puzzles/", "How to Solve Logic Grid Puzzles: Step-by-Step Worked Example",
+         "Learn to solve logic grid puzzles with a full worked example, grid diagrams at every step, and an explanation of every type of clue: comparisons, either/or and more.",
+         body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Logic Grid Puzzles")
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -390,7 +469,9 @@ def build_guides():
     page("/guides/how-to-solve-sudoku/", "How to Solve Sudoku: Illustrated Guide from Beginner to X-Wing",
          "Learn to solve sudoku step by step: hidden singles, pencil marks, pointing pairs, naked pairs, hidden pairs, X-wing and swordfish, each shown on a real puzzle.",
          body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Sudoku: From First Steps to the X-Wing")
-    guides = [("How to solve sudoku", "/guides/how-to-solve-sudoku/", "Every technique from hidden singles to the swordfish, with diagrams from real puzzles.")]
+    guides = [("How to solve sudoku", "/guides/how-to-solve-sudoku/", "Every technique from hidden singles to the swordfish, with diagrams from real puzzles."),
+              ("How to solve logic grid puzzles", "/guides/how-to-solve-logic-grid-puzzles/", "A complete worked example plus every type of clue explained."),
+              ("How to solve nonograms", "/nonograms/#how-to-solve", "The overlap method and a line-by-line routine.")]
     page("/guides/", "Puzzle Guides: How to Solve Sudoku, Logic Puzzles and More", "Illustrated, step-by-step guides to solving sudoku, logic grid puzzles and other puzzles, from beginner to expert.",
          "<p>Step-by-step guides written around real puzzles from this site.</p>" + '<div class="cards">' + "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>' for t, u, d in guides) + "</div>"
          + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',
@@ -399,7 +480,7 @@ def build_guides():
 def build_logic(lib):
     cards = "".join(f'<a class="card" href="{BASE}/logic-puzzles/{lv}/"><strong>{lv.title()} logic puzzles</strong><span>{len(lib["logic"][lv])} free puzzles</span></a>' for lv in lib["logic"])
     cards += f'<a class="card" href="{BASE}/mystery-logic-puzzles/"><strong>Mystery whodunits</strong><span>{len(lib["mystery"])} free puzzles</span></a>'
-    body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + promo("logic") + sampler()
+    body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + f'<p>Want to see it done? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> solves the puzzle above with a diagram at every step.</p>' + promo("logic") + sampler()
     page("/logic-puzzles/", "Free Printable Logic Grid Puzzles with Answers", "Free printable logic grid puzzles for adults and kids, easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
          body, h1="Free Printable Logic Grid Puzzles")
     for lv, (title, desc, intro) in C.LOGIC_LEVEL.items():
@@ -513,7 +594,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_guides(); build_holidays(lib); build_nonograms()
+    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_guides(); build_holidays(lib); build_nonograms()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
