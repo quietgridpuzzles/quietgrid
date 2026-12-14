@@ -34,7 +34,7 @@ def write(path, text):
     open(full, "w").write(text)
 
 NAV = [("Sudoku", "/sudoku/"), ("Logic Puzzles", "/logic-puzzles/"), ("Word Search", "/word-search/"),
-       ("Mazes", "/mazes/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Guides", "/guides/"), ("Books", "/books/")]
+       ("Mazes", "/mazes/"), ("Nonograms", "/nonograms/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Guides", "/guides/"), ("Books", "/books/")]
 PAGES = []  # (path, priority) for sitemap
 
 def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None):
@@ -291,6 +291,76 @@ def build_holidays(lib):
          f'<div class="cards">{"".join(cards)}</div>' + f'<p>Seasonal word searches: <a href="{BASE}/word-search/halloween/">Halloween</a> · <a href="{BASE}/word-search/thanksgiving/">Thanksgiving</a> · <a href="{BASE}/word-search/easter/">Easter</a> · <a href="{BASE}/word-search/">all themes</a></p>',
          printable=False, h1="Holiday Puzzles")
 
+def nono_html(p, solved=False):
+    w, h = p["w"], p["h"]
+    mc = max(len(c) for c in p["cols"]); mr = max(len(r) for r in p["rows"])
+    cls = "nono" + (" sol" if solved else "") + (" big" if w > 15 else "")
+    o = [f'<table class="{cls}">']
+    if not solved:
+        for k in range(mc):
+            o.append("<tr>" + f'<td class="corner" colspan="{mr}"></td>' + "".join(
+                f'<td class="cc{" b5" if c % 5 == 0 and c else ""}">{(p["cols"][c][::-1][mc-1-k] if mc-1-k < len(p["cols"][c]) else "")}</td>' if True else "" for c in range(w)) + "</tr>")
+    for r in range(h):
+        row = "<tr" + (' class="b5"' if r % 5 == 0 and r else "") + ">"
+        if not solved:
+            rc = [""] * (mr - len(p["rows"][r])) + p["rows"][r]
+            row += "".join(f'<td class="rc">{x}</td>' for x in rc)
+        row += "".join(f'<td class="g{" f" if solved and p["grid"][r][c] else ""}{" b5" if c % 5 == 0 and c else ""}"></td>' for c in range(w))
+        o.append(row + "</tr>")
+    o.append("</table>")
+    return "".join(o)
+
+def line_svg(n, clue, title):
+    import nonogram as NG
+    S = 30; pad = 4
+    blocks = [b for b in clue if b]
+    def place(left):
+        cells = [0]*n
+        if left:
+            i = 0
+            for b in blocks:
+                for k in range(i, i+b): cells[k] = 1
+                i += b + 1
+        else:
+            i = n
+            for b in reversed(blocks):
+                for k in range(i-b, i): cells[k] = 1
+                i -= b + 1
+        return cells
+    L, R = place(True), place(False)
+    sure = NG.solve_line(tuple(clue), [-1]*n)
+    rows = [("Leftmost", L, "#9fc4c0"), ("Rightmost", R, "#9fc4c0"), ("Certain", [1 if v == 1 else 0 for v in sure], "#1d2b36")]
+    W = 110 + n*S + 2*pad; H = len(rows)*(S+10) + 2*pad
+    o = [f'<svg class="linefig" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{E(title)}">']
+    for ri, (lab, cells, col) in enumerate(rows):
+        y = pad + ri*(S+10)
+        o.append(f'<text x="{pad}" y="{y+S*0.68}" font-size="14" font-family="system-ui,sans-serif" fill="#5b6770">{lab}</text>')
+        for k in range(n):
+            x = 110 + pad + k*S
+            o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" fill="{col if cells[k] else "#fff"}" stroke="#9aa3a8"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+def build_nonograms():
+    data = json.load(open(os.path.join(ROOT, "data", "nonograms.json")))
+    howto = C.NONO_HOWTO.replace("{d1}", f"<figure>{line_svg(10, [8], 'Overlap for clue 8 in 10 squares')}</figure>").replace("{d2}", f"<figure>{line_svg(10, [3, 4], 'Overlap for clue 3 4 in 10 squares')}</figure>")
+    first = data["easy"][0]
+    cards = (f'<a class="card" href="{BASE}/nonograms/easy/"><strong>Easy nonograms</strong><span>{len(data["easy"])} picture puzzles, 10x10</span></a>'
+             f'<a class="card" href="{BASE}/nonograms/hard/"><strong>Hard nonograms</strong><span>15x15 and 20x20</span></a>')
+    body = (C.NONO_HUB + f'<div class="cards noprint">{cards}</div>'
+            + f'<section class="puzzle"><h2>Try one now: a 10x10 picture</h2>{nono_html(first)}<details class="solution"><summary>Show answer</summary>{nono_html(first, True)}<p>It is a {first["name"].lower()}.</p></details></section>'
+            + howto + sampler())
+    page("/nonograms/", "Free Printable Nonograms (Picross) with Answers", "Free printable nonograms, also called picross or griddlers: easy 10x10 picture puzzles and hard 15x15 and 20x20 grids, with answers and a how-to-solve guide.",
+         body, h1="Free Printable Nonograms")
+    for lv, (title, desc, intro) in (("easy", C.NONO_EASY), ("hard", C.NONO_HARD)):
+        secs = ""
+        for i, p in enumerate(data[lv]):
+            reveal = f'<p>It is a {p["name"].lower()}.</p>' if lv == "easy" else ""
+            secs += f'<section class="puzzle"><h2>{lv.title()} nonogram #{i+1} <span class="lvl">{p["w"]}x{p["h"]}</span></h2>{nono_html(p)}<details class="solution"><summary>Show answer</summary>{nono_html(p, True)}{reveal}</details></section>'
+        other = "hard" if lv == "easy" else "easy"
+        page(f"/nonograms/{lv}/", title, desc, intro + secs + f'<p class="noprint">More: <a href="{BASE}/nonograms/{other}/">{other.title()} nonograms</a> · <a href="{BASE}/nonograms/#how-to-solve">How to solve nonograms</a></p>' + sampler(),
+             crumbs=[("Nonograms", "/nonograms/")], h1=title.split(":")[0])
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -424,7 +494,7 @@ def build_home(lib, today):
     tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
              ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", "22 themes, two levels each"),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
-             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples")]
+             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)")]
     cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
     teaser = ""
     if today:
@@ -443,7 +513,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_guides(); build_holidays(lib)
+    today = build_daily(); build_books(); build_home(lib, today); build_guides(); build_holidays(lib); build_nonograms()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

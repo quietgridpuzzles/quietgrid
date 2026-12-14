@@ -186,3 +186,28 @@ HOLIDAYS = {
 <li><strong>For couples.</strong> Solve the medium logic puzzle together over breakfast. It takes about fifteen minutes.</li>
 </ul>"""),
 }
+
+NONO_HUB = """
+<p>A nonogram (also called picross, griddler or paint by numbers) is a grid that hides a picture. The numbers beside each row and above each column tell you the lengths of the runs of filled squares in that line, in order. <strong>3 1</strong> means a run of three filled squares, then at least one empty square, then a single filled square. Use the clues to work out which squares to fill, and the picture appears.</p>
+<p>Every nonogram on this site can be solved one line at a time, using logic only. Our solver checks this for every puzzle, which also proves it has exactly one solution. On screen, click a square once to fill it, again to mark it with a dot (known empty), and a third time to clear it.</p>
+"""
+
+NONO_HOWTO = """
+<h2 id="how-to-solve">How to solve a nonogram</h2>
+<h3>1. Start with the overlap</h3>
+<p>Take a line with a big clue. Slide the run as far left as it can go, then as far right as it can go. Any square covered in <em>both</em> positions must be filled, whatever the real position is. In a row of 10 squares with the clue <strong>8</strong>, the run covers squares 1 to 8 at the far left and 3 to 10 at the far right, so squares 3 to 8 are certainly filled:</p>
+{d1}
+<p>The same works with several runs. Push all of them left, then all of them right, and compare each run with itself. With the clue <strong>3 4</strong> in a row of 10, square 3 belongs to the first run in both positions, and squares 7 and 8 belong to the second:</p>
+{d2}
+<h3>2. Use what you know</h3>
+<p>Once a few squares are filled, the crossing lines become easier. A filled square near an edge tells you where a run must start. A finished line can have all its remaining squares marked empty: put a dot in them so you do not have to think about them again.</p>
+<h3>3. Work row, column, row, column</h3>
+<p>Go through all the rows, then all the columns, then the rows again. Each pass unlocks more squares. Our easy picture puzzles need three or four passes; the hard ones need five to seven.</p>
+"""
+
+NONO_EASY = ("Easy Nonograms Printable: 10x10 Picture Puzzles with Answers",
+             "Free printable easy nonograms (picross) on a 10x10 grid. Each one hides a picture: a heart, a cat, a teacup and more. Answers included, play online too.",
+             """<p>Ten picture nonograms on a 10 by 10 grid, each hiding a simple picture. They are a great introduction to nonograms for children from about age 8 and for adults who are new to the puzzle. The answer below each one shows the picture and its name, so try not to peek.</p>""")
+NONO_HARD = ("Hard Nonograms Printable: 15x15 and 20x20 with Answers",
+             "Free printable hard nonograms on 15x15 and 20x20 grids. Logic-only, one solution each, with answers. Print or play online.",
+             """<p>Bigger grids for experienced solvers: six 15 by 15 puzzles and two 20 by 20 puzzles. These are abstract patterns rather than pictures, which means you cannot guess from the shape and must work purely from the clues. Each needs five to seven full passes of line logic. Every one has exactly one solution and never needs guessing.</p>""")

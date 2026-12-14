@@ -9,3 +9,4 @@ document.querySelectorAll('table.sudoku[data-sol]').forEach(function(t){var ins=
 ins.forEach(function(i){i.addEventListener('input',function(){i.value=i.value.replace(/[^1-9]/g,'').slice(-1);i.classList.remove('bad');save(t)})})});
 document.querySelectorAll('table.lgrid td.m').forEach(function(td){td.addEventListener('click',function(){if(td.classList.contains('x')){td.classList.remove('x');td.classList.add('o');td.textContent='●'}else if(td.classList.contains('o')){td.classList.remove('o');td.textContent=''}else{td.classList.add('x');td.textContent='✕'}})});
 document.querySelectorAll('table.ws:not(.small) td').forEach(function(td){td.addEventListener('click',function(){td.classList.toggle('sel')})});
+document.querySelectorAll('table.nono:not(.sol) td.g').forEach(function(td){td.addEventListener('click',function(){if(td.classList.contains('f')){td.classList.remove('f');td.textContent='•'}else if(td.textContent){td.textContent=''}else{td.classList.add('f')}})});

@@ -24,7 +24,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 ## Engine work (unique content competitors can't copy)
 - [x] Technique-graded sudoku solver (naked/hidden pairs, pointing, box-line, X-wing); real "expert" level
       and technique-practice pages ("X-wing sudoku puzzles")
-- [ ] Nonograms / picross generator (unique-solution check) + section
+- [x] Nonograms / picross: line solver (gen/nonogram.py, verified vs brute force), 10 hand-drawn 10x10 pictures (gen/nonogram_art.py), random 15x15/20x20, /nonograms/ with how-to. TODO: more pictures, 15x15 picture set, nonogram book
 - [ ] Cryptograms (public-domain quotes) + section
 - [ ] Kakuro generator + section
 - [ ] Word ladders / kids crosswords
