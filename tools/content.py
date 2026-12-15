@@ -238,3 +238,34 @@ CRYPTO_LEVEL = {
           "Free printable hard cryptograms with answers: longer quotations from Austen, Shakespeare, Dickens and more, with one letter given. Solve online or print.",
           "<p>Ten harder cryptograms, each a longer quotation from classic, public-domain literature: Jane Austen, Shakespeare, Dickens, Tolstoy and others. Only one letter is given. Look for THE, AND and apostrophes first.</p>"),
 }
+
+KAKURO_HUB = """
+<p>Kakuro is a crossword made of numbers. Fill each white square with a digit from 1 to 9. The clue in a shaded square gives the total of the run of white squares next to it: the number in the top right is the sum of the squares to its right (across), and the number in the bottom left is the sum of the squares below it (down). Within a single run, no digit may be used twice.</p>
+<p>All our kakuro puzzles have exactly one solution, and each was checked to be solvable by logic alone, without trial and error. Type digits straight into the grid on screen, or print the page.</p>
+"""
+
+KAKURO_HOWTO = """
+<h2 id="how-to-solve">How to solve kakuro</h2>
+<h3>Learn the "magic" sums</h3>
+<p>Some totals can be made in only one way, and they are the key to every puzzle:</p>
+<ul>
+<li>Two squares: <strong>3 = 1+2</strong>, <strong>4 = 1+3</strong>, <strong>16 = 7+9</strong>, <strong>17 = 8+9</strong>.</li>
+<li>Three squares: <strong>6 = 1+2+3</strong>, <strong>7 = 1+2+4</strong>, <strong>23 = 6+8+9</strong>, <strong>24 = 7+8+9</strong>.</li>
+<li>Four squares: <strong>10 = 1+2+3+4</strong>, <strong>11 = 1+2+3+5</strong>, <strong>29 = 5+7+8+9</strong>, <strong>30 = 6+7+8+9</strong>.</li>
+</ul>
+<h3>Cross the runs</h3>
+<p>Every white square sits in one across run and one down run, and its digit must fit both. Often only one digit does. If a square's across run totals 3 in two squares (so 1 or 2) and its down run totals 4 in two squares (so 1 or 3), the only digit in both lists is 1. Write it in, and the other square of each run follows at once: 2 across, 3 down.</p>
+<h3>Use what is left</h3>
+<p>Once some squares in a run are filled, subtract them from the total. A run of 3 squares totalling 15 with a 9 already in place needs two different digits adding to 6: 1+5 or 2+4 (not 3+3).</p>
+<h3>Work from the corners</h3>
+<p>Short runs near the edges have the fewest options. Start there, and the crossing runs open up the middle of the grid.</p>
+"""
+
+KAKURO_LEVEL = {
+ "easy": ("Easy Kakuro Printable: 6x6 Puzzles with Answers",
+          "Free printable easy kakuro puzzles on a 6x6 grid, with answers. Logic-only number crosswords, one solution each. Print or solve online.",
+          "<p>Small 6 by 6 kakuro grids with short runs, ideal if you are new to kakuro. Most of them can be opened up with the magic sums listed on our <a href=\"{base}/kakuro/#how-to-solve\">kakuro guide</a>.</p>"),
+ "hard": ("Hard Kakuro Printable: 7x7 Puzzles with Answers",
+          "Free printable hard kakuro puzzles on a 7x7 grid, with answers. Longer runs, logic only, one solution each.",
+          "<p>Bigger 7 by 7 kakuro grids with longer runs and fewer giveaway sums. Every puzzle still has one solution and can be solved without guessing, but you will need to combine across and down runs carefully.</p>"),
+}

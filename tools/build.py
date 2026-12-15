@@ -474,6 +474,54 @@ def build_cryptograms():
         page(f"/cryptograms/{lv}/", title, desc, intro + secs + f'<p class="noprint">More: <a href="{BASE}/cryptograms/{other}/">{other.title()} cryptograms</a> · <a href="{BASE}/cryptograms/#how-to-solve">How to solve cryptograms</a></p>' + sampler(),
              crumbs=[("Cryptograms", "/cryptograms/")], h1=title.split(":")[0])
 
+def kakuro_html(p, show=False):
+    W, H = p["w"], p["h"]
+    o = [f'<table class="kak{" sol" if show else ""}">']
+    for r in range(H):
+        o.append("<tr>")
+        for c in range(W):
+            if p["white"][r][c]:
+                v = p["sol"][f"{r},{c}"]
+                o.append(f'<td class="w">{v}</td>' if show else f'<td class="w"><input inputmode="numeric" maxlength="1" data-p="{v}" aria-label="row {r} column {c}"></td>')
+            else:
+                cl = p["clues"].get(f"{r},{c}")
+                if cl:
+                    o.append(f'<td class="k"><span class="ka">{cl.get("a", "")}</span><span class="kd">{cl.get("d", "")}</span></td>')
+                else:
+                    o.append('<td class="b"></td>')
+        o.append("</tr>")
+    o.append("</table>")
+    if not show: o.append('<p class="noprint actions"><button onclick="qgCheckKak(this)">Check</button> <span class="msg"></span></p>')
+    return "".join(o)
+
+def check_kakuro(p):
+    for key, cl in p["clues"].items():
+        r, c = map(int, key.split(","))
+        for t, total in cl.items():
+            cells = []; rr, cc = r, c
+            while True:
+                rr, cc = (rr, cc + 1) if t == "a" else (rr + 1, cc)
+                if rr >= p["h"] or cc >= p["w"] or not p["white"][rr][cc]: break
+                cells.append(p["sol"][f"{rr},{cc}"])
+            assert sum(cells) == total and len(set(cells)) == len(cells), (key, t)
+
+def build_kakuro():
+    path = os.path.join(ROOT, "data", "kakuro.json")
+    if not os.path.exists(path): return
+    data = json.load(open(path))
+    for lv in data:
+        for p in data[lv]: check_kakuro(p)
+    first = data["easy"][0]
+    cards = "".join(f'<a class="card" href="{BASE}/kakuro/{lv}/"><strong>{lv.title()} kakuro</strong><span>{len(data[lv])} puzzles</span></a>' for lv in ("easy", "hard"))
+    sec = lambda p, t: f'<section class="puzzle"><h2>{t}</h2>{kakuro_html(p)}<details class="solution"><summary>Show answer</summary>{kakuro_html(p, True)}</details></section>'
+    page("/kakuro/", "Free Printable Kakuro Puzzles with Answers", "Free printable kakuro (cross sums) puzzles with answers, easy and hard. Learn the magic sums and how to solve kakuro step by step. Print or play online.",
+         C.KAKURO_HUB + f'<div class="cards noprint">{cards}</div>' + sec(first, "Try one now: an easy kakuro") + C.KAKURO_HOWTO + promo("numlogic") + sampler(), h1="Free Printable Kakuro")
+    for lv, (title, desc, intro) in C.KAKURO_LEVEL.items():
+        secs = "".join(sec(p, f"{lv.title()} kakuro #{i+1}") for i, p in enumerate(data[lv]))
+        other = "hard" if lv == "easy" else "easy"
+        page(f"/kakuro/{lv}/", title, desc, intro.replace("{base}", BASE) + secs + f'<p class="noprint">More: <a href="{BASE}/kakuro/{other}/">{other.title()} kakuro</a> · <a href="{BASE}/kakuro/#how-to-solve">How to solve kakuro</a></p>' + promo("numlogic"),
+             crumbs=[("Kakuro", "/kakuro/")], h1=title.split(":")[0])
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -609,7 +657,7 @@ def build_home(lib, today):
     tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
              ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", "22 themes, two levels each"),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
-             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote")]
+             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote"), ("Kakuro", "/kakuro/", "Number crosswords with sums")]
     cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
     teaser = ""
     if today:
@@ -628,7 +676,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms()
+    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

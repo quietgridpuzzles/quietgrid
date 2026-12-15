@@ -166,3 +166,14 @@ figure.lg{overflow-x:auto}
 .quote{font-size:1.15rem;font-style:italic}
 @media print{.cl input{color:#000}}
 .cw{gap:6px}.cl{width:1.55em}.cl input,.cl em{width:1.45em}
+table.kak{border-collapse:collapse;margin:12px auto;border:2px solid var(--ink)}
+table.kak td{width:2.5em;height:2.5em;border:1px solid var(--ink);padding:0;position:relative}
+table.kak td.b{background:#4a5660}
+table.kak td.k{background:linear-gradient(to top right,#d9d2c3 calc(50% - 1px),var(--ink) calc(50% - 1px),var(--ink) calc(50% + 1px),#d9d2c3 calc(50% + 1px));font:700 .8rem system-ui,sans-serif}
+table.kak .ka{position:absolute;top:3px;right:4px}
+table.kak .kd{position:absolute;bottom:3px;left:4px}
+table.kak td.w{text-align:center;font:600 1.3rem system-ui,sans-serif;background:#fff}
+table.kak input{width:100%;height:2.5em;border:0;text-align:center;font:600 1.3rem system-ui,sans-serif;color:var(--teal2);background:transparent;padding:0}
+table.kak input.bad{color:#c0392b}
+table.kak.sol td{width:1.7em;height:1.7em} table.kak.sol td.w{font-size:.95rem} table.kak.sol td.k{font-size:.6rem}
+@media print{table.kak td{width:12mm;height:12mm} table.kak input{height:12mm;color:#000} table.kak td.k{-webkit-print-color-adjust:exact;print-color-adjust:exact} table.kak td.b{-webkit-print-color-adjust:exact;print-color-adjust:exact} table.kak.sol td{width:7mm;height:7mm}}
