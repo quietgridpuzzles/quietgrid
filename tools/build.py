@@ -440,6 +440,40 @@ def build_logic_guide(lib):
          "Learn to solve logic grid puzzles with a full worked example, grid diagrams at every step, and an explanation of every type of clue: comparisons, either/or and more.",
          body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Logic Grid Puzzles")
 
+def crypto_html(p, show=False):
+    words = p["enc"].split(" "); plain = p["plain"].split(" ")
+    out = ['<div class="crypto" data-ok="0">']
+    for w, pw in zip(words, plain):
+        out.append('<span class="cw">')
+        for ch, pc in zip(w, pw):
+            if ch.isalpha():
+                if show: out.append(f'<span class="cl"><b>{ch}</b><em class="ans">{pc}</em></span>')
+                elif ch in p["hints"]: out.append(f'<span class="cl hint"><b>{ch}</b><em>{p["hints"][ch]}</em></span>')
+                else: out.append(f'<span class="cl"><b>{ch}</b><input maxlength="1" data-c="{ch}" data-p="{pc}" aria-label="coded letter {ch}"></span>')
+            else:
+                out.append(f'<span class="cp">{E(ch)}</span>')
+        out.append("</span>")
+    out.append("</div>")
+    if not show:
+        out.append('<p class="noprint actions"><button onclick="qgCheckCrypto(this)">Check</button> <button onclick="qgClearCrypto(this)">Clear</button> <span class="msg"></span></p>')
+    return "".join(out)
+
+def build_cryptograms():
+    data = json.load(open(os.path.join(ROOT, "data", "cryptograms.json")))
+    first = data["easy"][0]
+    cards = "".join(f'<a class="card" href="{BASE}/cryptograms/{lv}/"><strong>{lv.title()} cryptograms</strong><span>{len(data[lv])} puzzles</span></a>' for lv in ("easy", "hard"))
+    def sec(p, title):
+        return (f'<section class="puzzle"><h2>{title}</h2>{crypto_html(p)}<details class="solution"><summary>Show answer</summary>'
+                f'<p class="quote">{E(p["text"])}</p><p class="small">{E(p["source"])}</p></details></section>')
+    body = C.CRYPTO_HUB + f'<div class="cards noprint">{cards}</div>' + sec(first, "Try one now: an easy cryptogram") + C.CRYPTO_HOWTO + sampler()
+    page("/cryptograms/", "Free Printable Cryptograms with Answers", "Free printable cryptograms: crack the letter code to reveal proverbs and classic quotes. Easy and hard levels, with solving tips and answers. Solve online or print.",
+         body, h1="Free Printable Cryptograms")
+    for lv, (title, desc, intro) in C.CRYPTO_LEVEL.items():
+        secs = "".join(sec(p, f"{lv.title()} cryptogram #{i+1}") for i, p in enumerate(data[lv]))
+        other = "hard" if lv == "easy" else "easy"
+        page(f"/cryptograms/{lv}/", title, desc, intro + secs + f'<p class="noprint">More: <a href="{BASE}/cryptograms/{other}/">{other.title()} cryptograms</a> · <a href="{BASE}/cryptograms/#how-to-solve">How to solve cryptograms</a></p>' + sampler(),
+             crumbs=[("Cryptograms", "/cryptograms/")], h1=title.split(":")[0])
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -471,7 +505,7 @@ def build_guides():
          body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Sudoku: From First Steps to the X-Wing")
     guides = [("How to solve sudoku", "/guides/how-to-solve-sudoku/", "Every technique from hidden singles to the swordfish, with diagrams from real puzzles."),
               ("How to solve logic grid puzzles", "/guides/how-to-solve-logic-grid-puzzles/", "A complete worked example plus every type of clue explained."),
-              ("How to solve nonograms", "/nonograms/#how-to-solve", "The overlap method and a line-by-line routine.")]
+              ("How to solve nonograms", "/nonograms/#how-to-solve", "The overlap method and a line-by-line routine."), ("How to solve cryptograms", "/cryptograms/#how-to-solve", "Six tricks for cracking substitution codes.")]
     page("/guides/", "Puzzle Guides: How to Solve Sudoku, Logic Puzzles and More", "Illustrated, step-by-step guides to solving sudoku, logic grid puzzles and other puzzles, from beginner to expert.",
          "<p>Step-by-step guides written around real puzzles from this site.</p>" + '<div class="cards">' + "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>' for t, u, d in guides) + "</div>"
          + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',
@@ -575,7 +609,7 @@ def build_home(lib, today):
     tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
              ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", "22 themes, two levels each"),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
-             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)")]
+             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote")]
     cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
     teaser = ""
     if today:
@@ -594,7 +628,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_guides(); build_holidays(lib); build_nonograms()
+    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

@@ -211,3 +211,30 @@ NONO_EASY = ("Easy Nonograms Printable: 10x10 Picture Puzzles with Answers",
 NONO_HARD = ("Hard Nonograms Printable: 15x15 and 20x20 with Answers",
              "Free printable hard nonograms on 15x15 and 20x20 grids. Logic-only, one solution each, with answers. Print or play online.",
              """<p>Bigger grids for experienced solvers: six 15 by 15 puzzles and two 20 by 20 puzzles. These are abstract patterns rather than pictures, which means you cannot guess from the shape and must work purely from the clues. Each needs five to seven full passes of line logic. Every one has exactly one solution and never needs guessing.</p>""")
+
+CRYPTO_HUB = """
+<p>A cryptogram is a quotation written in a simple code: every letter has been swapped for a different letter, and the same swap is used all the way through. If <strong>K</strong> stands for <strong>E</strong> once, it stands for E everywhere in that puzzle. Your job is to crack the code and reveal the message. Spaces and punctuation are left as they are, which gives you your first clues.</p>
+<p>On screen, type a letter under any coded letter and it fills in everywhere that coded letter appears. Press <em>Check</em> when you think you have it. To print, use the buttons above: every puzzle prints with space to write under each letter, and the answers come on separate pages.</p>
+"""
+
+CRYPTO_HOWTO = """
+<h2 id="how-to-solve">How to solve cryptograms</h2>
+<ol>
+<li><strong>Start with one-letter words.</strong> In English a single letter on its own is almost always <strong>A</strong> or <strong>I</strong>.</li>
+<li><strong>Look for apostrophes.</strong> A letter after an apostrophe is usually <strong>S</strong>, <strong>T</strong> (as in <em>don't</em>), <strong>D</strong>, <strong>M</strong> or <strong>LL</strong>/<strong>RE</strong>/<strong>VE</strong> in two-letter endings.</li>
+<li><strong>Find THE and AND.</strong> The most common three-letter words are THE and AND. A three-letter coded word that appears more than once is very likely THE.</li>
+<li><strong>Count letters.</strong> The most frequent letters in English are E, T, A, O, I, N, S, H and R. The coded letter that appears most often is a good candidate for E or T.</li>
+<li><strong>Use word patterns.</strong> A coded word like <em>XYZZX</em> has a repeated pattern that only a few words fit. Double letters are often LL, EE, SS, OO, TT or FF.</li>
+<li><strong>Remember the rule.</strong> No letter ever stands for itself in our puzzles, and two different coded letters never stand for the same real letter. That rules out a lot.</li>
+</ol>
+<p>Easy cryptograms are familiar proverbs and come with two letters given. Hard cryptograms are longer quotations from classic literature with just one letter given.</p>
+"""
+
+CRYPTO_LEVEL = {
+ "easy": ("Easy Cryptograms Printable: Proverb Puzzles with Answers",
+          "Free printable easy cryptograms with answers: familiar proverbs in a letter-substitution code, with two letters given. Solve online or print.",
+          "<p>Twelve easy cryptograms, each a well-known proverb. Two letters are given to get you started (shown in green). Because you probably know the saying, these are a great way to learn the tricks before moving on to the hard ones.</p>"),
+ "hard": ("Hard Cryptograms Printable: Classic Quotes with Answers",
+          "Free printable hard cryptograms with answers: longer quotations from Austen, Shakespeare, Dickens and more, with one letter given. Solve online or print.",
+          "<p>Ten harder cryptograms, each a longer quotation from classic, public-domain literature: Jane Austen, Shakespeare, Dickens, Tolstoy and others. Only one letter is given. Look for THE, AND and apostrophes first.</p>"),
+}

@@ -153,3 +153,16 @@ svg.linefig{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
 table.nono td.rc,table.nono.big td.rc{width:auto;min-width:15px;padding:0 3px}
 nav.main a{margin-left:12px;font-size:.9rem}
 figure.lg{overflow-x:auto}
+.crypto{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0;font-family:system-ui,sans-serif}
+.cw{display:inline-flex;gap:3px;align-items:flex-end}
+.cl{display:inline-flex;flex-direction:column;align-items:center;width:1.7em}
+.cl b{font-size:1rem;color:var(--muted);font-weight:600}
+.cl input,.cl em{width:1.7em;height:1.8em;border:0;border-bottom:2px solid var(--ink);text-align:center;font:700 1.15rem system-ui,sans-serif;text-transform:uppercase;background:transparent;padding:0;color:var(--teal2);font-style:normal;line-height:1.8em}
+.cl input:focus{background:#fff6dc;outline:none}
+.cl input.bad{color:#c0392b}
+.cl.hint em{color:#1d6b3a}
+.cl em.ans{color:var(--ink)}
+.cp{font:700 1.2rem system-ui,sans-serif;align-self:flex-end;padding-bottom:4px}
+.quote{font-size:1.15rem;font-style:italic}
+@media print{.cl input{color:#000}}
+.cw{gap:6px}.cl{width:1.55em}.cl input,.cl em{width:1.45em}

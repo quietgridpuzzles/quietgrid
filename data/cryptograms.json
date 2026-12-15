@@ -1,0 +1,216 @@
+{
+"easy": [
+{
+"text": "A stitch in time saves nine.",
+"plain": "A STITCH IN TIME SAVES NINE.",
+"enc": "E HSPSTU PC SPWR HEZRH CPCR.",
+"source": "Proverb",
+"hints": {
+"C": "N",
+"Z": "V"
+}
+},
+{
+"text": "Actions speak louder than words.",
+"plain": "ACTIONS SPEAK LOUDER THAN WORDS.",
+"enc": "NKBEWHA AMQND OWZSQU BCNH RWUSA.",
+"source": "Proverb",
+"hints": {
+"S": "D",
+"D": "K"
+}
+},
+{
+"text": "All that glitters is not gold.",
+"plain": "ALL THAT GLITTERS IS NOT GOLD.",
+"enc": "BTT ZVBZ MTYZZOJW YW CSZ MSTX.",
+"source": "Proverb",
+"hints": {
+"M": "G",
+"Y": "I"
+}
+},
+{
+"text": "Every cloud has a silver lining.",
+"plain": "EVERY CLOUD HAS A SILVER LINING.",
+"enc": "UQUJA LICVF NGK G KOIQUJ IODODE.",
+"source": "Proverb",
+"hints": {
+"E": "G",
+"D": "N"
+}
+},
+{
+"text": "Fortune favours the bold.",
+"plain": "FORTUNE FAVOURS THE BOLD.",
+"enc": "YWQOGFC YJLWGQB OKC XWDH.",
+"source": "Proverb",
+"hints": {
+"Y": "F",
+"G": "U"
+}
+},
+{
+"text": "Honesty is the best policy.",
+"plain": "HONESTY IS THE BEST POLICY.",
+"enc": "AHFRXQC JX QAR MRXQ YHNJSC.",
+"source": "Proverb",
+"hints": {
+"J": "I",
+"F": "N"
+}
+},
+{
+"text": "Look before you leap.",
+"plain": "LOOK BEFORE YOU LEAP.",
+"enc": "XBBA SVKBOV MBQ XVZR.",
+"source": "Proverb",
+"hints": {
+"Z": "A",
+"O": "R"
+}
+},
+{
+"text": "Many hands make light work.",
+"plain": "MANY HANDS MAKE LIGHT WORK.",
+"enc": "OEDL AEDFH OEGM YTWAS XRNG.",
+"source": "Proverb",
+"hints": {
+"A": "H",
+"S": "T"
+}
+},
+{
+"text": "Necessity is the mother of invention.",
+"plain": "NECESSITY IS THE MOTHER OF INVENTION.",
+"enc": "AQKQUUYDX YU DPQ BGDPQN GL YAOQADYGA.",
+"source": "Proverb",
+"hints": {
+"N": "R",
+"D": "T"
+}
+},
+{
+"text": "Rome was not built in a day.",
+"plain": "ROME WAS NOT BUILT IN A DAY.",
+"enc": "WHYX QVG AHL DNMOL MA V RVJ.",
+"source": "Proverb",
+"hints": {
+"G": "S",
+"L": "T"
+}
+},
+{
+"text": "The early bird catches the worm.",
+"plain": "THE EARLY BIRD CATCHES THE WORM.",
+"enc": "SRC CXIJL WTIK GXSGRCB SRC AVID.",
+"source": "Proverb",
+"hints": {
+"V": "O",
+"B": "S"
+}
+},
+{
+"text": "Too many cooks spoil the broth.",
+"plain": "TOO MANY COOKS SPOIL THE BROTH.",
+"enc": "ORR QSVP XRRNG GMRUF OBI ZWROB.",
+"source": "Proverb",
+"hints": {
+"Z": "B",
+"V": "N"
+}
+}
+],
+"hard": [
+{
+"text": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+"plain": "IT IS A TRUTH UNIVERSALLY ACKNOWLEDGED, THAT A SINGLE MAN IN POSSESSION OF A GOOD FORTUNE, MUST BE IN WANT OF A WIFE.",
+"enc": "WU WL J UYNUM NRWPTYLJEEO JQXRSBETKDTK, UMJU J LWRDET VJR WR FSLLTLLWSR SZ J DSSK ZSYUNRT, VNLU GT WR BJRU SZ J BWZT.",
+"source": "Jane Austen, Pride and Prejudice",
+"hints": {
+"E": "L"
+}
+},
+{
+"text": "All the world's a stage, and all the men and women merely players.",
+"plain": "ALL THE WORLD'S A STAGE, AND ALL THE MEN AND WOMEN MERELY PLAYERS.",
+"enc": "UJJ YGO ANLJS'K U KYUEO, UVS UJJ YGO COV UVS ANCOV COLOJM FJUMOLK.",
+"source": "William Shakespeare, As You Like It",
+"hints": {
+"S": "D"
+}
+},
+{
+"text": "It was the best of times, it was the worst of times.",
+"plain": "IT WAS THE BEST OF TIMES, IT WAS THE WORST OF TIMES.",
+"enc": "OU VYP UZJ QJPU IR UOLJP, OU VYP UZJ VIXPU IR UOLJP.",
+"source": "Charles Dickens, A Tale of Two Cities",
+"hints": {
+"V": "W"
+}
+},
+{
+"text": "The course of true love never did run smooth.",
+"plain": "THE COURSE OF TRUE LOVE NEVER DID RUN SMOOTH.",
+"enc": "BVX TUYWKX US BWYX QUHX MXHXW LRL WYM KNUUBV.",
+"source": "William Shakespeare, A Midsummer Night's Dream",
+"hints": {
+"V": "H"
+}
+},
+{
+"text": "Happy families are all alike; every unhappy family is unhappy in its own way.",
+"plain": "HAPPY FAMILIES ARE ALL ALIKE; EVERY UNHAPPY FAMILY IS UNHAPPY IN ITS OWN WAY.",
+"enc": "DYQQK ZYJNBNSC YFS YBB YBNRS; SPSFK HADYQQK ZYJNBK NC HADYQQK NA NWC GTA TYK.",
+"source": "Leo Tolstoy, Anna Karenina (tr. Constance Garnett)",
+"hints": {
+"A": "N"
+}
+},
+{
+"text": "There is nothing either good or bad, but thinking makes it so.",
+"plain": "THERE IS NOTHING EITHER GOOD OR BAD, BUT THINKING MAKES IT SO.",
+"enc": "XPDAD LJ WQXPLWN DLXPDA NQQZ QA CFZ, CYX XPLWILWN GFIDJ LX JQ.",
+"source": "William Shakespeare, Hamlet",
+"hints": {
+"A": "R"
+}
+},
+{
+"text": "Hope is the thing with feathers that perches in the soul.",
+"plain": "HOPE IS THE THING WITH FEATHERS THAT PERCHES IN THE SOUL.",
+"enc": "DRVA XN ZDA ZDXES PXZD MABZDAGN ZDBZ VAGWDAN XE ZDA NRHQ.",
+"source": "Emily Dickinson",
+"hints": {
+"R": "O"
+}
+},
+{
+"text": "Early to bed and early to rise, makes a man healthy, wealthy, and wise.",
+"plain": "EARLY TO BED AND EARLY TO RISE, MAKES A MAN HEALTHY, WEALTHY, AND WISE.",
+"enc": "LMJZF AE VLG MOG LMJZF AE JCPL, BMYLP M BMO RLMZARF, SLMZARF, MOG SCPL.",
+"source": "Benjamin Franklin",
+"hints": {
+"P": "S"
+}
+},
+{
+"text": "A journey of a thousand miles begins with a single step.",
+"plain": "A JOURNEY OF A THOUSAND MILES BEGINS WITH A SINGLE STEP.",
+"enc": "B WSKTHPG SY B QCSKOBHA IJZPO EPRJHO FJQC B OJHRZP OQPM.",
+"source": "Chinese proverb, attributed to Laozi",
+"hints": {
+"H": "N"
+}
+},
+{
+"text": "Brevity is the soul of wit.",
+"plain": "BREVITY IS THE SOUL OF WIT.",
+"enc": "UZDYGOA GV OXD VJCM JS IGO.",
+"source": "William Shakespeare, Hamlet",
+"hints": {
+"U": "B"
+}
+}
+]
+}

@@ -25,7 +25,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Technique-graded sudoku solver (naked/hidden pairs, pointing, box-line, X-wing); real "expert" level
       and technique-practice pages ("X-wing sudoku puzzles")
 - [x] Nonograms / picross: line solver (gen/nonogram.py, verified vs brute force), 10 hand-drawn 10x10 pictures (gen/nonogram_art.py), random 15x15/20x20, /nonograms/ with how-to. TODO: more pictures, 15x15 picture set, nonogram book
-- [ ] Cryptograms (public-domain quotes) + section
+- [x] Cryptograms: gen/cryptogram.py (12 proverbs easy, 10 PD quotes hard), /cryptograms/ with type-to-fill + check, how-to tips
 - [ ] Kakuro generator + section
 - [ ] Word ladders / kids crosswords
 - [ ] Each new type -> also a KDP book + Payhip pack (hand to the book sessions)
