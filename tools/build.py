@@ -294,8 +294,8 @@ def build_holidays(lib):
         path = f"/holidays/{key}-puzzles/"
         page(path, H["title"], H["desc"], body, crumbs=[("Holiday Puzzles", "/holidays/")], h1=f"{nm} Puzzles Printable")
         cards.append(f'<a class="card" href="{BASE}{path}"><strong>{E(nm)} puzzles</strong><span>Word scramble and {len(d["logic"])} logic puzzles</span></a>')
-    page("/holidays/", "Free Printable Holiday Puzzles for Every Season", "Free printable holiday puzzles: Christmas, New Year and Valentine's Day word scrambles, logic puzzles and word searches, with answers.",
-         "<p>Seasonal puzzle packs for the holidays, each with an original word scramble and themed logic puzzles, plus matching word searches. New packs are added a few weeks before each holiday.</p>"
+    page("/holidays/", "Free Printable Holiday Puzzles for Every Season", "Free printable holiday puzzles: Christmas, New Year, Valentine's Day, St Patrick's Day and Easter word scrambles, logic puzzles and word searches, with answers.",
+         "<p>Seasonal puzzle packs for the holidays, each with an original word scramble and themed logic puzzles, plus matching word searches. New packs are added well before each holiday.</p>"
          f'<div class="cards">{"".join(cards)}</div>' + f'<p>Seasonal word searches: <a href="{BASE}/word-search/halloween/">Halloween</a> · <a href="{BASE}/word-search/thanksgiving/">Thanksgiving</a> · <a href="{BASE}/word-search/easter/">Easter</a> · <a href="{BASE}/word-search/">all themes</a></p>',
          printable=False, h1="Holiday Puzzles")
 
@@ -581,17 +581,17 @@ def build_logic(lib):
     page("/mystery-logic-puzzles/", title, desc, intro + secs + C.LOGIC_TIPS + promo("logic"), crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Printable Mystery Logic Puzzles")
 
 def build_ws(lib):
-    cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine&#39;s"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
+    cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
     page("/word-search/", "Free Printable Word Search Puzzles with Answers", "Free printable word searches by theme: Christmas, winter, Halloween, animals, gardens and more. Large clear letters, two levels, answers included.",
          C.WS_HUB + f'<div class="cards noprint">{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
     for t, (easy, hard) in lib["wordsearch"].items():
-        nice = t.replace("Valentines", "Valentine's")
-        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
+        nice = t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's")
+        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
         secs = (f'<section class="puzzle"><h2>{E(nice)} word search (gentle)</h2>{ws_html(easy)}<details class="solution"><summary>Show answer</summary>{ws_html(easy, True)}</details></section>'
                 f'<section class="puzzle"><h2>{E(nice)} word search (challenging)</h2>{ws_html(hard)}<details class="solution"><summary>Show answer</summary>{ws_html(hard, True)}</details></section>')
         rel = [x for x in lib["wordsearch"] if x != t]
         i = list(lib["wordsearch"]).index(t)
-        more = " · ".join(f'<a href="{BASE}/word-search/{slug(x)}/">{E(x.replace("Valentines", "Valentine&#39;s"))}</a>' for x in (rel[i:] + rel[:i])[:6])
+        more = " · ".join(f'<a href="{BASE}/word-search/{slug(x)}/">{E(x.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's"))}</a>' for x in (rel[i:] + rel[:i])[:6])
         page(f"/word-search/{slug(t)}/", f"{nice} Word Search Printable (Free, with Answers)",
              f"Free printable {nice.lower()} word search puzzles with answers: one gentle, one challenging. Large clear letters, one puzzle per page.",
              intro + secs + f'<p class="noprint">More word searches: {more} · <a href="{BASE}/word-search/">All themes</a></p>' + promo("ws"),

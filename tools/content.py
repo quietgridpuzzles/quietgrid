@@ -102,6 +102,7 @@ WS_THEMES = {
  "Board Games": "Chess, dominoes, dice and pawns. A word search for game night fans.",
  "On the Farm": "Tractors, barns, piglets and hay bales. A farm word search that young kids love.",
  "Pets": "Puppies, kittens, hamsters and goldfish. A pet word search for animal lovers of every age.",
+ "St Patricks Day": "Shamrocks, rainbows, fiddles and a leprechaun or two. This St Patrick's Day word search suits a March classroom, a parade-day morning or a green-themed party.",
 }
 
 MAZE_HUB = """
@@ -184,6 +185,28 @@ HOLIDAYS = {
 <li><strong>Class party station.</strong> Put the scramble on one table and the <a href="{base}/word-search/valentines-day/">Valentine's word search</a> on another, and let children rotate.</li>
 <li><strong>Puzzle in a card.</strong> Fold the easy logic puzzle into a card with the answer in a sealed envelope.</li>
 <li><strong>For couples.</strong> Solve the medium logic puzzle together over breakfast. It takes about fifteen minutes.</li>
+</ul>"""),
+ "st-patricks": dict(
+   name="St Patrick's Day", ws=["st-patricks-day"],
+   title="Free Printable St Patrick's Day Puzzles: Word Scramble and Logic Puzzle",
+   desc="Free printable St Patrick's Day puzzles with answers: a word scramble with 16 Irish-themed words and a parade-float logic puzzle in two levels. For classrooms and parties.",
+   intro="""<p>Puzzles for 17 March: a St Patrick's Day word scramble with sixteen words from <em>shamrock</em> to <em>leprechaun</em>, and a logic puzzle about friends building floats for the parade, in an easy and a medium version. Print them for a March classroom, a green-themed party or a quiet half hour after the parade.</p>""",
+   ideas="""<h2>St Patrick's Day puzzle ideas</h2>
+<ul>
+<li><strong>Pot of gold race.</strong> Hide a chocolate coin for every five words someone unscrambles.</li>
+<li><strong>Classroom morning work.</strong> The easy float puzzle is a gentle introduction to logic grids for pupils aged about 9 and up.</li>
+<li>Add the <a href="{base}/word-search/st-patricks-day/">St Patrick's Day word search</a> for a three-puzzle set.</li>
+</ul>"""),
+ "easter": dict(
+   name="Easter", ws=["easter", "spring"],
+   title="Free Printable Easter Puzzles: Word Scramble and Logic Puzzle",
+   desc="Free printable Easter puzzles with answers: an Easter word scramble and an egg-hunt logic puzzle in two levels. Great for Easter weekend, Sunday school and classrooms.",
+   intro="""<p>Puzzles for Easter weekend: an Easter word scramble with sixteen words from <em>bunny</em> to <em>blossom</em>, and a logic puzzle about a village egg hunt, in an easy and a medium version. They fill a rainy afternoon, keep the table busy before Easter lunch, and work well in a Sunday school or classroom.</p>""",
+   ideas="""<h2>Easter puzzle ideas</h2>
+<ul>
+<li><strong>Clue for the hunt.</strong> Tape the unscrambled answers to the spots where eggs are hidden, and give children the scramble as their treasure map.</li>
+<li><strong>Family challenge.</strong> Solve the medium egg-hunt puzzle in teams while the hot cross buns are in the oven.</li>
+<li>Pair it with the <a href="{base}/word-search/easter/">Easter word search</a> and <a href="{base}/mazes/easy/">easy mazes</a> for younger children.</li>
 </ul>"""),
 }
 

@@ -790,5 +790,439 @@
 "level": "medium"
 }
 ]
+},
+"st-patricks": {
+"scramble": [
+{
+"clue": "ASHCMOKR",
+"answer": "SHAMROCK"
+},
+{
+"clue": "REVLCO",
+"answer": "CLOVER"
+},
+{
+"clue": "BIORAWN",
+"answer": "RAINBOW"
+},
+{
+"clue": "ADEAPR",
+"answer": "PARADE"
+},
+{
+"clue": "EDIDFL",
+"answer": "FIDDLE"
+},
+{
+"clue": "LICTCE",
+"answer": "CELTIC"
+},
+{
+"clue": "AEMEDRL",
+"answer": "EMERALD"
+},
+{
+"clue": "RPHA",
+"answer": "HARP"
+},
+{
+"clue": "AMWODE",
+"answer": "MEADOW"
+},
+{
+"clue": "DOLG",
+"answer": "GOLD"
+},
+{
+"clue": "KYUCL",
+"answer": "LUCKY"
+},
+{
+"clue": "EGRNE",
+"answer": "GREEN"
+},
+{
+"clue": "SIIHR",
+"answer": "IRISH"
+},
+{
+"clue": "LCNEUAPEHR",
+"answer": "LEPRECHAUN"
+},
+{
+"clue": "NDUBLI",
+"answer": "DUBLIN"
+},
+{
+"clue": "UCLK",
+"answer": "LUCK"
+}
+],
+"logic": [
+{
+"title": "The Parade Floats",
+"intro": "Four friends each built a float for the St Patrick's Day parade. Use the clues to match each person to their length and music.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Hugo",
+"Mila",
+"Uma",
+"Yusuf"
+]
+},
+{
+"label": "Length",
+"items": [
+"4 m",
+"5 m",
+"6 m",
+"7 m"
+]
+},
+{
+"label": "Music",
+"items": [
+"accordion",
+"banjo",
+"bodhran",
+"fiddle"
+]
+}
+],
+"clues": [
+"The friend playing the bodhran had a 7-metre float.",
+"The friend playing the bodhran had a float 1 metre longer than Mila.",
+"Yusuf had a 5-metre float.",
+"The friend playing the banjo did not have a 6-metre float.",
+"The friend playing the banjo had a float 1 metre longer than the friend playing the fiddle.",
+"The friend playing the banjo had a longer float than Uma."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+2,
+0,
+1
+],
+[
+2,
+0,
+3,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 6,
+"level": "easy"
+},
+{
+"title": "The Parade Floats",
+"intro": "Four friends each built a float for the St Patrick's Day parade. Use the clues to match each person to their music, float and length.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Priya",
+"Rosa",
+"Victor",
+"Wren"
+]
+},
+{
+"label": "Music",
+"items": [
+"accordion",
+"banjo",
+"bodhran",
+"tin whistle"
+]
+},
+{
+"label": "Float",
+"items": [
+"Celtic knot",
+"harp",
+"pot of gold",
+"rainbow"
+]
+},
+{
+"label": "Length",
+"items": [
+"4 m",
+"5 m",
+"6 m",
+"7 m"
+]
+}
+],
+"clues": [
+"Victor did not have a 4-metre float.",
+"Priya had a float 2 metres longer than the friend with the harp float.",
+"The friend playing the bodhran had a float 1 metre longer than the friend playing the tin whistle.",
+"Wren is either the friend whose float was 6 metres long or the friend playing the bodhran.",
+"The friend playing the banjo had a float 1 metre longer than the friend playing the bodhran.",
+"Priya did not have a 6-metre float.",
+"The friend with the pot of gold float had a float 1 metre longer than the friend playing the bodhran.",
+"Wren had a float 2 metres longer than the friend with the Celtic knot float."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+3,
+2,
+1
+],
+[
+3,
+0,
+1,
+2
+],
+[
+3,
+0,
+1,
+2
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 5,
+"level": "medium"
+}
+]
+},
+"easter": {
+"scramble": [
+{
+"clue": "NYUBN",
+"answer": "BUNNY"
+},
+{
+"clue": "BTASKE",
+"answer": "BASKET"
+},
+{
+"clue": "ICCHK",
+"answer": "CHICK"
+},
+{
+"clue": "ALDOFDIF",
+"answer": "DAFFODIL"
+},
+{
+"clue": "BENTON",
+"answer": "BONNET"
+},
+{
+"clue": "ESGG",
+"answer": "EGGS"
+},
+{
+"clue": "AMBL",
+"answer": "LAMB"
+},
+{
+"clue": "GRNSPI",
+"answer": "SPRING"
+},
+{
+"clue": "TPLUI",
+"answer": "TULIP"
+},
+{
+"clue": "EOTLCAOCH",
+"answer": "CHOCOLATE"
+},
+{
+"clue": "NTUH",
+"answer": "HUNT"
+},
+{
+"clue": "MSBOLSO",
+"answer": "BLOSSOM"
+},
+{
+"clue": "ESTALP",
+"answer": "PASTEL"
+},
+{
+"clue": "EMWAOD",
+"answer": "MEADOW"
+},
+{
+"clue": "LYLI",
+"answer": "LILY"
+},
+{
+"clue": "CINICP",
+"answer": "PICNIC"
+}
+],
+"logic": [
+{
+"title": "The Egg Hunt",
+"intro": "Four children joined the Easter egg hunt in the village garden. Use the clues to match each person to their eggs and spot.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Alice",
+"Rosa",
+"Tara",
+"Zoe"
+]
+},
+{
+"label": "Eggs",
+"items": [
+"3 eggs",
+"4 eggs",
+"5 eggs",
+"6 eggs"
+]
+},
+{
+"label": "Spot",
+"items": [
+"apple tree",
+"flower bed",
+"hedge",
+"pond"
+]
+}
+],
+"clues": [
+"The child who searched by the apple tree found 3 eggs.",
+"Zoe did not search by the pond.",
+"Rosa did not search by the pond.",
+"Zoe found more eggs than the child who searched by the flower bed.",
+"The child who searched by the pond found 3 eggs more than Tara."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+1,
+0,
+2
+],
+[
+3,
+1,
+0,
+2
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 4,
+"level": "easy"
+},
+{
+"title": "The Egg Hunt",
+"intro": "Four children joined the Easter egg hunt in the village garden. Use the clues to match each person to their treat, basket and eggs.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Elena",
+"Mila",
+"Oscar",
+"Rosa"
+]
+},
+{
+"label": "Treat",
+"items": [
+"caramel egg",
+"chocolate bunny",
+"jelly beans",
+"marshmallow chick"
+]
+},
+{
+"label": "Basket",
+"items": [
+"blue",
+"green",
+"pink",
+"yellow"
+]
+},
+{
+"label": "Eggs",
+"items": [
+"3 eggs",
+"4 eggs",
+"5 eggs",
+"6 eggs"
+]
+}
+],
+"clues": [
+"Of Elena and Oscar, one carried the yellow basket and the other carried the pink basket.",
+"Oscar saved the jelly beans for last.",
+"The child with the yellow basket did not find 5 eggs.",
+"The child who saved the marshmallow chick carried the green basket.",
+"Mila did not find 5 eggs.",
+"Of the child with the green basket and the child with the pink basket, one found 4 eggs and the other found 6 eggs.",
+"The child with the pink basket did not save the jelly beans.",
+"The child who saved the marshmallow chick found 1 egg more than the child who saved the caramel egg.",
+"Elena did not find 6 eggs."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+1,
+3,
+2,
+0
+],
+[
+2,
+1,
+3,
+0
+],
+[
+1,
+3,
+0,
+2
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 7,
+"level": "medium"
+}
+]
 }
 }

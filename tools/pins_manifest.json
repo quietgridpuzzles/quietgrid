@@ -280,5 +280,23 @@
 "slug": "word-search-pets",
 "headline": "Pets Word Search",
 "sub": "Two printable puzzles"
+},
+{
+"path": "/holidays/st-patricks-puzzles/",
+"slug": "holidays-st-patricks-puzzles",
+"headline": "St Patrick's Day Puzzles",
+"sub": "Word scramble + logic puzzle"
+},
+{
+"path": "/holidays/easter-puzzles/",
+"slug": "holidays-easter-puzzles",
+"headline": "Easter Puzzles",
+"sub": "Word scramble + logic puzzle"
+},
+{
+"path": "/word-search/st-patricks-day/",
+"slug": "word-search-st-patricks-day",
+"headline": "St Patrick's Day Word Search",
+"sub": "Two printable puzzles"
 }
 ]
