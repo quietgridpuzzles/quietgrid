@@ -37,6 +37,12 @@ NAV = [("Sudoku", "/sudoku/"), ("Logic Puzzles", "/logic-puzzles/"), ("Word Sear
        ("Mazes", "/mazes/"), ("Nonograms", "/nonograms/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Guides", "/guides/"), ("Books", "/books/")]
 PAGES = []  # (path, priority) for sitemap
 
+def og_image(path):
+    slug = path.strip("/").replace("/", "-") or "home"
+    if os.path.exists(os.path.join(ROOT, "assets", "pins", slug + ".png")):
+        return f'<meta property="og:image" content="{SITE}/assets/pins/{slug}.png"><meta name="twitter:card" content="summary_large_image">'
+    return ""
+
 def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None):
     if not noindex: PAGES.append(path)
     canon = SITE + path
@@ -62,7 +68,7 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
 <link rel="canonical" href="{canon}">
 {'<meta name="robots" content="noindex,follow">' if noindex else ''}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="{NAME}">
+{og_image(path)}<meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="{NAME}">
 <link rel="icon" href="{BASE}/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{BASE}/assets/site.css">
 {ld}

@@ -32,7 +32,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 
 ## Site quality
 - [ ] Play online for word search (drag select), futoshiki, skyscrapers; progress saved
-- [ ] Social/OG images per section; Pinterest-ready pin images per page
+- [x] Pin/OG images: tools/pins.js renders assets/pins/*.png from built pages (manifest tools/pins_manifest.json); og:image on those pages; list for Pinterest work in /mnt/project-files/website/pins.md. Re-run after adding sections.
 - [ ] Amazon links: switch search link to real product links once ASINs known
 - [ ] Bing Webmaster Tools (Jay, project Gmail)
 - [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions

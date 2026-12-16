@@ -1,0 +1,284 @@
+[
+{
+"path": "/sudoku/easy/",
+"slug": "sudoku-easy",
+"headline": "Easy Sudoku",
+"sub": "8 free printable puzzles"
+},
+{
+"path": "/sudoku/medium/",
+"slug": "sudoku-medium",
+"headline": "Medium Sudoku",
+"sub": "8 free printable puzzles"
+},
+{
+"path": "/sudoku/hard/",
+"slug": "sudoku-hard",
+"headline": "Hard Sudoku",
+"sub": "Graded by solving technique"
+},
+{
+"path": "/sudoku/expert/",
+"slug": "sudoku-expert",
+"headline": "Expert Sudoku",
+"sub": "X-wings, swordfish & triples"
+},
+{
+"path": "/sudoku/x-wing/",
+"slug": "sudoku-x-wing",
+"headline": "X-Wing Sudoku",
+"sub": "Practice the technique"
+},
+{
+"path": "/sudoku/large-print/",
+"slug": "sudoku-large-print",
+"headline": "Large Print Sudoku",
+"sub": "One big grid per page"
+},
+{
+"path": "/logic-puzzles/easy/",
+"slug": "logic-puzzles-easy",
+"headline": "Easy Logic Grid Puzzles",
+"sub": "With solving grids"
+},
+{
+"path": "/logic-puzzles/medium/",
+"slug": "logic-puzzles-medium",
+"headline": "Medium Logic Puzzles",
+"sub": "With solving grids"
+},
+{
+"path": "/logic-puzzles/hard/",
+"slug": "logic-puzzles-hard",
+"headline": "Hard Logic Puzzles",
+"sub": "For adults"
+},
+{
+"path": "/mystery-logic-puzzles/",
+"slug": "mystery-logic-puzzles",
+"headline": "Mystery Logic Puzzles",
+"sub": "Cozy whodunits to solve"
+},
+{
+"path": "/mazes/easy/",
+"slug": "mazes-easy",
+"headline": "Easy Mazes for Kids",
+"sub": "Ages 4 to 6"
+},
+{
+"path": "/mazes/medium/",
+"slug": "mazes-medium",
+"headline": "Mazes for Kids",
+"sub": "Ages 6 to 8"
+},
+{
+"path": "/mazes/hard/",
+"slug": "mazes-hard",
+"headline": "Hard Mazes for Kids",
+"sub": "Ages 8 and up"
+},
+{
+"path": "/futoshiki/",
+"slug": "futoshiki",
+"headline": "Futoshiki Puzzles",
+"sub": "5x5 and 6x6"
+},
+{
+"path": "/skyscrapers/",
+"slug": "skyscrapers",
+"headline": "Skyscraper Puzzles",
+"sub": "5x5 and 6x6"
+},
+{
+"path": "/nonograms/easy/",
+"slug": "nonograms-easy",
+"headline": "Picture Nonograms",
+"sub": "10x10 picross puzzles"
+},
+{
+"path": "/nonograms/hard/",
+"slug": "nonograms-hard",
+"headline": "Hard Nonograms",
+"sub": "15x15 and 20x20"
+},
+{
+"path": "/cryptograms/easy/",
+"slug": "cryptograms-easy",
+"headline": "Cryptograms",
+"sub": "Crack the code: proverbs"
+},
+{
+"path": "/cryptograms/hard/",
+"slug": "cryptograms-hard",
+"headline": "Hard Cryptograms",
+"sub": "Classic quotes in code"
+},
+{
+"path": "/kakuro/easy/",
+"slug": "kakuro-easy",
+"headline": "Easy Kakuro",
+"sub": "Number crosswords"
+},
+{
+"path": "/kakuro/hard/",
+"slug": "kakuro-hard",
+"headline": "Hard Kakuro",
+"sub": "Number crosswords"
+},
+{
+"path": "/holidays/christmas-puzzles/",
+"slug": "holidays-christmas-puzzles",
+"headline": "Christmas Puzzles",
+"sub": "Word scramble + logic puzzles"
+},
+{
+"path": "/holidays/new-year-puzzles/",
+"slug": "holidays-new-year-puzzles",
+"headline": "New Year Puzzles",
+"sub": "Word scramble + logic puzzles"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "holidays-valentines-puzzles",
+"headline": "Valentine's Puzzles",
+"sub": "Word scramble + logic puzzle"
+},
+{
+"path": "/guides/how-to-solve-sudoku/",
+"slug": "guides-how-to-solve-sudoku",
+"headline": "How to Solve Sudoku",
+"sub": "From beginner to X-wing"
+},
+{
+"path": "/word-search/christmas/",
+"slug": "word-search-christmas",
+"headline": "Christmas Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/winter-weather/",
+"slug": "word-search-winter-weather",
+"headline": "Winter Weather Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/new-year/",
+"slug": "word-search-new-year",
+"headline": "New Year Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/valentines-day/",
+"slug": "word-search-valentines-day",
+"headline": "Valentine's Day Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/easter/",
+"slug": "word-search-easter",
+"headline": "Easter Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/spring/",
+"slug": "word-search-spring",
+"headline": "Spring Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/summer/",
+"slug": "word-search-summer",
+"headline": "Summer Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/autumn/",
+"slug": "word-search-autumn",
+"headline": "Autumn Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/halloween/",
+"slug": "word-search-halloween",
+"headline": "Halloween Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/thanksgiving/",
+"slug": "word-search-thanksgiving",
+"headline": "Thanksgiving Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/garden-birds/",
+"slug": "word-search-garden-birds",
+"headline": "Garden Birds Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/in-the-garden/",
+"slug": "word-search-in-the-garden",
+"headline": "In the Garden Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/baking-day/",
+"slug": "word-search-baking-day",
+"headline": "Baking Day Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/by-the-sea/",
+"slug": "word-search-by-the-sea",
+"headline": "By the Sea Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/ocean-life/",
+"slug": "word-search-ocean-life",
+"headline": "Ocean Life Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/woodland-animals/",
+"slug": "word-search-woodland-animals",
+"headline": "Woodland Animals Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/space/",
+"slug": "word-search-space",
+"headline": "Space Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/camping/",
+"slug": "word-search-camping",
+"headline": "Camping Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/tea-time/",
+"slug": "word-search-tea-time",
+"headline": "Tea Time Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/board-games/",
+"slug": "word-search-board-games",
+"headline": "Board Games Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/on-the-farm/",
+"slug": "word-search-on-the-farm",
+"headline": "On the Farm Word Search",
+"sub": "Two printable puzzles"
+},
+{
+"path": "/word-search/pets/",
+"slug": "word-search-pets",
+"headline": "Pets Word Search",
+"sub": "Two printable puzzles"
+}
+]

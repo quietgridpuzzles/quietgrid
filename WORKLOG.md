@@ -6,3 +6,4 @@
 - 2026-12-14 evening: Logic grid guide live (/guides/how-to-solve-logic-grid-puzzles/): 4-step worked example with marked grids (logic_marks), all clue types explained; linked from logic hub and guides index.
 - 2026-12-15 morning: Cryptograms section live (/cryptograms/ easy+hard, interactive fill-all, tips). Quotes are proverbs or verified public-domain lines only.
 - 2026-12-15 evening: Kakuro section live (/kakuro/, easy 6x6 + hard 7x7, magic sums guide, check button). Generation is slow (~5 min per hard puzzle per core).
+- 2026-12-16 morning: 46 Pinterest/OG images (1000x1500) for main pages, og:image meta, pins.md handoff for the Pinterest thread.
