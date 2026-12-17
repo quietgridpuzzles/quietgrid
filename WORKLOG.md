@@ -9,3 +9,4 @@
 - 2026-12-16 morning: 46 Pinterest/OG images (1000x1500) for main pages, og:image meta, pins.md handoff for the Pinterest thread.
 - 2026-12-16 evening: St Patrick's + Easter holiday packs, St Patrick's word search page, 3 new pins; fixed double-escaped apostrophes in word search links.
 - 2026-12-17 morning: online play for word search (drag or click start/end, strike-through list) and futoshiki/skyscrapers (inputs + Check). Tested in Playwright.
+- 2026-12-17 evening: merged PR #2 (Elsie Gridwell Amazon links). Seniors activity guide live, linked from large-print sudoku + guides index.

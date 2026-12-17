@@ -39,7 +39,7 @@ SUDOKU_LEVEL = {
  "large-print": ("Large Print Sudoku Printable: Free Easy Puzzles",
           "Free large print sudoku: one big 9x9 grid per page with extra-large bold numbers. Easy puzzles for seniors and anyone who wants to skip the squinting.",
           """<p>These large print sudoku puzzles fill a whole sheet of paper with one grid, using big bold digits and wide squares that leave plenty of room for notes. They are easy-level puzzles, which makes them a calm, enjoyable daily habit for seniors, for people with low vision, or for anyone who simply prefers a bigger page.</p>
-<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type.</p>"""),
+<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type. Running an activity session? See our <a href=\"{base}/guides/puzzles-for-seniors/\">guide to puzzles for seniors</a>.</p>"""),
 }
 
 LOGIC_HUB = """
@@ -292,3 +292,45 @@ KAKURO_LEVEL = {
           "Free printable hard kakuro puzzles on a 7x7 grid, with answers. Longer runs, logic only, one solution each.",
           "<p>Bigger 7 by 7 kakuro grids with longer runs and fewer giveaway sums. Every puzzle still has one solution and can be solved without guessing, but you will need to combine across and down runs carefully.</p>"),
 }
+
+SENIORS = """
+<p>Printable puzzles are one of the easiest activities to run for older adults, whether you are an activity coordinator in a care home, a volunteer at a day centre, or a family member looking for something to share on a visit. They cost nothing, need only a pencil, and can be done alone or together. This guide covers which puzzles suit which people, how to make them easier to see and handle, and how to turn a stack of puzzle sheets into a group session people look forward to.</p>
+<p>A note on honesty: you will read many claims online that puzzles "prevent dementia" or "keep the brain young". The research is mixed, and we do not make that claim. What we can say is simpler and well established by anyone who has run an activity session: puzzles are absorbing, they give a sense of achievement, and they are a natural way to start a conversation.</p>
+
+<h2 id="choosing">Choosing the right puzzle</h2>
+<table class="answer">
+<tr><th>Puzzle</th><th>Good for</th><th>Start with</th></tr>
+<tr><td>Word search</td><td>Almost everyone. No wrong answers, easy to pick up and put down, and the themes spark memories.</td><td><a href="{base}/word-search/">Gentle word searches</a> (words only run forward, down and diagonally)</td></tr>
+<tr><td>Word scramble</td><td>People who enjoy words and a little challenge. Works well read aloud in a group.</td><td><a href="{base}/holidays/">Holiday word scrambles</a></td></tr>
+<tr><td>Sudoku</td><td>People who already like number or logic games. No arithmetic needed.</td><td><a href="{base}/sudoku/large-print/">Large print sudoku</a></td></tr>
+<tr><td>Mazes</td><td>A relaxed, visual activity that needs no reading at all.</td><td><a href="{base}/mazes/easy/">Easy mazes</a></td></tr>
+<tr><td>Logic grid puzzles</td><td>Former teachers, accountants, crossword fans: people who like to reason things through.</td><td><a href="{base}/logic-puzzles/easy/">Easy logic puzzles</a>, solved as a group</td></tr>
+<tr><td>Cryptograms</td><td>Word lovers. Familiar proverbs make the first ones satisfying.</td><td><a href="{base}/cryptograms/easy/">Easy proverb cryptograms</a></td></tr>
+</table>
+<p>When in doubt, start one level easier than you think. Finishing a puzzle feels good; getting stuck on the first one can put someone off for good.</p>
+
+<h2 id="easier-to-see">Making puzzles easier to see and handle</h2>
+<ul>
+<li><strong>Print one puzzle per page.</strong> Every puzzle on this site already prints on its own page. Use the <em>Print puzzles</em> button rather than your browser's menu, so the menus and buttons are left off.</li>
+<li><strong>Enlarge if needed.</strong> In the print dialog, set the scale to 110 to 130 percent, or print A4 pages onto A3 paper if your printer allows it. Our <a href="{base}/sudoku/large-print/">large print sudoku</a> is designed with extra-large digits from the start.</li>
+<li><strong>Use thick pencils or felt-tip pens</strong> and a clipboard or board to lean on. A highlighter is often easier than a pencil for word searches.</li>
+<li><strong>Good light matters</strong> more than font size. Sit people near a window or a bright lamp, and avoid glossy paper that reflects.</li>
+<li><strong>Answers on a separate page.</strong> Print with answers, then keep the answer pages with the session leader, so people can check one word or one row when they want to, without seeing the whole solution.</li>
+</ul>
+
+<h2 id="group-session">Running a group puzzle session</h2>
+<ol>
+<li><strong>Pick a theme.</strong> Seasons, holidays, gardens and seaside towns work well because everyone has stories about them. Our word searches come in over twenty themes.</li>
+<li><strong>Warm up together.</strong> Read the word list aloud and ask a question or two about it. "Who used to go to the seaside as a child?" A five-minute chat makes the puzzle part of a shared experience, not a test.</li>
+<li><strong>Work in pairs.</strong> Pairing a stronger reader or solver with someone who finds it harder keeps everyone involved and takes the pressure off.</li>
+<li><strong>Solve a logic puzzle as a group.</strong> Read one clue at a time and let the group decide what it means, while you fill in a large copy of the grid. The easy logic puzzles have four people and short clue lists, which is just right for this.</li>
+<li><strong>Finish with a quick round.</strong> A word scramble read aloud, with people calling out answers, ends the session on a lively note.</li>
+</ol>
+<p>Forty-five minutes is usually plenty. It is fine if people do not finish: they can take the sheet back to their room.</p>
+
+<h2 id="one-to-one">On a one-to-one visit</h2>
+<p>A puzzle can make a visit easier, especially when conversation is hard to start. Bring two copies of the same word search and race each other, or sit side by side with one sudoku and take turns placing a number. Let the other person lead. If they would rather talk about the theme than finish the puzzle, that is a good visit.</p>
+
+<h2 id="copying">Can I photocopy these for my care home or group?</h2>
+<p>Yes. Everything on this site is free to print and copy for personal, family, classroom and activity-group use, including care homes and day centres, as long as you do not sell the puzzles. If you would like ready-made packs of 100 puzzles, our <a href="{base}/books/">large print puzzle books and printable packs</a> are designed for exactly this.</p>
+"""

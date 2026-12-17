@@ -17,7 +17,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams
 - [x] How to solve logic grid puzzles: full worked example, step by step
 - [ ] Futoshiki strategy guide; skyscrapers strategy guide
-- [ ] Puzzle activities for seniors and care homes (practical, no health claims)
+- [x] Puzzles for seniors guide (/guides/puzzles-for-seniors/)
 - [ ] Puzzles in the classroom: ideas by age, early finisher packs
 - [ ] Host a mystery puzzle party (uses whodunit puzzles)
 
