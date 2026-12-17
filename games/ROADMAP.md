@@ -5,10 +5,10 @@ put effort into whichever game earns Full Launch.
 
 ## Status
 - Lumi Slide (ice-slide puzzle): submitted 13 Dec 2026, awaiting review (Basic Launch).
-- Cushion Cats (cosy block puzzle): built 17 Dec 2026, ready to submit at Jay's next PC sitting.
+- Cushion Cats (cosy block puzzle): built 17 Dec 2026, shelved, not submitted.
 
 ## PAUSED 17 Dec (Jay): no new games until Lumi Slide has CrazyGames results.
-Only submit Cushion Cats as-is at a PC sitting and watch KPIs.
+Cushion Cats is SHELVED (Jay: do not submit). Only watch Lumi Slide KPIs.
 
 ## Queue (on hold)
 1. Cushion Cats: swap in Jay's AI cover + cat art when delivered; re-record videos; daily challenge mode.
