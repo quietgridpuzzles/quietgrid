@@ -13,15 +13,19 @@ E = html.escape
 SHOP = "https://payhip.com/QuietGridPuzzles"
 PAY = {k: "https://payhip.com/b/" + v for k, v in dict(sampler="QmsLw", bundle="0xCqY", mazes="yJ4w0", numlogic="Oy6s5",
        sudoku="Iov5w", logic2="oDJb6", logic1="XwvQP", column="g3PEp").items()}
-AMAZON = "https://www.amazon.com/s?k=%22Quiet+Grid+Puzzles%22&i=stripbooks"
+# Paperbacks are under the pen name Elsie Gridwell (the brand name was rejected by KDP as an author name).
+# Live books link straight to their product page; books still in review fall back to the author search.
+AMAZON = "https://www.amazon.com/s?k=Elsie+Gridwell&i=stripbooks"
+AMZ = dict(logic1="https://www.amazon.com/dp/B0HWFR3LLM", logic2="https://www.amazon.com/dp/B0HWFQGS1P",
+           sudoku=AMAZON, ws=AMAZON)
 
 PROMO = {
  "sudoku": ("Want 100 more?", "<em>Large Print Sudoku for Adults</em>: 100 easy and medium puzzles, one big grid per page, with answers.",
-            [("Paperback on Amazon", AMAZON), ("Printable PDF, $3.99", PAY["sudoku"])]),
+            [("Printable PDF, $3.99", PAY["sudoku"]), ("Paperback on Amazon, $11.99", AMZ["sudoku"])]),
  "logic": ("Love logic grids?", "<em>Logic Grid Puzzles for Adults</em>, Volumes 1 and 2: 200 original puzzles with solving grids and full answers.",
-           [("Paperbacks on Amazon", AMAZON), ("Volume 1 printable PDF", PAY["logic1"]), ("Volume 2 printable PDF", PAY["logic2"])]),
+           [("Vol. 1 printable PDF, $4.99", PAY["logic1"]), ("Vol. 2 printable PDF, $4.99", PAY["logic2"]), ("Vol. 1 paperback, $9.99", AMZ["logic1"]), ("Vol. 2 paperback, $9.99", AMZ["logic2"])]),
  "ws": ("A whole book of these", "<em>Large Print Word Search for Adults</em>: 100 themed puzzles in big, bold letters, one per page, with answers.",
-        [("Paperback on Amazon", AMAZON)]),
+        [("Paperback on Amazon, $12.99", AMZ["ws"])]),
  "maze": ("100 mazes in one pack", "<em>Mazes for Kids Ages 6 to 9</em>: 100 mazes from easy to challenge, one per page, with answers. Print as many copies as you need.",
           [("Printable PDF, $3.99", PAY["mazes"])]),
  "numlogic": ("100 more number puzzles", "<em>Number Logic Puzzles</em>: 50 futoshiki and 50 skyscraper puzzles, 5x5 and 6x6, with rules, tips and answers.",
@@ -75,7 +79,8 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
 </head><body>
 <header class="noprint"><div class="wrap"><a class="logo" href="{BASE}/"><span class="mark"></span>{NAME}</a><nav class="main">{nav}</nav></div></header>
 <main class="wrap">{bc}<h1>{E(h1 or title)}</h1>{tools}
-{body}
+{with_strip(body)}
+<div class="printonly">More free puzzles and 100-puzzle books: quietgridpuzzles.github.io/quietgrid</div>
 </main>
 <footer class="noprint"><div class="wrap">
 <p><strong>{NAME}</strong>: free printable puzzles, checked by computer for exactly one solution.</p>
@@ -84,6 +89,16 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
 </div></footer>
 <script src="{BASE}/assets/site.js"></script>
 </body></html>""")
+
+def with_strip(body):
+    """Repeat the page's product offer as a one-line strip right after the first puzzle,
+    so visitors who print one puzzle and leave still see it (the full promo sits at the bottom)."""
+    m = re.search(r'<aside class="promo noprint"><h2>(.*?)</h2><p>.*?</p><p>(.*?)</p></aside>', body)
+    cut = body.find("</section>")
+    if not m or cut < 0:
+        return body
+    strip = f'<aside class="strip noprint"><strong>{m.group(1)}</strong> {m.group(2)}</aside>'
+    return body[:cut + 10] + strip + body[cut + 10:]
 
 def promo(key):
     h, t, links = PROMO[key]
@@ -651,13 +666,13 @@ def build_daily():
 
 def build_books():
     items = [
-      ("Logic Grid Puzzles for Adults", "100 original logic grid puzzles from easy to hard, with a solving grid on every page and full answers.", [("Paperback on Amazon", AMAZON), ("Printable PDF", PAY["logic1"])]),
-      ("Logic Grid Puzzles for Adults, Volume 2", "100 hard and expert logic grid puzzles for experienced solvers.", [("Paperback on Amazon", AMAZON), ("Printable PDF", PAY["logic2"])]),
-      ("Large Print Sudoku for Adults", "100 easy and medium sudoku, one extra-large grid per page.", [("Paperback on Amazon", AMAZON), ("Printable PDF", PAY["sudoku"])]),
-      ("Large Print Word Search for Adults", "100 themed word searches in big, bold letters, one per page.", [("Paperback on Amazon", AMAZON)]),
-      ("Number Logic Puzzles: Futoshiki and Skyscrapers", "50 futoshiki and 50 skyscraper puzzles with rules, tips and answers.", [("Printable PDF", PAY["numlogic"])]),
-      ("Mazes for Kids Ages 6 to 9", "100 mazes from easy to challenge, one per page, with answers.", [("Printable PDF", PAY["mazes"])]),
-      ("The Complete Printable Bundle", "Every printable pack in one download, at a discount.", [("Get the bundle", PAY["bundle"])]),
+      ("Logic Grid Puzzles for Adults", "100 original logic grid puzzles from easy to hard, with a solving grid on every page and full answers.", [("Printable PDF, $4.99", PAY["logic1"]), ("Paperback, $9.99", AMZ["logic1"])]),
+      ("Logic Grid Puzzles for Adults, Volume 2", "100 hard and expert logic grid puzzles for experienced solvers.", [("Printable PDF, $4.99", PAY["logic2"]), ("Paperback, $9.99", AMZ["logic2"])]),
+      ("Large Print Sudoku for Adults", "100 easy and medium sudoku, one extra-large grid per page.", [("Printable PDF, $3.99", PAY["sudoku"]), ("Paperback, $11.99", AMZ["sudoku"])]),
+      ("Large Print Word Search for Adults", "100 themed word searches in big, bold letters, one per page.", [("Paperback, $12.99", AMZ["ws"])]),
+      ("Number Logic Puzzles: Futoshiki and Skyscrapers", "50 futoshiki and 50 skyscraper puzzles with rules, tips and answers.", [("Printable PDF, $3.99", PAY["numlogic"])]),
+      ("Mazes for Kids Ages 6 to 9", "100 mazes from easy to challenge, one per page, with answers.", [("Printable PDF, $3.99", PAY["mazes"])]),
+      ("The Complete Printable Bundle", "Every printable pack in one download, at a discount.", [("Get the bundle, $14.99", PAY["bundle"])]),
     ]
     body = ("<p>Every puzzle in our books is original and checked by computer for exactly one solution. Paperbacks ship from Amazon. "
             "Printable PDFs come in US Letter and A4 sizes, so you can print as many copies as you need for your family or classroom.</p>")

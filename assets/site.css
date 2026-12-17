@@ -31,6 +31,10 @@ button:hover,.btn:hover{background:var(--teal2)}
 details.solution{margin-top:12px}
 details.solution summary{cursor:pointer;color:var(--teal2);font-family:system-ui,sans-serif}
 .promo{background:#eef4f3;border:1px solid #c9dcd9;border-radius:12px;padding:4px 20px 10px;margin:28px 0}
+.strip{background:#eef4f3;border:1px solid #c9dcd9;border-radius:10px;padding:8px 14px 2px;margin:14px 0 22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.95rem}
+.strip strong{margin-right:8px}
+.strip .btn{padding:5px 11px;font-size:.88rem}
+.printonly{display:none}
 .promo.soft{background:#fdf6e8;border-color:#efdcb3}
 .promo h2{margin-top:.8em}
 .small{font-size:.85rem;color:var(--muted)}
@@ -110,6 +114,7 @@ table.sky.small{font-size:.95rem}
  body{background:#fff;font-size:12pt}
  .noprint,header,footer,.crumbs,.printbar,.promo,.actions,main>p,main>h2,main>ol,main>ul,.cards,summary{display:none!important}
  h1{font-size:16pt;margin:0 0 6pt}
+ .printonly{display:block!important;margin-top:8pt;font-size:9pt;color:#555;text-align:center}
  .puzzle{border:0;padding:0;margin:0;page-break-after:always;break-after:page}
  .puzzle:last-of-type{page-break-after:auto}
  details.solution{display:none}
