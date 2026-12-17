@@ -163,11 +163,11 @@ def ws_html(p, show=False):
             for i in range(len(w)): hit.add((x+dx*i, y+dy*i))
     rows = []
     for y, row in enumerate(p["grid"]):
-        rows.append("<tr>" + "".join(f'<td{" class=hit" if (x, y) in hit else ""}>{ch}</td>' for x, ch in enumerate(row)) + "</tr>")
+        rows.append("<tr>" + "".join(f'<td data-x="{x}" data-y="{y}"{" class=hit" if (x, y) in hit else ""}>{ch}</td>' for x, ch in enumerate(row)) + "</tr>")
     t = f'<table class="ws{" small" if show else ""}">' + "".join(rows) + "</table>"
     if show: return t
-    words = "".join(f"<li>{w}</li>" for w in sorted(p["words"]))
-    return t + f'<ul class="words">{words}</ul>'
+    words = "".join(f'<li data-w="{w}">{w}</li>' for w in sorted(p["words"]))
+    return t + f'<ul class="words">{words}</ul><p class="noprint small wsmsg">Drag across a word (or click its first and last letter) to mark it.</p>'
 
 def maze_svg(m, solve=False, scale=None):
     w, h, g = m["w"], m["h"], m["grid"]
@@ -207,23 +207,29 @@ def fut_html(p, solved=False):
         for Cc in range(2*n - 1):
             r, c = R // 2, Cc // 2
             if R % 2 == 0 and Cc % 2 == 0:
-                v = p["sol"][r][c] if solved else giv.get((r, c), "")
                 cls = "c given" if (r, c) in giv else "c"
-                cells.append(f'<div class="{cls}">{v}</div>')
+                if solved or (r, c) in giv:
+                    v = p["sol"][r][c] if solved else giv[(r, c)]
+                    cells.append(f'<div class="{cls}">{v}</div>')
+                else:
+                    cells.append(f'<div class="c"><input inputmode="numeric" maxlength="1" data-p="{p["sol"][r][c]}" data-n="{n}" aria-label="row {r+1} column {c+1}"></div>')
             elif R % 2 == 0: cells.append(f'<div class="s">{sign.get(("h", r, c), "")}</div>')
             elif Cc % 2 == 0: cells.append(f'<div class="s">{sign.get(("v", r, c), "")}</div>')
             else: cells.append('<div class="s"></div>')
-    return f'<div class="fut{" small" if solved else ""}" style="--n:{n}">' + "".join(cells) + "</div>"
+    chk = "" if solved else '<p class="noprint actions"><button onclick="qgCheckGrid(this)">Check</button> <span class="msg"></span></p>'
+    return f'<div class="fut{" small" if solved else ""}" style="--n:{n}">' + "".join(cells) + "</div>" + chk
 
 def sky_html(p, solved=False):
     n = p["n"]; cl = p["clues"]; giv = {(r, c): v for r, c, v in p["givens"]}
     def z(v): return v if v else ""
     rows = ["<tr><td class=k></td>" + "".join(f"<td class=k>{z(cl['top'][c])}</td>" for c in range(n)) + "<td class=k></td></tr>"]
     for r in range(n):
-        cells = "".join(f'<td class="c{" given" if (r, c) in giv else ""}">{p["sol"][r][c] if solved else giv.get((r, c), "")}</td>' for c in range(n))
+        cells = "".join((f'<td class="c{" given" if (r, c) in giv else ""}">{p["sol"][r][c] if solved else giv[(r, c)]}</td>' if solved or (r, c) in giv
+                         else f'<td class="c"><input inputmode="numeric" maxlength="1" data-p="{p["sol"][r][c]}" data-n="{n}" aria-label="row {r+1} column {c+1}"></td>') for c in range(n))
         rows.append(f"<tr><td class=k>{z(cl['left'][r])}</td>{cells}<td class=k>{z(cl['right'][r])}</td></tr>")
     rows.append("<tr><td class=k></td>" + "".join(f"<td class=k>{z(cl['bottom'][c])}</td>" for c in range(n)) + "<td class=k></td></tr>")
-    return f'<table class="sky{" small" if solved else ""}">' + "".join(rows) + "</table>"
+    chk = "" if solved else '<p class="noprint actions"><button onclick="qgCheckGrid(this)">Check</button> <span class="msg"></span></p>'
+    return f'<table class="sky{" small" if solved else ""}">' + "".join(rows) + "</table>" + chk
 
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
