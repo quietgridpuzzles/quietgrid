@@ -9,7 +9,7 @@ const fs = require('fs');
   for (const pg of pages) {
     await p.goto(base + pg.path);
     const ok = await p.evaluate((pg) => {
-      const pz = document.querySelector('.puzzle');
+      const pz = document.querySelector('.puzzle') || document.querySelector('main');  // guide pages have no .puzzle
       if (!pz) return false;
       const el = pz.querySelector('table.sudoku, table.lgrid, table.ws, svg.maze, .fut, table.sky, table.nono, .crypto, table.kak, ol.scr, svg.diagram');
       if (!el) return false;

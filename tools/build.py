@@ -17,7 +17,7 @@ PAY = {k: "https://payhip.com/b/" + v for k, v in dict(sampler="QmsLw", bundle="
 # Live books link straight to their product page; books still in review fall back to the author search.
 AMAZON = "https://www.amazon.com/s?k=Elsie+Gridwell&i=stripbooks"
 AMZ = dict(logic1="https://www.amazon.com/dp/B0HWFR3LLM", logic2="https://www.amazon.com/dp/B0HWFQGS1P",
-           sudoku=AMAZON, ws=AMAZON)
+           sudoku="https://www.amazon.com/dp/B0HWLJRKNG", ws="https://www.amazon.com/dp/B0HWL7K88Z")
 
 PROMO = {
  "sudoku": ("Want 100 more?", "<em>Large Print Sudoku for Adults</em>: 100 easy and medium puzzles, one big grid per page, with answers.",
