@@ -72,6 +72,9 @@ def site_rows():
         board = BOARDS["ws"] if slug.startswith("word-search") else BOARDS[kind]
         if any(x in slug for x in SKIP):
             continue
+        # Pinterest rejects rows whose image 404s (17 Dec: the sudoku-guide pin had no image file).
+        if not os.path.exists(os.path.join(HERE, "..", "..", img.replace(SITE + "/", ""))):
+            continue
         name, _, extra = title.partition(": free printable, ")
         extra = extra.replace("two printable puzzles", "2 puzzles with answers").replace("8 free printable puzzles", "8 puzzles with answers")
         title = f"{name} Free Printable | {extra[:1].upper() + extra[1:]}" if extra else title
