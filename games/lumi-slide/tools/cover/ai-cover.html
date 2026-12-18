@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}
+body{width:100vw;height:100vh;background-size:cover;position:relative;font-family:"Trebuchet MS","Segoe UI",sans-serif}
+h1{position:absolute;left:0;right:0;margin:0;text-align:center;font-weight:900;color:#fff7e0;letter-spacing:.02em;
+ -webkit-text-stroke:.05em #5a2410;paint-order:stroke fill;text-shadow:0 .06em 0 #5a2410,0 0 .35em rgba(255,170,80,.9)}
+</style></head><body><h1 id="t">Lumi Slide</h1><script>
+var q=new URLSearchParams(location.search);document.body.style.backgroundImage='url('+q.get('img')+')';
+document.body.style.backgroundPosition=q.get('pos')||'center';
+var t=document.getElementById('t');t.style.top=(q.get('top')||'4')+'%';t.style.fontSize=(q.get('fs')||'16')+'vw';
+</script></body></html>
