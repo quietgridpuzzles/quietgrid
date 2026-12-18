@@ -382,3 +382,52 @@ CLASSROOM = """
 <h2 id="copying">Can I copy these for my class?</h2>
 <p>Yes. All puzzles on this site are free to print and photocopy for classroom and homeschool use, as many copies as you need. Please do not sell them or upload them to other sites. For a larger supply, our <a href="{base}/books/">printable packs</a> contain 100 puzzles each and can be printed for a whole class.</p>
 """
+
+PARTY = """
+<p>A mystery puzzle party is a murder-mystery evening without the actors, scripts or costumes. Every guest, or every team, gets the same printed whodunit. They read the story, work through the clues on a logic grid, and race to name the culprit. It takes about half an hour of planning and works for four people round a kitchen table or thirty at a club night. This guide uses the free <a href="{base}/mystery-logic-puzzles/">mystery logic puzzles</a> on this site, which are cozy (a stolen trophy, salt in the sugar tin, a vanished violin), with no violence, so they suit families, book clubs and work socials alike.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>One printed copy of each puzzle per team, plus spares. Use the <em>Print puzzles</em> button on the <a href="{base}/mystery-logic-puzzles/">mystery puzzles page</a>: each case prints on its own page.</li>
+<li>One copy of the answers for the host, printed with <em>Print with answers</em> and kept out of sight.</li>
+<li>Pencils with erasers. Logic grids involve a lot of rubbing out.</li>
+<li>A timer, and a small prize for the winning team. Chocolate coins are traditional.</li>
+<li>Optional: an envelope per case labelled <em>CASE FILE</em> with the puzzle inside, and a sealed <em>VERDICT</em> envelope with the answer.</li>
+</ul>
+
+<h2 id="choosing-cases">Choosing the cases</h2>
+<p>Plan on three cases for a two-hour evening, rising in difficulty. Easy cases have four suspects and three categories and take a confident group ten to fifteen minutes. Medium cases add a fourth category. Hard cases have five suspects and need careful, patient reasoning: give them twenty-five minutes or more.</p>
+<table class="answer">
+<tr><th>Round</th><th>Level</th><th>Time to allow</th><th>Good for</th></tr>
+<tr><td>1. Warm-up</td><td>Easy</td><td>15 minutes</td><td>Learning how the grid works</td></tr>
+<tr><td>2. Main case</td><td>Medium</td><td>20 to 25 minutes</td><td>Teams finding their rhythm</td></tr>
+<tr><td>3. Finale</td><td>Hard</td><td>25 to 35 minutes</td><td>A big finish, double points</td></tr>
+</table>
+<p>If your group has never done a logic puzzle, spend five minutes before round one walking through our <a href="{base}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> on a screen. It makes the first case far more fun.</p>
+
+<h2 id="running-it">Running the evening</h2>
+<ol>
+<li><strong>Form teams of two to four.</strong> Mix people who love puzzles with people who do not: the best teams have one careful note-taker and one person who reads every clue twice.</li>
+<li><strong>Set the scene.</strong> Read the case's opening paragraph aloud in your best detective voice, then hand out the case files.</li>
+<li><strong>Start the clock.</strong> Teams fill in the grid from the clues, then read the evidence line at the bottom, which points to a single detail that only the culprit matches.</li>
+<li><strong>Collect verdicts.</strong> A team writes the culprit's name on a slip and hands it in with the time. No changing answers.</li>
+<li><strong>The reveal.</strong> When the time is up, read out the solution and the culprit, and explain one key deduction. Award three points for a correct verdict, plus one for the fastest correct team.</li>
+<li><strong>Repeat</strong> for the next case, and finish with the hard case worth double points.</li>
+</ol>
+
+<h2 id="variations">Variations</h2>
+<ul>
+<li><strong>Clue auction.</strong> Hold back two clues from each case. Teams may "buy" a hidden clue for one point at any time.</li>
+<li><strong>Solo detective.</strong> For a small group of keen solvers, everyone works alone and the first correct verdict wins each round.</li>
+<li><strong>Classroom version.</strong> Use one easy case as a lesson on reasoning: pupils must write a one-sentence justification for every dot they place. See our <a href="{base}/guides/puzzles-for-the-classroom/">classroom guide</a>.</li>
+<li><strong>Remote party.</strong> Email everyone the page link, start a video call, and have each team share their verdict in the chat at the same moment.</li>
+</ul>
+
+<h2 id="tips">Host tips</h2>
+<ul>
+<li>Solve one case yourself before the party, so you can give gentle hints without giving the game away.</li>
+<li>A good hint points to a clue, not to an answer: "Have another look at clue 4 and what it says about the morning arrivals."</li>
+<li>Keep the mood light. If a team is stuck and unhappy, let them open the verdict envelope early and join you in watching the others squirm.</li>
+</ul>
+<p>Want more cases? Our printable mystery and logic puzzle collections contain 100 puzzles each: see <a href="{base}/books/">our books and printable packs</a>.</p>
+"""

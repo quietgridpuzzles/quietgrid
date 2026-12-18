@@ -19,7 +19,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Futoshiki strategy guide; skyscrapers strategy guide
 - [x] Puzzles for seniors guide (/guides/puzzles-for-seniors/)
 - [x] Puzzles for the classroom guide
-- [ ] Host a mystery puzzle party (uses whodunit puzzles)
+- [x] Mystery puzzle party guide
 
 ## Engine work (unique content competitors can't copy)
 - [x] Technique-graded sudoku solver (naked/hidden pairs, pointing, box-line, X-wing); real "expert" level
