@@ -36,3 +36,13 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Amazon links: switch search link to real product links once ASINs known
 - [ ] Bing Webmaster Tools (Jay, project Gmail)
 - [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions
+
+## Next queue (added 18 Dec)
+- [ ] Futoshiki + skyscrapers strategy guides with diagrams from a solver trace (gen/numlogic.py)
+- [ ] 15x15 picture nonograms (draw 8-10 more pictures, check uniqueness) + 10 more 10x10 pictures
+- [ ] Progress saving (localStorage) for word search, kakuro, futoshiki, cryptograms
+- [ ] Mother's Day (UK 14 Mar / US 9 May) + Father's Day packs by early Feb / mid Apr
+- [ ] Summer holiday / road-trip pack (by May), back to school (by July), Halloween + Thanksgiving packs (by Sept)
+- [ ] 10 more word search themes driven by search demand (e.g. Bible, sports teams-free: football, Olympics, dinosaurs, weather, US national parks)
+- [ ] Printable "puzzle of the week" PDF bundle page (weekly, built by Actions) for newsletter-style return visits
+- [ ] Search Console review once indexed: rewrite titles of pages with impressions but low CTR
