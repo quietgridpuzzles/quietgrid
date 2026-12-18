@@ -557,6 +557,13 @@ def build_seniors():
          "Free printable puzzles for seniors and how to use them: choosing the right puzzle, making it easier to see, and running group puzzle sessions in care homes.",
          body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="Printable Puzzles for Seniors: An Activity Guide")
 
+def build_classroom():
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "Printable Puzzles for the Classroom: Ideas by Age for Teachers",
+           "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}, "datePublished": "2026-12-18"}
+    page("/guides/puzzles-for-the-classroom/", "Printable Puzzles for the Classroom: Ideas by Age for Teachers",
+         "Free printable classroom puzzles by age, from mazes for 5-year-olds to expert sudoku for teens: early finisher boxes, a logic lesson plan, and maths and literacy links.",
+         C.CLASSROOM.replace("{base}", BASE) + promo("maze"), crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="Printable Puzzles for the Classroom")
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -589,7 +596,8 @@ def build_guides():
     guides = [("How to solve sudoku", "/guides/how-to-solve-sudoku/", "Every technique from hidden singles to the swordfish, with diagrams from real puzzles."),
               ("How to solve logic grid puzzles", "/guides/how-to-solve-logic-grid-puzzles/", "A complete worked example plus every type of clue explained."),
               ("How to solve nonograms", "/nonograms/#how-to-solve", "The overlap method and a line-by-line routine."), ("How to solve cryptograms", "/cryptograms/#how-to-solve", "Six tricks for cracking substitution codes."),
-              ("Puzzles for seniors", "/guides/puzzles-for-seniors/", "Choosing puzzles, large print tips and group sessions for care homes and families.")]
+              ("Puzzles for seniors", "/guides/puzzles-for-seniors/", "Choosing puzzles, large print tips and group sessions for care homes and families."),
+              ("Puzzles for the classroom", "/guides/puzzles-for-the-classroom/", "Puzzles by age, an early finisher box and a logic lesson plan.")]
     page("/guides/", "Puzzle Guides: How to Solve Sudoku, Logic Puzzles and More", "Illustrated, step-by-step guides to solving sudoku, logic grid puzzles and other puzzles, from beginner to expert.",
          "<p>Step-by-step guides written around real puzzles from this site.</p>" + '<div class="cards">' + "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>' for t, u, d in guides) + "</div>"
          + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',
@@ -631,7 +639,7 @@ def build_mazes(lib):
     cards = "".join(f'<a class="card" href="{BASE}/mazes/{lv}/"><strong>{lv.title()} mazes</strong><span>{len(lib["maze"][lv])} free mazes</span></a>' for lv in lib["maze"])
     m0 = lib["maze"]["easy"][0]
     page("/mazes/", "Free Printable Mazes for Kids with Answers", "Free printable mazes for kids in easy, medium and hard, one per page with answer keys. Bold lines, great for ages 4 to 10.",
-         C.MAZE_HUB + f'<div class="cards noprint">{cards}</div><section class="puzzle"><h2>Try one: easy maze</h2>{maze_svg(m0)}<details class="solution"><summary>Show answer</summary>{maze_svg(m0, True, 18)}</details></section>' + promo("maze") + sampler(),
+         C.MAZE_HUB.replace("{base}", BASE) + f'<div class="cards noprint">{cards}</div><section class="puzzle"><h2>Try one: easy maze</h2>{maze_svg(m0)}<details class="solution"><summary>Show answer</summary>{maze_svg(m0, True, 18)}</details></section>' + promo("maze") + sampler(),
          h1="Free Printable Mazes for Kids")
     for lv, (title, desc, intro) in C.MAZE_LEVEL.items():
         secs = "".join(f'<section class="puzzle"><h2>{lv.title()} maze #{i+1}</h2>{maze_svg(m)}<details class="solution"><summary>Show answer</summary>{maze_svg(m, True, 14)}</details></section>' for i, m in enumerate(lib["maze"][lv]))
@@ -712,7 +720,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

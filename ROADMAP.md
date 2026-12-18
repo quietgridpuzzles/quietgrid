@@ -18,7 +18,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] How to solve logic grid puzzles: full worked example, step by step
 - [ ] Futoshiki strategy guide; skyscrapers strategy guide
 - [x] Puzzles for seniors guide (/guides/puzzles-for-seniors/)
-- [ ] Puzzles in the classroom: ideas by age, early finisher packs
+- [x] Puzzles for the classroom guide
 - [ ] Host a mystery puzzle party (uses whodunit puzzles)
 
 ## Engine work (unique content competitors can't copy)

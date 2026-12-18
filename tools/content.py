@@ -107,7 +107,7 @@ WS_THEMES = {
 
 MAZE_HUB = """
 <p>Our free printable mazes for kids start at the green arrow in the top left and finish at the red arrow in the bottom right. Every maze has exactly one path through, and the answer is shown in a separate picture underneath.</p>
-<p>Mazes build planning, patience and pencil control. Easy mazes suit ages 4 to 6, medium mazes ages 6 to 8, and hard mazes ages 8 and up (and plenty of grown-ups). They print in bold, clean lines on one page each.</p>
+<p>Teachers: see our <a href="{base}/guides/puzzles-for-the-classroom/">classroom puzzle guide</a> for ideas by age. Mazes build planning, patience and pencil control. Easy mazes suit ages 4 to 6, medium mazes ages 6 to 8, and hard mazes ages 8 and up (and plenty of grown-ups). They print in bold, clean lines on one page each.</p>
 """
 MAZE_LEVEL = {
  "easy": ("Easy Mazes for Kids: Free Printable with Answers", "Free printable easy mazes for kids ages 4 to 6. Bold lines, one maze per page, answers included.",
@@ -333,4 +333,52 @@ SENIORS = """
 
 <h2 id="copying">Can I photocopy these for my care home or group?</h2>
 <p>Yes. Everything on this site is free to print and copy for personal, family, classroom and activity-group use, including care homes and day centres, as long as you do not sell the puzzles. If you would like ready-made packs of 100 puzzles, our <a href="{base}/books/">large print puzzle books and printable packs</a> are designed for exactly this.</p>
+"""
+
+CLASSROOM = """
+<p>Printable puzzles earn their place in a classroom because they do three jobs at once: they keep early finishers busy, they give a calm start to the day, and many of them quietly practise skills you are teaching anyway, such as spelling, logical reasoning and careful reading. This guide suggests puzzles by age, explains how to use them well, and lists ready-made sets you can print free from this site.</p>
+
+<h2 id="by-age">Puzzles by age</h2>
+<table class="answer">
+<tr><th>Age</th><th>Puzzles that work</th><th>What they practise</th></tr>
+<tr><td>5 to 7</td><td><a href="{base}/mazes/easy/">Easy mazes</a>, <a href="{base}/nonograms/easy/">picture nonograms</a> (with help), themed <a href="{base}/word-search/">word searches</a> with short words</td><td>Pencil control, planning ahead, letter recognition</td></tr>
+<tr><td>7 to 9</td><td><a href="{base}/mazes/medium/">Medium mazes</a>, gentle word searches, <a href="{base}/sudoku/easy/">easy sudoku</a>, <a href="{base}/holidays/">holiday word scrambles</a></td><td>Spelling, systematic checking, persistence</td></tr>
+<tr><td>9 to 11</td><td><a href="{base}/logic-puzzles/easy/">Easy logic grid puzzles</a>, <a href="{base}/futoshiki/">futoshiki</a>, <a href="{base}/cryptograms/easy/">proverb cryptograms</a>, <a href="{base}/nonograms/easy/">nonograms</a></td><td>Deductive reasoning, reading for precise meaning, inequalities</td></tr>
+<tr><td>11 to 14</td><td><a href="{base}/logic-puzzles/medium/">Medium logic puzzles</a>, <a href="{base}/mystery-logic-puzzles/">mystery whodunits</a>, <a href="{base}/kakuro/easy/">kakuro</a>, <a href="{base}/skyscrapers/">skyscrapers</a>, <a href="{base}/sudoku/medium/">medium sudoku</a></td><td>Multi-step reasoning, mental addition, explaining a proof</td></tr>
+<tr><td>14 and up</td><td><a href="{base}/sudoku/expert/">Expert sudoku</a>, <a href="{base}/logic-puzzles/hard/">hard logic puzzles</a>, <a href="{base}/cryptograms/hard/">classic-quote cryptograms</a>, <a href="{base}/nonograms/hard/">hard nonograms</a></td><td>Abstract strategy, letter-frequency analysis, stamina</td></tr>
+</table>
+
+<h2 id="early-finishers">An early finisher box</h2>
+<p>Print a few copies of six or eight different puzzles at two levels and keep them in a labelled box or folder. Pupils who finish early take one, write their name on it and put it in a "done" tray. Keep the answers in a separate folder they can use to check their own work. Rotate the puzzles every few weeks so there is always something new. Because every puzzle on this site prints on its own page with the answer on a separate page, you can build the box in ten minutes.</p>
+
+<h2 id="logic-lesson">Teaching reasoning with a logic grid puzzle</h2>
+<p>Logic grid puzzles are a natural way to teach deductive reasoning, because every step can be justified. A lesson that works well with ages 9 and up:</p>
+<ol>
+<li>Project an <a href="{base}/logic-puzzles/easy/">easy logic puzzle</a> and its empty grid on the board.</li>
+<li>Read the clues aloud and ask which ones give a definite fact. Fill those in together, explaining why each dot rules out its row and column.</li>
+<li>Ask pupils, in pairs, to find the next step and write one sentence explaining it: "Priya must have 6 points because Dev has 7 and scored higher than her."</li>
+<li>Share sentences, then let pairs finish the puzzle on their own.</li>
+</ol>
+<p>Our <a href="{base}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> walks through a complete example you can use as a model, with the grid shown at every stage.</p>
+
+<h2 id="maths">Puzzles that support maths</h2>
+<ul>
+<li><strong>Futoshiki</strong> uses greater-than and less-than signs, a friendly way to practise inequality notation.</li>
+<li><strong>Kakuro</strong> is all about number bonds and partitioning: which three different digits make 23?</li>
+<li><strong>Sudoku</strong> needs no arithmetic, but it builds systematic checking, the same habit pupils need to check working.</li>
+<li><strong>Skyscrapers</strong> are a gentle introduction to reasoning about order and visibility.</li>
+</ul>
+
+<h2 id="literacy">Puzzles that support literacy</h2>
+<ul>
+<li><strong>Word searches</strong> on a topic you are teaching reinforce spelling of key vocabulary. Pick a themed set such as <a href="{base}/word-search/ocean-life/">ocean life</a>, <a href="{base}/word-search/space/">space</a> or <a href="{base}/word-search/woodland-animals/">woodland animals</a>.</li>
+<li><strong>Word scrambles</strong> make pupils think about letter patterns and spelling, not just recognition.</li>
+<li><strong>Cryptograms</strong> introduce letter frequency (E, T and A are the most common letters in English) and make a good link to a history lesson about codes.</li>
+</ul>
+
+<h2 id="seasonal">Seasonal and end-of-term sets</h2>
+<p>For the last day before a holiday, our <a href="{base}/holidays/">holiday puzzle packs</a> combine a word scramble with themed logic puzzles, and every season has matching word searches. Daily puzzles also make a quick morning starter: the <a href="{base}/daily/">daily page</a> has a new sudoku, word search, maze and logic puzzle every day.</p>
+
+<h2 id="copying">Can I copy these for my class?</h2>
+<p>Yes. All puzzles on this site are free to print and photocopy for classroom and homeschool use, as many copies as you need. Please do not sell them or upload them to other sites. For a larger supply, our <a href="{base}/books/">printable packs</a> contain 100 puzzles each and can be printed for a whole class.</p>
 """
