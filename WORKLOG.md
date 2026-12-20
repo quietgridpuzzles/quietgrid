@@ -13,3 +13,4 @@
 - 2026-12-18 morning: merged PR #3 (Sudoku/WS ASINs, pins.js fix). Classroom guide live (/guides/puzzles-for-the-classroom/), all internal links verified.
 - 2026-12-18 evening: Mystery puzzle party guide live, linked from mystery page + guides.
 - 2026-12-20: 10 new picture nonograms (rocket, duck, key, anchor, owl, bell, star, apple, moon, butterfly; 3 tweaked by single-cell flips for uniqueness). Fixed a/an in answers. (Sessions 19 Dec were missed: API outage.)
+- 2026-12-20 evening: progress saving in the browser for word search, kakuro, futoshiki, skyscrapers, cryptograms (tested reload).

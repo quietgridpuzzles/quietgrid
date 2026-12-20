@@ -36,3 +36,26 @@ document.querySelectorAll('.fut input, table.sky input').forEach(function(i){i.a
   t.style.touchAction='none';
  });
 })();
+/* progress saving for kakuro, futoshiki, skyscrapers, cryptograms, word search */
+(function(){
+ function k(i,kind){return 'qg:'+location.pathname+':'+kind+':'+i}
+ function get(x){try{return localStorage.getItem(x)}catch(e){return null}}
+ function put(x,v){try{localStorage.setItem(x,v)}catch(e){}}
+ var sel='table.kak, .fut, table.sky, .crypto';
+ document.querySelectorAll(sel).forEach(function(box,i){
+  if(box.closest('details'))return;
+  var ins=box.querySelectorAll('input');if(!ins.length)return;
+  var s=get(k(i,'g'));
+  if(s&&s.length===ins.length)ins.forEach(function(inp,j){if(s[j]!=='.')inp.value=s[j]});
+  box.addEventListener('input',function(){setTimeout(function(){put(k(i,'g'),Array.prototype.map.call(ins,function(x){return x.value||'.'}).join(''))},0)});
+ });
+ document.querySelectorAll('table.ws:not(.small)').forEach(function(t,i){
+  var list=t.nextElementSibling;if(!list)return;
+  var cells={};t.querySelectorAll('td').forEach(function(td){cells[td.dataset.x+','+td.dataset.y]=td});
+  var s=get(k(i,'ws'));
+  if(s){try{JSON.parse(s).forEach(function(f){var li=list.querySelector('li[data-w="'+f.w+'"]');if(li)li.classList.add('done');f.c.forEach(function(c){if(cells[c])cells[c].classList.add('found')})})}catch(e){}}
+  new MutationObserver(function(){var out=[];list.querySelectorAll('li.done').forEach(function(li){out.push({w:li.dataset.w,c:[]})});
+   var found=Array.prototype.filter.call(t.querySelectorAll('td.found'),function(){return true}).map(function(td){return td.dataset.x+','+td.dataset.y});
+   if(out.length){out[0].c=found}put(k(i,'ws'),JSON.stringify(out))}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
+ });
+})();
