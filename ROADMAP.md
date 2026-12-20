@@ -39,7 +39,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 
 ## Next queue (added 18 Dec)
 - [ ] Futoshiki + skyscrapers strategy guides with diagrams from a solver trace (gen/numlogic.py)
-- [ ] 15x15 picture nonograms (draw 8-10 more pictures, check uniqueness) + 10 more 10x10 pictures
+- [x] 10 more 10x10 picture nonograms (20 total). [ ] 15x15 picture set still TODO
 - [ ] Progress saving (localStorage) for word search, kakuro, futoshiki, cryptograms
 - [ ] Mother's Day (UK 14 Mar / US 9 May) + Father's Day packs by early Feb / mid Apr
 - [ ] Summer holiday / road-trip pack (by May), back to school (by July), Halloween + Thanksgiving packs (by Sept)

@@ -230,7 +230,7 @@ NONO_HOWTO = """
 
 NONO_EASY = ("Easy Nonograms Printable: 10x10 Picture Puzzles with Answers",
              "Free printable easy nonograms (picross) on a 10x10 grid. Each one hides a picture: a heart, a cat, a teacup and more. Answers included, play online too.",
-             """<p>Ten picture nonograms on a 10 by 10 grid, each hiding a simple picture. They are a great introduction to nonograms for children from about age 8 and for adults who are new to the puzzle. The answer below each one shows the picture and its name, so try not to peek.</p>""")
+             """<p>Twenty picture nonograms on a 10 by 10 grid, each hiding a simple picture: a heart, a cat, an owl, a rocket, a butterfly and more. They are a great introduction to nonograms for children from about age 8 and for adults who are new to the puzzle. The answer below each one shows the picture and its name, so try not to peek.</p>""")
 NONO_HARD = ("Hard Nonograms Printable: 15x15 and 20x20 with Answers",
              "Free printable hard nonograms on 15x15 and 20x20 grids. Logic-only, one solution each, with answers. Print or play online.",
              """<p>Bigger grids for experienced solvers: six 15 by 15 puzzles and two 20 by 20 puzzles. These are abstract patterns rather than pictures, which means you cannot guess from the shape and must work purely from the clues. Each needs five to seven full passes of line logic. Every one has exactly one solution and never needs guessing.</p>""")

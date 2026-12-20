@@ -370,6 +370,10 @@ def line_svg(n, clue, title):
     o.append("</svg>")
     return "".join(o)
 
+def art_(name):
+    w = name.lower()
+    return ('an ' if w[0] in 'aeiou' else 'a ') + w
+
 def build_nonograms():
     data = json.load(open(os.path.join(ROOT, "data", "nonograms.json")))
     howto = C.NONO_HOWTO.replace("{d1}", f"<figure>{line_svg(10, [8], 'Overlap for clue 8 in 10 squares')}</figure>").replace("{d2}", f"<figure>{line_svg(10, [3, 4], 'Overlap for clue 3 4 in 10 squares')}</figure>")
@@ -377,14 +381,14 @@ def build_nonograms():
     cards = (f'<a class="card" href="{BASE}/nonograms/easy/"><strong>Easy nonograms</strong><span>{len(data["easy"])} picture puzzles, 10x10</span></a>'
              f'<a class="card" href="{BASE}/nonograms/hard/"><strong>Hard nonograms</strong><span>15x15 and 20x20</span></a>')
     body = (C.NONO_HUB + f'<div class="cards noprint">{cards}</div>'
-            + f'<section class="puzzle"><h2>Try one now: a 10x10 picture</h2>{nono_html(first)}<details class="solution"><summary>Show answer</summary>{nono_html(first, True)}<p>It is a {first["name"].lower()}.</p></details></section>'
+            + f'<section class="puzzle"><h2>Try one now: a 10x10 picture</h2>{nono_html(first)}<details class="solution"><summary>Show answer</summary>{nono_html(first, True)}<p>It is {art_(first["name"])}.</p></details></section>'
             + howto + sampler())
     page("/nonograms/", "Free Printable Nonograms (Picross) with Answers", "Free printable nonograms, also called picross or griddlers: easy 10x10 picture puzzles and hard 15x15 and 20x20 grids, with answers and a how-to-solve guide.",
          body, h1="Free Printable Nonograms")
     for lv, (title, desc, intro) in (("easy", C.NONO_EASY), ("hard", C.NONO_HARD)):
         secs = ""
         for i, p in enumerate(data[lv]):
-            reveal = f'<p>It is a {p["name"].lower()}.</p>' if lv == "easy" else ""
+            reveal = f'<p>It is {art_(p["name"])}.</p>' if lv == "easy" else ""
             secs += f'<section class="puzzle"><h2>{lv.title()} nonogram #{i+1} <span class="lvl">{p["w"]}x{p["h"]}</span></h2>{nono_html(p)}<details class="solution"><summary>Show answer</summary>{nono_html(p, True)}{reveal}</details></section>'
         other = "hard" if lv == "easy" else "easy"
         page(f"/nonograms/{lv}/", title, desc, intro + secs + f'<p class="noprint">More: <a href="{BASE}/nonograms/{other}/">{other.title()} nonograms</a> · <a href="{BASE}/nonograms/#how-to-solve">How to solve nonograms</a></p>' + sampler(),
