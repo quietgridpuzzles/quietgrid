@@ -575,6 +575,50 @@ def build_party():
          "Host a murder-mystery style puzzle party with free printable whodunit logic puzzles: what you need, choosing cases, running rounds, scoring and variations.",
          C.PARTY.replace("{base}", BASE) + promo("logic"), crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Host a Mystery Puzzle Party")
 
+def build_fut_guide():
+    ex = json.load(open(os.path.join(ROOT, "data", "fut_example.json")))
+    def state(extra):
+        q = dict(ex); q["givens"] = ex["givens"] + [[r, c, ex["sol"][r][c]] for r, c in extra]
+        return f'<figure>{fut_html(q, False).split("<p class=")[0]}</figure>'
+    s1 = [(2, 1), (2, 2)]
+    s2 = s1 + [(0, 1), (1, 1), (3, 1)]
+    s3 = s2 + [(2, 0), (3, 0), (2, 3), (0, 0)]
+    body = f"""
+<p>Futoshiki ("not equal" in Japanese) is a Latin square puzzle: every row and every column must contain each number exactly once, from 1 up to the size of the grid. What makes it special are the inequality signs between some neighbouring squares. The small end of each sign points to the smaller number. Those signs carry most of the information, and learning to read them in chains is the whole trick. This guide explains the core ideas, then solves a complete 4 by 4 puzzle step by step.</p>
+<h2 id="ideas">Four ideas that solve most puzzles</h2>
+<h3>1. Ends of the range</h3>
+<p>A square that is smaller than any neighbour can never hold the largest number. A square that is larger than any neighbour can never hold 1. Cross those options off straight away.</p>
+<h3>2. Chains</h3>
+<p>Signs can link up across several squares: A &lt; B &lt; C. On a 4 by 4 grid, that means A is at most 2, C is at least 3, and B is 2 or 3. A chain of four squares on a 4 by 4 grid is fully determined: 1, 2, 3, 4. Chains can bend round corners, from a row into a column, and the logic still holds.</p>
+<h3>3. Each number once per line</h3>
+<p>Once a row or column has only a few numbers left, list them. If a sign says one of the two remaining squares is larger, you know which square gets which number.</p>
+<h3>4. Pencil marks</h3>
+<p>On 5 by 5 and 6 by 6 grids, write the possible numbers small in each square and erase them as you go, just like in sudoku. Two squares in a row that can only be 2 or 3 between them mean no other square in that row can be 2 or 3.</p>
+<h2 id="example">A worked example</h2>
+<p>Here is a 4 by 4 puzzle. Only one number is given, the 4 in row 2. Try it yourself first, then follow along.</p>
+<figure>{fut_html(ex, False)}</figure>
+<h3>Step 1: follow the long chain</h3>
+<p>Look at column 2. Row 1 is less than row 2, which is less than row 3 (the signs point down the column). And the square in row 3, column 2 is less than its right-hand neighbour. That is a chain of four different squares, each larger than the one before, and on a 4 by 4 grid the largest square can be at most 4. Row 3, column 2 is therefore at most 3, and since two smaller squares sit below it in the chain, it is at least 3. So it is <strong>3</strong>, and its right-hand neighbour is <strong>4</strong>.</p>
+{state(s1)}
+<h3>Step 2: finish column 2</h3>
+<p>The two squares above the 3 in column 2 are smaller and increasing, so they must be <strong>1</strong> and <strong>2</strong>, in that order. The last square in column 2 gets the remaining number, <strong>4</strong>.</p>
+{state(s2)}
+<h3>Step 3: row 3 and column 1</h3>
+<p>Row 3 now has a 3 and a 4, so its other two squares are 1 and 2. In column 1, the bottom square is less than the square in row 3, so row 3, column 1 cannot be 1: it is <strong>2</strong>, which makes the last square of row 3 a <strong>1</strong>. The bottom of column 1 must be smaller than 2, so it is <strong>1</strong>. Column 1 already has a 4 (the given), a 2 and a 1, so the top square is <strong>3</strong>.</p>
+{state(s3)}
+<h3>Step 4: the last six squares</h3>
+<p>Row 1 has 3 and 1, so it needs 2 and 4. Column 3 already has a 4 (in row 3), so row 1, column 3 is <strong>2</strong> and row 1, column 4 is <strong>4</strong>. Column 3 now needs 1 and 3 in rows 2 and 4. Row 4 already has a 1, so row 4 gets the <strong>3</strong> and row 2 the <strong>1</strong>. The last squares of rows 2 and 4 take whatever their rows still need: <strong>3</strong> and <strong>2</strong>.</p>
+<figure>{fut_html(ex, True)}</figure>
+<p>Notice how the whole puzzle opened up from one chain of signs. In bigger puzzles, look for the longest chains first.</p>
+<h2 id="practice">Practise</h2>
+<p>Our <a href="{BASE}/futoshiki/">futoshiki puzzles</a> come in 5 by 5 and 6 by 6, with answers and on-screen checking. If you enjoy futoshiki, try <a href="{BASE}/skyscrapers/">skyscrapers</a> and <a href="{BASE}/kakuro/">kakuro</a> next.</p>
+""" + promo("numlogic")
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "How to Solve Futoshiki: Rules, Strategies and a Worked Example",
+           "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}, "datePublished": "2026-12-21"}
+    page("/guides/how-to-solve-futoshiki/", "How to Solve Futoshiki: Strategies and a Worked Example",
+         "Learn how to solve futoshiki puzzles: reading inequality chains, ends of the range, pencil marks, and a complete 4x4 puzzle solved step by step.",
+         body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Futoshiki")
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -609,7 +653,8 @@ def build_guides():
               ("How to solve nonograms", "/nonograms/#how-to-solve", "The overlap method and a line-by-line routine."), ("How to solve cryptograms", "/cryptograms/#how-to-solve", "Six tricks for cracking substitution codes."),
               ("Puzzles for seniors", "/guides/puzzles-for-seniors/", "Choosing puzzles, large print tips and group sessions for care homes and families."),
               ("Puzzles for the classroom", "/guides/puzzles-for-the-classroom/", "Puzzles by age, an early finisher box and a logic lesson plan."),
-              ("Host a mystery puzzle party", "/guides/mystery-puzzle-party/", "Run a whodunit evening with printable mystery logic puzzles.")]
+              ("Host a mystery puzzle party", "/guides/mystery-puzzle-party/", "Run a whodunit evening with printable mystery logic puzzles."),
+              ("How to solve futoshiki", "/guides/how-to-solve-futoshiki/", "Inequality chains and a complete worked example.")]
     page("/guides/", "Puzzle Guides: How to Solve Sudoku, Logic Puzzles and More", "Illustrated, step-by-step guides to solving sudoku, logic grid puzzles and other puzzles, from beginner to expert.",
          "<p>Step-by-step guides written around real puzzles from this site.</p>" + '<div class="cards">' + "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>' for t, u, d in guides) + "</div>"
          + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',
@@ -733,7 +778,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

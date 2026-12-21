@@ -14,3 +14,4 @@
 - 2026-12-18 evening: Mystery puzzle party guide live, linked from mystery page + guides.
 - 2026-12-20: 10 new picture nonograms (rocket, duck, key, anchor, owl, bell, star, apple, moon, butterfly; 3 tweaked by single-cell flips for uniqueness). Fixed a/an in answers. (Sessions 19 Dec were missed: API outage.)
 - 2026-12-20 evening: progress saving in the browser for word search, kakuro, futoshiki, skyscrapers, cryptograms (tested reload).
+- 2026-12-21 morning: futoshiki guide with worked 4x4 example, linked from futoshiki page + guides.

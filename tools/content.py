@@ -127,7 +127,7 @@ FUTOSHIKI = ("Futoshiki Puzzles Printable: Free with Answers",
 <li>Chains matter: if A &lt; B &lt; C, then A is at most 3 on a 5 by 5 grid, and C is at least 3.</li>
 <li>Look for the 1 and the largest number first. They are the most restricted values.</li>
 </ul>
-<p>Every puzzle here has exactly one solution and was checked by computer. If you like futoshiki, try our <a href="{base}/skyscrapers/">skyscraper puzzles</a> next.</p>""")
+<p>Every puzzle here has exactly one solution and was checked by computer. If you like futoshiki, try our <a href="{base}/skyscrapers/">skyscraper puzzles</a> next. New to it? Follow our <a href="{base}/guides/how-to-solve-futoshiki/">step-by-step futoshiki guide</a>.</p>""")
 
 SKYSCRAPERS = ("Skyscraper Puzzles Printable: Free with Answers",
                "Free printable skyscraper puzzles (5x5 and 6x6) with answers. Place buildings so the edge clues show how many you can see. Rules and tips included.",
