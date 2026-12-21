@@ -17,7 +17,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams
 - [x] How to solve logic grid puzzles: full worked example, step by step
 - [x] Futoshiki strategy guide (21 Dec)
-- [ ] Skyscrapers strategy guide
+- [x] Skyscrapers strategy guide (21 Dec)
 - [x] Puzzles for seniors guide (/guides/puzzles-for-seniors/)
 - [x] Puzzles for the classroom guide
 - [x] Mystery puzzle party guide
@@ -39,7 +39,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions
 
 ## Next queue (added 18 Dec)
-- [ ] Skyscrapers strategy guide (futoshiki done 21 Dec) with diagrams from a solver trace (gen/numlogic.py)
+- [x] Futoshiki + skyscrapers strategy guides (21 Dec)
 - [x] 10 more 10x10 picture nonograms (20 total). [ ] 15x15 picture set still TODO
 - [x] Progress saving (localStorage) for word search, kakuro, futoshiki, skyscrapers, cryptograms
 - [ ] Mother's Day (UK 14 Mar / US 9 May) + Father's Day packs by early Feb / mid Apr
