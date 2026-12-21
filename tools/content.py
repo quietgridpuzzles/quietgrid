@@ -177,14 +177,17 @@ HOLIDAYS = {
 </ul>"""),
  "valentines": dict(
    name="Valentine's Day", ws=["valentines-day"],
-   title="Free Printable Valentine's Day Puzzles: Word Scramble and Logic Puzzle",
-   desc="Free printable Valentine's Day puzzles with answers: a Valentine word scramble and a Valentine's cards logic puzzle in two levels. Great for class parties and cards.",
-   intro="""<p>Sweet and simple Valentine's Day puzzles: a Valentine word scramble with sixteen words from <em>Cupid</em> to <em>sweetheart</em>, and a logic puzzle about a class making Valentine's cards, in an easy and a medium version. They suit a class party, a rainy February afternoon, or a little puzzle slipped inside a card.</p>""",
+   title="Free Printable Valentine's Day Puzzle Pack: Heart Mazes, Word Scramble, Logic and Cryptograms",
+   desc="Free printable Valentine's Day puzzle pack with answers: heart-shaped mazes, a word scramble, logic puzzles, a hidden picture nonogram and love-quote cryptograms.",
+   intro="""<p>A whole Valentine's Day puzzle pack on one page, every puzzle original and printable with its answer: a word scramble with sixteen words from <em>Cupid</em> to <em>sweetheart</em>, a logic puzzle about a class making Valentine's cards (easy and medium), two heart-shaped mazes, a hidden picture to shade in, and six love-letter cryptograms that decode into famous lines from Shakespeare, Browning and Bronte. Children will enjoy the scramble, the gentle maze and the easy logic puzzle; the tricky maze, the picture puzzle and the cryptograms are for teens and adults.</p>
+<p class="noprint">Jump to: <a href="#mazes">heart mazes</a> · <a href="#picture">hidden picture</a> · <a href="#cryptograms">love-letter cryptograms</a></p>""",
    ideas="""<h2>Valentine's Day puzzle ideas</h2>
 <ul>
 <li><strong>Class party station.</strong> Put the scramble on one table and the <a href="{base}/word-search/valentines-day/">Valentine's word search</a> on another, and let children rotate.</li>
 <li><strong>Puzzle in a card.</strong> Fold the easy logic puzzle into a card with the answer in a sealed envelope.</li>
 <li><strong>For couples.</strong> Solve the medium logic puzzle together over breakfast. It takes about fifteen minutes.</li>
+<li><strong>A coded love note.</strong> Copy one of the cryptograms into a card and let your Valentine decode it. The answer is the message.</li>
+<li><strong>Heart maze placemats.</strong> Print the gentle heart maze for each child at a party table, with a red crayon.</li>
 </ul>"""),
  "st-patricks": dict(
    name="St Patrick's Day", ws=["st-patricks-day"],

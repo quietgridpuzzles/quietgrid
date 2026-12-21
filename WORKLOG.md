@@ -16,3 +16,4 @@
 - 2026-12-20 evening: progress saving in the browser for word search, kakuro, futoshiki, skyscrapers, cryptograms (tested reload).
 - 2026-12-21 morning: futoshiki guide with worked 4x4 example, linked from futoshiki page + guides.
 - 2026-12-21 evening: skyscrapers guide (counting rule, 5 ideas, worked 4x4 with 4 clues; uniqueness checked by brute force), linked from skyscrapers page + guides.
+- 2026-12-21 night: Valentine's pack expanded (2 heart-shaped mazes via gen/shape_maze.py, 15x15 Cupid's arrow nonogram, 6 PD love-quote cryptograms). Sessions now 4/day until 4 Jan.

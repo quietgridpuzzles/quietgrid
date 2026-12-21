@@ -299,6 +299,25 @@ def scramble_html(items, show=False):
         return '<ol class="scr ans">' + "".join(f"<li><span>{x['clue']}</span> {x['answer']}</li>" for x in items) + "</ol>"
     return '<ol class="scr">' + "".join(f"<li><span>{x['clue']}</span> <i></i></li>" for x in items) + "</ol>"
 
+def valentine_extras():
+    import shape_maze as SM
+    v = json.load(open(os.path.join(ROOT, "data", "valentine_extra.json")))
+    o = '<h2 id="mazes">Heart-shaped mazes</h2><p>Enter at the green arrow on the top of the heart and find your way out at the red arrow on its point. The first maze is gentle enough for children of six or seven; the second is a proper challenge for adults.</p>'
+    for m, nm in zip(v["mazes"], ("gentle", "tricky")):
+        o += (f'<section class="puzzle"><h2>Heart maze ({nm})</h2>{SM.svg(m, label=f"{nm} heart-shaped maze")}'
+              f'<details class="solution"><summary>Show answer</summary>{SM.svg(m, True, label=f"{nm} heart-shaped maze, solved")}</details></section>')
+    pic = v["nonogram"]
+    o += (f'<h2 id="picture">Hidden picture puzzle</h2><p>Shade squares so that each row and column matches its numbers: a clue of 3 2 means a run of three shaded squares, a gap, then a run of two, in that order. '
+          f'Solve it and a Valentine picture appears. New to these? Read <a href="{BASE}/nonograms/#how-to-solve">how to solve nonograms</a>.</p>'
+          f'<section class="puzzle"><h2>Valentine picture nonogram <span class="lvl">15x15</span></h2>{nono_html(pic)}'
+          f'<details class="solution"><summary>Show answer</summary>{nono_html(pic, True)}<p>It is Cupid\'s arrow through a heart.</p></details></section>')
+    o += (f'<h2 id="cryptograms">Love-letter cryptograms</h2><p>Each line below is a famous line about love, written in a secret code where every letter stands for another letter. '
+          f'A few letters are given to start you off. Short words like THE, I and A are the best way in. More tips: <a href="{BASE}/cryptograms/#how-to-solve">how to solve cryptograms</a>.</p>')
+    for i, p in enumerate(v["crypto"]):
+        o += (f'<section class="puzzle"><h2>Love-letter cryptogram {i+1}</h2>{crypto_html(p)}<details class="solution"><summary>Show answer</summary>'
+              f'<p class="quote">{E(p["text"])}</p><p class="small">{E(p["source"])}</p></details></section>')
+    return o
+
 def build_holidays(lib):
     data = json.load(open(os.path.join(ROOT, "data", "seasonal.json")))
     cards = []
@@ -309,12 +328,14 @@ def build_holidays(lib):
                  f'{scramble_html(d["scramble"])}<details class="solution"><summary>Show answers</summary>{scramble_html(d["scramble"], True)}</details></section>')
         for i, p in enumerate(d["logic"]):
             body += logic_html(p, f"{nm} logic puzzle {i+1}")
+        if key == "valentines": body += valentine_extras()
         body += H["ideas"].replace("{base}", BASE)
         more = " · ".join(f'<a href="{BASE}/word-search/{w}/">{E(w.replace("-", " ").title())} word search</a>' for w in H["ws"])
         body += f'<p class="noprint">More {E(nm)} printables: {more} · <a href="{BASE}/holidays/">All holiday puzzles</a></p>' + promo("logic") + sampler()
         path = f"/holidays/{key}-puzzles/"
         page(path, H["title"], H["desc"], body, crumbs=[("Holiday Puzzles", "/holidays/")], h1=f"{nm} Puzzles Printable")
-        cards.append(f'<a class="card" href="{BASE}{path}"><strong>{E(nm)} puzzles</strong><span>Word scramble and {len(d["logic"])} logic puzzles</span></a>')
+        sub = "Heart mazes, scramble, logic, picture puzzle and cryptograms" if key == "valentines" else f'Word scramble and {len(d["logic"])} logic puzzles'
+        cards.append(f'<a class="card" href="{BASE}{path}"><strong>{E(nm)} puzzles</strong><span>{sub}</span></a>')
     page("/holidays/", "Free Printable Holiday Puzzles for Every Season", "Free printable holiday puzzles: Christmas, New Year, Valentine's Day, St Patrick's Day and Easter word scrambles, logic puzzles and word searches, with answers.",
          "<p>Seasonal puzzle packs for the holidays, each with an original word scramble and themed logic puzzles, plus matching word searches. New packs are added well before each holiday.</p>"
          f'<div class="cards">{"".join(cards)}</div>' + f'<p>Seasonal word searches: <a href="{BASE}/word-search/halloween/">Halloween</a> · <a href="{BASE}/word-search/thanksgiving/">Thanksgiving</a> · <a href="{BASE}/word-search/easter/">Easter</a> · <a href="{BASE}/word-search/">all themes</a></p>',

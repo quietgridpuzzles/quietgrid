@@ -8,7 +8,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 
 ## Seasonal (publish 4-6 weeks before demand peaks)
 - [x] Holiday packs (/holidays/): Christmas, New Year, Valentine's = word scramble + themed logic puzzles (gen/seasonal_themes.py, tools/make_seasonal.py)
-- [ ] Valentine's Day printable puzzle pack page (word search, maze, logic, cryptogram) by 5 Jan
+- [x] Valentine's Day pack (21 Dec): heart mazes, Cupid's arrow 15x15 nonogram, 6 love-quote cryptograms added to /holidays/valentines-puzzles/
 - [x] St Patrick's Day pack + word search page
 - [x] Easter pack (scramble + egg-hunt logic)
 - [ ] Mother's Day / Father's Day, summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
@@ -37,6 +37,11 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Amazon links: switch search link to real product links once ASINs known
 - [ ] Bing Webmaster Tools (Jay, project Gmail)
 - [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions
+
+## Double-usage push (21 Dec - 4 Jan, 4 sessions/day)
+- [ ] Next Pinterest batch: new pin images (guides, Valentine pack, new pages) + CSV dated 12 Jan onward (upload needs Jay's PC ~27 Dec)
+- [ ] Pages aimed at searches that lead to the books/packs: large print sudoku for seniors, logic puzzles for adults (printable book page), word search large print, mystery logic
+- [ ] Mother's Day UK (14 Mar) pack by mid Jan
 
 ## Next queue (added 18 Dec)
 - [x] Futoshiki + skyscrapers strategy guides (21 Dec)
