@@ -688,6 +688,23 @@ def build_sky_guide():
          "Learn how to solve skyscraper puzzles: what the edge clues mean, where the tallest building can stand, and a complete 4x4 puzzle solved step by step.",
          body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Skyscraper Puzzles")
 
+def build_column():
+    body = f"""<p>We make ready-to-print puzzle pages for local newspapers, community magazines and newsletters. Each page is original work, checked by computer, and delivered as a print-ready PDF with the answers to the previous issue included.</p>
+<h2>What a page contains</h2>
+<ul>
+<li>Two sudokus, one easy and one harder, each with exactly one solution.</li>
+<li>A word search themed on your own area: street names, parks, landmarks and local events.</li>
+<li>A seasonal word scramble.</li>
+<li>The answers to the previous issue, so readers can check their work.</li>
+</ul>
+<p>Pages come in A4 and other common sizes, as a full page or a smaller panel, weekly or monthly.</p>
+<h2>See a sample</h2>
+<p><a class="btn" href="{BASE}/column/puzzle-page-sample.pdf">Download the sample puzzle page (PDF, one A4 page)</a></p>
+<h2>Get in touch</h2>
+<p>For terms, sizes and a free trial issue, email <a href="mailto:quietgridpuzzles@gmail.com">quietgridpuzzles@gmail.com</a>. Tell us the name of your publication, how often it comes out and the space you have.</p>"""
+    page("/column/", "Puzzle Pages for Local Papers and Newsletters", "Ready-to-print puzzle pages for local newspapers, community magazines and newsletters: sudoku, a local word search and a scramble, with answers. Free sample PDF.",
+         body, printable=False, h1="Puzzle Pages for Local Papers and Newsletters")
+
 def build_guides():
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     allp = [p for v in pool.values() for p in v]
@@ -846,9 +863,10 @@ def main():
     lib = json.load(open(os.path.join(ROOT, "data", "library.json")))
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
     build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
