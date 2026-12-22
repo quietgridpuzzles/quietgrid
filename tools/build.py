@@ -271,12 +271,62 @@ def techline(p):
     t = [x for x in p.get("used", []) if x not in ("naked single", "hidden single")]
     return f'<p class="small">Techniques needed beyond singles: {", ".join(t)}.</p>' if t else ""
 
+def mini_html(p, solved=False):
+    n = p["n"]; br, bc = (2, 2) if n == 4 else (2, 3); rows = []
+    for r in range(n):
+        tds = []
+        for c in range(n):
+            cl = ("bt " if r % br == 0 and r else "") + ("bl" if c % bc == 0 and c else "")
+            v = p["grid"][r][c]
+            if solved or v:
+                tds.append(f'<td class="{cl}{" given" if v else ""}">{v or p["sol"][r][c]}</td>')
+            else:
+                tds.append(f'<td class="{cl}"><input inputmode="numeric" maxlength="1" data-p="{p["sol"][r][c]}" data-n="{n}" aria-label="row {r+1} column {c+1}"></td>')
+        rows.append("<tr>" + "".join(tds) + "</tr>")
+    chk = "" if solved else '<p class="noprint actions"><button onclick="qgCheckGrid(this)">Check</button> <span class="msg"></span></p>'
+    return f'<table class="mini m{n}{" small" if solved else ""}">' + "".join(rows) + "</table>" + chk
+
+def build_kids_sudoku():
+    d = json.load(open(os.path.join(ROOT, "data", "minisudoku.json")))
+    def secs(lst, size, start):
+        return "".join(f'<section class="puzzle"><h2>{size} sudoku #{i+start} <span class="lvl">{"starter" if p["givens"] >= (8 if p["n"] == 4 else 14) else "a bit harder"}</span></h2>{mini_html(p)}'
+                       f'<details class="solution"><summary>Show answer</summary>{mini_html(p, True)}</details></section>' for i, p in enumerate(lst))
+    body = f"""<p>Full-size sudoku is a lot to take in for a child: 81 squares and nine digits. These smaller puzzles teach exactly the same idea on a grid a child can hold in their head. A <strong>4x4 sudoku</strong> uses only the numbers 1 to 4, and a <strong>6x6 sudoku</strong> uses 1 to 6. Every puzzle here has one solution and can be finished by simple logic, without guessing, and every one comes with its answer.</p>
+<p class="noprint">Jump to: <a href="#four">4x4 puzzles (ages 5 to 7)</a> · <a href="#six">6x6 puzzles (ages 7 to 10)</a> · <a href="#teach">how to teach sudoku to a child</a></p>
+<h2>The rules, in kid language</h2>
+<ul>
+<li>Every <strong>row</strong> (going across) has each number once.</li>
+<li>Every <strong>column</strong> (going down) has each number once.</li>
+<li>Every <strong>box</strong> (the squares inside the thick lines) has each number once.</li>
+</ul>
+<p>That is all. No adding, no maths: the numbers could just as well be colours or animals.</p>
+<h2 id="four">4x4 sudoku for beginners</h2>
+<p>Boxes are 2 by 2. The first two puzzles give 8 of the 16 numbers, which suits a first try; the others give 6.</p>
+{secs(d["4x4"], "4x4", 1)}
+<h2 id="six">6x6 sudoku</h2>
+<p>Boxes are 2 squares tall and 3 squares wide. The first four give 14 of the 36 numbers; the last four give fewer and need a little more thought.</p>
+{secs(d["6x6"], "6x6", 1)}
+<h2 id="teach">How to teach sudoku to a child</h2>
+<ol>
+<li><strong>Start with one missing number.</strong> Point to a row that has three numbers in a 4x4 puzzle and ask: which number is missing? That is the whole game, repeated.</li>
+<li><strong>Say it out loud.</strong> "This row already has 1, 2 and 4, so the empty square must be 3." Children learn the reasoning by hearing it.</li>
+<li><strong>Use a pencil.</strong> Mistakes are part of it. If a row ends up with two 3s, rub one out and look again.</li>
+<li><strong>Check rows, then columns, then boxes.</strong> When stuck, look for a row, column or box with only one gap.</li>
+<li><strong>Stop while it is fun.</strong> One or two puzzles a day is plenty. Move to 6x6 when 4x4 feels easy, then to our <a href="{BASE}/sudoku/easy/">easy 9x9 sudoku</a>.</li>
+</ol>
+<p>On screen, type a number into a square and press Check to see how you are doing. On paper, print the page: each puzzle goes on its own sheet in big squares.</p>
+<p>More for children: <a href="{BASE}/mazes/easy/">easy mazes</a> · <a href="{BASE}/logic-puzzles/easy/">easy logic puzzles</a> · <a href="{BASE}/guides/puzzles-for-the-classroom/">puzzles for the classroom</a></p>""" + promo("maze")
+    page("/sudoku/kids/", "Sudoku for Kids Printable: Free 4x4 and 6x6 Puzzles with Answers",
+         "Free printable sudoku for kids: easy 4x4 puzzles for ages 5 to 7 and 6x6 puzzles for ages 7 to 10, with answers, on-screen checking and tips for teaching.",
+         body, crumbs=[("Sudoku", "/sudoku/")], h1="Sudoku for Kids: 4x4 and 6x6 Printables")
+
 def build_sudoku(lib):
     lv_names = {"easy": "Easy", "medium": "Medium", "hard": "Hard", "expert": "Expert", "large-print": "Large Print", "x-wing": "X-Wing"}
     pool = json.load(open(os.path.join(ROOT, "data", "sudoku_graded.json")))
     lib["sudoku"]["hard"], lib["sudoku"]["expert"], lib["sudoku"]["x-wing"] = graded_sets(pool)
     if len(lib["sudoku"]["x-wing"]) < 4: del lib["sudoku"]["x-wing"]; del lv_names["x-wing"]
     cards = "".join(f'<a class="card" href="{BASE}/sudoku/{lv}/"><strong>{lv_names[lv]} sudoku</strong><span>{len(lib["sudoku"][lv])} free puzzles</span></a>' for lv in lv_names)
+    cards += f'<a class="card" href="{BASE}/sudoku/kids/"><strong>Sudoku for kids</strong><span>4x4 and 6x6 puzzles</span></a>'
     cards += f'<a class="card" href="{BASE}/guides/how-to-solve-sudoku/"><strong>How to solve sudoku</strong><span>Illustrated guide, beginner to X-wing</span></a>'
     first = lib["sudoku"]["easy"][0]
     body = (C.SUDOKU_HUB + f'<div class="cards noprint">{cards}</div>'
@@ -887,7 +937,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
-    build_sudoku(lib); build_logic(lib); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
+    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
     today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
