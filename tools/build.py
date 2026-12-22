@@ -171,7 +171,7 @@ def logic_html(p, num, mystery=False):
             f'<p class="intro">{E(p["intro"])}</p><div class="logicwrap"><ol class="clues">{clues}</ol>{logic_grid_html(p)}</div>{ev}'
             f'<details class="solution"><summary>Show answer</summary>{ans}</details></section>')
 
-def ws_html(p, show=False):
+def ws_html(p, show=False, lp=False):
     N = p["N"]; hit = set()
     if show:
         for w, (x, y, dx, dy) in p["place"].items():
@@ -179,10 +179,10 @@ def ws_html(p, show=False):
     rows = []
     for y, row in enumerate(p["grid"]):
         rows.append("<tr>" + "".join(f'<td data-x="{x}" data-y="{y}"{" class=hit" if (x, y) in hit else ""}>{ch}</td>' for x, ch in enumerate(row)) + "</tr>")
-    t = f'<table class="ws{" small" if show else ""}">' + "".join(rows) + "</table>"
+    t = f'<table class="ws{" small" if show else ""}{" lp" if lp else ""}">' + "".join(rows) + "</table>"
     if show: return t
     words = "".join(f'<li data-w="{w}">{w}</li>' for w in sorted(p["words"]))
-    return t + f'<ul class="words">{words}</ul><p class="noprint small wsmsg">Drag across a word (or click its first and last letter) to mark it.</p>'
+    return t + f'<ul class="words{" lp" if lp else ""}">{words}</ul><p class="noprint small wsmsg">Drag across a word (or click its first and last letter) to mark it.</p>'
 
 def maze_svg(m, solve=False, scale=None):
     w, h, g = m["w"], m["h"], m["grid"]
@@ -763,10 +763,32 @@ def build_logic(lib):
     intro += f'<p>Hosting a game night? See <a href="{BASE}/guides/mystery-puzzle-party/">how to run a mystery puzzle party</a> with these cases.</p>'
     page("/mystery-logic-puzzles/", title, desc, intro + secs + C.LOGIC_TIPS + promo("logic"), crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Printable Mystery Logic Puzzles")
 
+def build_ws_large():
+    data = json.load(open(os.path.join(ROOT, "data", "ws_large.json")))
+    secs = "".join(f'<section class="puzzle"><h2>{E(p["theme"])} <span class="lvl">large print</span></h2>{ws_html(p, lp=True)}'
+                   f'<details class="solution"><summary>Show answer</summary>{ws_html(p, True)}</details></section>' for p in data)
+    themes = ", ".join(p["theme"].lower() for p in data[:-1]) + " and " + data[-1]["theme"].lower()
+    body = f"""<p>These word searches are made to be easy on the eyes. Each one uses a small 12 by 12 grid printed in extra-large bold letters, about twice the size of a normal puzzle book, with wide spacing so the rows do not run together. The word list is printed just as large, right under the grid.</p>
+<p>To keep them relaxing, every word reads in only two directions: <strong>left to right</strong> along a row, or <strong>top to bottom</strong> down a column. Nothing is backwards and nothing is diagonal. There are eight themes chosen to spark a conversation: {E(themes)}. Two-word names such as ice cream are written as one word in the grid.</p>
+<p class="noprint">Each puzzle prints on its own page. Use the Print button and choose "Print with answers" if you want the answer pages too. Running a group session? Read our <a href="{BASE}/guides/puzzles-for-seniors/">guide to puzzles for seniors</a>.</p>
+{secs}
+<h2>Tips for low-vision solvers</h2>
+<ul>
+<li><strong>Print, don't squint.</strong> On paper you can bring the page as close as you like. Print at 100% (not "fit to page") to keep the letters at full size.</li>
+<li><strong>Use a ruler or a strip of card.</strong> Slide it down the grid one row at a time so your eye stays on one line.</li>
+<li><strong>Hunt for the first letter.</strong> Pick a word, find every copy of its first letter, then check the letter to the right and the letter below.</li>
+<li><strong>Use a thick pen or highlighter</strong> to ring each word, and tick it off the list so you can see your progress.</li>
+<li><strong>Good light matters</strong> more than anything else: a lamp over your shoulder beats a dim room every time.</li>
+</ul>
+<p>More large print puzzles: <a href="{BASE}/sudoku/large-print/">large print sudoku</a> · <a href="{BASE}/word-search/">all word search themes</a> (these use bigger grids and more directions).</p>""" + promo("ws")
+    page("/word-search/large-print/", "Large Print Word Search Printable: Free Puzzles for Seniors",
+         "Free large print word search printables: extra-big letters on a 12x12 grid, words only across or down, eight themes for seniors, answers included.",
+         body, crumbs=[("Word Search", "/word-search/")], h1="Large Print Word Search Printables")
+
 def build_ws(lib):
     cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
     page("/word-search/", "Free Printable Word Search Puzzles with Answers", "Free printable word searches by theme: Christmas, winter, Halloween, animals, gardens and more. Large clear letters, two levels, answers included.",
-         C.WS_HUB + f'<div class="cards noprint">{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
+         C.WS_HUB + f'<div class="cards noprint"><a class="card" href="{BASE}/word-search/large-print/"><strong>Large print word search</strong><span>8 extra-big puzzles</span></a>{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
     for t, (easy, hard) in lib["wordsearch"].items():
         nice = t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's")
         intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
@@ -865,7 +887,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
-    build_sudoku(lib); build_logic(lib); build_ws(lib); build_mazes(lib); build_numlogic(lib)
+    build_sudoku(lib); build_logic(lib); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
     today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)

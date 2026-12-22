@@ -189,3 +189,9 @@ table.ws td.found{background:#cfe8d8;border-radius:3px}
 table.ws td.drag{background:var(--hit)}
 ul.words li.done{text-decoration:line-through;color:var(--muted)}
 @media print{.fut .c input,table.sky input{color:#000} table.ws td.found,table.ws td.drag{background:none} ul.words li.done{text-decoration:none;color:inherit}}
+table.ws.lp{font:800 2rem/1 "Courier New",monospace}
+table.ws.lp td{width:1.6em;height:1.6em}
+ul.words.lp{font-size:1.35rem;font-weight:700;columns:3}
+@media (max-width:700px){table.ws.lp{font-size:6vw} table.ws.lp td{width:7.6vw;height:7.6vw} ul.words.lp{columns:2}}
+@media print{table.ws.lp{font-size:26pt} table.ws.lp td{width:14.5mm;height:14.5mm} ul.words.lp{font-size:16pt}}
+ul.words.lp li{margin:0 0 6px;break-inside:avoid}

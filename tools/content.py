@@ -39,7 +39,7 @@ SUDOKU_LEVEL = {
  "large-print": ("Large Print Sudoku Printable: Free Easy Puzzles",
           "Free large print sudoku: one big 9x9 grid per page with extra-large bold numbers. Easy puzzles for seniors and anyone who wants to skip the squinting.",
           """<p>These large print sudoku puzzles fill a whole sheet of paper with one grid, using big bold digits and wide squares that leave plenty of room for notes. They are easy-level puzzles, which makes them a calm, enjoyable daily habit for seniors, for people with low vision, or for anyone who simply prefers a bigger page.</p>
-<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type. Running an activity session? See our <a href=\"{base}/guides/puzzles-for-seniors/\">guide to puzzles for seniors</a>.</p>"""),
+<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type. Running an activity session? See our <a href=\"{base}/guides/puzzles-for-seniors/\">guide to puzzles for seniors</a>, and try our <a href=\"{base}/word-search/large-print/\">large print word searches</a> too.</p>"""),
 }
 
 LOGIC_HUB = """
@@ -303,7 +303,7 @@ SENIORS = """
 <h2 id="choosing">Choosing the right puzzle</h2>
 <table class="answer">
 <tr><th>Puzzle</th><th>Good for</th><th>Start with</th></tr>
-<tr><td>Word search</td><td>Almost everyone. No wrong answers, easy to pick up and put down, and the themes spark memories.</td><td><a href="{base}/word-search/">Gentle word searches</a> (words only run forward, down and diagonally)</td></tr>
+<tr><td>Word search</td><td>Almost everyone. No wrong answers, easy to pick up and put down, and the themes spark memories.</td><td><a href="{base}/word-search/large-print/">Large print word searches</a> (words only across or down), or the <a href="{base}/word-search/">themed word searches</a> for confident solvers</td></tr>
 <tr><td>Word scramble</td><td>People who enjoy words and a little challenge. Works well read aloud in a group.</td><td><a href="{base}/holidays/">Holiday word scrambles</a></td></tr>
 <tr><td>Sudoku</td><td>People who already like number or logic games. No arithmetic needed.</td><td><a href="{base}/sudoku/large-print/">Large print sudoku</a></td></tr>
 <tr><td>Mazes</td><td>A relaxed, visual activity that needs no reading at all.</td><td><a href="{base}/mazes/easy/">Easy mazes</a></td></tr>
