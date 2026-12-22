@@ -9,20 +9,30 @@ const fs = require('fs');
   for (const pg of pages) {
     await p.goto(base + pg.path);
     const ok = await p.evaluate((pg) => {
-      const pz = document.querySelector('.puzzle') || document.querySelector('main');  // guide pages have no .puzzle
-      if (!pz) return false;
-      const el = pz.querySelector('table.sudoku, table.lgrid, table.ws, svg.maze, .fut, table.sky, table.nono, .crypto, table.kak, ol.scr, svg.diagram');
+      const SEL = 'table.sudoku, table.lgrid, table.ws, svg.maze, .fut, table.sky, table.nono, .crypto, table.kak, ol.scr, svg.diagram';
+      let el;
+      if (pg.sel || pg.nth) {  // variant pins: pick the nth unsolved element matching sel anywhere on the page
+        const all = [...document.querySelectorAll(pg.sel || SEL)].filter(e => !e.closest('details'));
+        el = all[pg.nth || 0];
+      } else {
+        const pz = document.querySelector('.puzzle') || document.querySelector('main');  // guide pages have no .puzzle
+        if (!pz) return false;
+        el = pz.querySelector(SEL);
+      }
       if (!el) return false;
+      const TH = {teal: ['#24575f', '#f3d27a', '#cfe3e0'], rose: ['#9b2f4a', '#ffd9e0', '#f6cdd6'], navy: ['#1f3557', '#f3d27a', '#c9d6ea'], green: ['#2f6b3a', '#f6e27f', '#d3e8cf'], plum: ['#5a3466', '#f3d27a', '#e2d0e8']};
+      const [bg, accent, soft] = TH[pg.theme || 'teal'];
+      const foot = pg.foot || 'Free printable · answers included';
       const clone = el.cloneNode(true);
       document.body.innerHTML = '';
       document.body.style.margin = '0';
       const w = document.createElement('div');
       w.style.cssText = 'width:1000px;height:1500px;background:#fbf8f2;display:flex;flex-direction:column;font-family:system-ui,sans-serif;overflow:hidden';
-      w.innerHTML = `<div style="background:#24575f;color:#fff;padding:46px 50px 38px;text-align:center">
+      w.innerHTML = `<div style="background:${bg};color:#fff;padding:46px 50px 38px;text-align:center">
         <div style="font-size:${pg.headline.length > 28 ? 64 : 76}px;font-weight:800;line-height:1.08">${pg.headline}</div>
-        <div style="font-size:34px;color:#f3d27a;font-weight:700;margin-top:16px">${pg.sub}</div></div>
+        <div style="font-size:34px;color:${accent};font-weight:700;margin-top:16px">${pg.sub}</div></div>
         <div id="pv" style="flex:1;display:flex;align-items:center;justify-content:center;padding:30px;overflow:hidden"></div>
-        <div style="background:#24575f;color:#fff;text-align:center;padding:26px;font-size:34px;font-weight:700">Free printable · answers included<div style="font-size:24px;font-weight:500;color:#cfe3e0;margin-top:6px">Quiet Grid Puzzles</div></div>`;
+        <div style="background:${bg};color:#fff;text-align:center;padding:26px;font-size:34px;font-weight:700">${foot}<div style="font-size:24px;font-weight:500;color:${soft};margin-top:6px">Quiet Grid Puzzles</div></div>`;
       document.body.appendChild(w);
       const pv = w.querySelector('#pv'); pv.appendChild(clone);
       clone.querySelectorAll('input').forEach(i => { const e = document.createElement('em'); i.replaceWith(e); });

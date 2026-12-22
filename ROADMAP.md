@@ -39,7 +39,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions
 
 ## Double-usage push (21 Dec - 4 Jan, 4 sessions/day)
-- [ ] Next Pinterest batch: new pin images (guides, Valentine pack, new pages) + CSV dated 12 Jan onward (upload needs Jay's PC ~27 Dec)
+- [x] Pinterest batch 2 (22 Dec): 46 new variant images (tools/pins_manifest2.json, pins.js sel/nth/theme), CSVs marketing/pinterest/schedule-2027-01-13-A.csv (28 pins, 13-26 Jan) + -27-B.csv (18 pins, 27 Jan-4 Feb). Upload needs Jay PC.
 - [ ] Pages aimed at searches that lead to the books/packs: large print sudoku for seniors, logic puzzles for adults (printable book page), word search large print, mystery logic
 - [ ] Mother's Day UK (14 Mar) pack by mid Jan
 

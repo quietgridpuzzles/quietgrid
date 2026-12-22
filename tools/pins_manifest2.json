@@ -1,0 +1,383 @@
+[
+{
+"path": "/guides/how-to-solve-logic-grid-puzzles/",
+"slug": "guide-logic-v2",
+"headline": "How to Solve Logic Grid Puzzles",
+"sub": "Step-by-step worked example",
+"sel": "table.lgrid",
+"nth": 0,
+"foot": "Free illustrated guide"
+},
+{
+"path": "/guides/how-to-solve-futoshiki/",
+"slug": "guide-futoshiki-v2",
+"headline": "How to Solve Futoshiki",
+"sub": "A full puzzle solved step by step",
+"sel": ".fut",
+"nth": 0,
+"foot": "Free illustrated guide",
+"theme": "navy"
+},
+{
+"path": "/guides/how-to-solve-skyscrapers/",
+"slug": "guide-skyscrapers-v2",
+"headline": "How to Solve Skyscraper Puzzles",
+"sub": "Rules, tips and a worked example",
+"sel": "table.sky",
+"nth": 0,
+"foot": "Free illustrated guide",
+"theme": "navy"
+},
+{
+"path": "/guides/how-to-solve-sudoku/",
+"slug": "guide-sudoku-v2",
+"headline": "Sudoku Techniques Explained",
+"sub": "From hidden singles to the X-wing",
+"sel": "svg.diagram",
+"nth": 3,
+"foot": "Free illustrated guide"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "val-heart-maze-v2",
+"headline": "Heart Maze Printable",
+"sub": "Free Valentine's Day maze for kids",
+"sel": "svg.maze",
+"nth": 0,
+"theme": "rose"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "val-heart-maze-hard-v2",
+"headline": "Heart-Shaped Maze",
+"sub": "A tricky Valentine maze for adults",
+"sel": "svg.maze",
+"nth": 1,
+"theme": "rose"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "val-nonogram-v2",
+"headline": "Valentine Picture Puzzle",
+"sub": "Shade the grid to reveal a picture",
+"sel": "table.nono",
+"nth": 0,
+"theme": "rose"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "val-crypto-v2",
+"headline": "Love Letter Cryptograms",
+"sub": "Decode famous lines about love",
+"sel": ".crypto",
+"nth": 1,
+"theme": "rose"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "val-logic-v2",
+"headline": "Valentine's Logic Puzzle",
+"sub": "Who made which card?",
+"sel": "table.lgrid",
+"nth": 0,
+"theme": "rose"
+},
+{
+"path": "/holidays/valentines-puzzles/",
+"slug": "val-scramble-v2",
+"headline": "Valentine Word Scramble",
+"sub": "16 words from Cupid to sweetheart",
+"sel": "ol.scr",
+"nth": 0,
+"theme": "rose"
+},
+{
+"path": "/sudoku/easy/",
+"slug": "sudoku-easy-v2",
+"headline": "Sudoku for Beginners",
+"sub": "Easy printable puzzles with answers",
+"nth": 4
+},
+{
+"path": "/sudoku/medium/",
+"slug": "sudoku-medium-v2",
+"headline": "Daily Brain Workout",
+"sub": "Medium sudoku to print",
+"nth": 4,
+"theme": "navy"
+},
+{
+"path": "/sudoku/hard/",
+"slug": "sudoku-hard-v2",
+"headline": "Hard Sudoku Printable",
+"sub": "Needs pairs and pointing, no guessing",
+"nth": 3,
+"theme": "plum"
+},
+{
+"path": "/sudoku/expert/",
+"slug": "sudoku-expert-v2",
+"headline": "Expert Sudoku",
+"sub": "X-wing and swordfish puzzles",
+"nth": 3,
+"theme": "navy"
+},
+{
+"path": "/sudoku/x-wing/",
+"slug": "sudoku-xwing-v2",
+"headline": "X-Wing Sudoku Practice",
+"sub": "8 puzzles that need an X-wing",
+"nth": 2,
+"theme": "plum"
+},
+{
+"path": "/sudoku/large-print/",
+"slug": "sudoku-lp-v2",
+"headline": "Large Print Sudoku for Seniors",
+"sub": "One big, bold grid per page",
+"nth": 3,
+"theme": "green"
+},
+{
+"path": "/logic-puzzles/easy/",
+"slug": "logic-easy-v2",
+"headline": "Logic Puzzles for Beginners",
+"sub": "Easy logic grids with answers",
+"nth": 2,
+"theme": "green"
+},
+{
+"path": "/logic-puzzles/medium/",
+"slug": "logic-medium-v2",
+"headline": "Logic Grid Puzzles",
+"sub": "A real brain teaser for adults",
+"nth": 2,
+"theme": "navy"
+},
+{
+"path": "/logic-puzzles/hard/",
+"slug": "logic-hard-v2",
+"headline": "Hard Logic Puzzles for Adults",
+"sub": "Five people, four categories",
+"nth": 2,
+"theme": "plum"
+},
+{
+"path": "/mystery-logic-puzzles/",
+"slug": "mystery-v2",
+"headline": "Solve the Mystery",
+"sub": "Printable whodunit logic puzzles",
+"nth": 2,
+"theme": "plum"
+},
+{
+"path": "/mazes/easy/",
+"slug": "mazes-easy-v2",
+"headline": "Easy Mazes for Kids",
+"sub": "Printable maze worksheets",
+"nth": 3,
+"theme": "green"
+},
+{
+"path": "/mazes/medium/",
+"slug": "mazes-medium-v2",
+"headline": "Printable Mazes",
+"sub": "Medium mazes for ages 7 and up",
+"nth": 3,
+"theme": "navy"
+},
+{
+"path": "/mazes/hard/",
+"slug": "mazes-hard-v2",
+"headline": "Hard Mazes",
+"sub": "A real challenge for kids and adults",
+"nth": 2,
+"theme": "plum"
+},
+{
+"path": "/futoshiki/",
+"slug": "futoshiki-v2",
+"headline": "Futoshiki Puzzles",
+"sub": "The number puzzle with < and > signs",
+"nth": 2,
+"theme": "navy"
+},
+{
+"path": "/skyscrapers/",
+"slug": "skyscrapers-v2",
+"headline": "Skyscraper Puzzles",
+"sub": "How many buildings can you see?",
+"nth": 2,
+"theme": "navy"
+},
+{
+"path": "/kakuro/easy/",
+"slug": "kakuro-easy-v2",
+"headline": "Kakuro for Beginners",
+"sub": "Cross sums puzzles to print",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/kakuro/hard/",
+"slug": "kakuro-hard-v2",
+"headline": "Hard Kakuro",
+"sub": "Cross sums for experienced solvers",
+"nth": 1,
+"theme": "plum"
+},
+{
+"path": "/nonograms/easy/",
+"slug": "nonograms-easy-v2",
+"headline": "Picture Logic Puzzles",
+"sub": "Shade the grid, reveal a picture",
+"nth": 3,
+"theme": "green"
+},
+{
+"path": "/nonograms/hard/",
+"slug": "nonograms-hard-v2",
+"headline": "Hard Nonograms",
+"sub": "15x15 and 20x20 picross",
+"nth": 1,
+"theme": "navy"
+},
+{
+"path": "/cryptograms/easy/",
+"slug": "crypto-easy-v2",
+"headline": "Cryptogram Puzzles",
+"sub": "Crack the code, read the proverb",
+"nth": 2,
+"theme": "plum"
+},
+{
+"path": "/cryptograms/hard/",
+"slug": "crypto-hard-v2",
+"headline": "Cryptograms for Adults",
+"sub": "Famous quotes in secret code",
+"nth": 2,
+"theme": "navy"
+},
+{
+"path": "/holidays/st-patricks-puzzles/",
+"slug": "stpat-v2",
+"headline": "St Patrick's Day Puzzles",
+"sub": "Logic puzzle and word scramble",
+"sel": "table.lgrid",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/holidays/easter-puzzles/",
+"slug": "easter-v2",
+"headline": "Easter Egg Hunt Logic Puzzle",
+"sub": "Free printable with answers",
+"sel": "table.lgrid",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/word-search/st-patricks-day/",
+"slug": "ws-stpat-v2",
+"headline": "St Patrick's Day Word Search",
+"sub": "Large print, answers included",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/word-search/easter/",
+"slug": "ws-easter-v2",
+"headline": "Easter Word Search",
+"sub": "Two printable puzzles",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/word-search/spring/",
+"slug": "ws-spring-v2",
+"headline": "Spring Word Search",
+"sub": "Large print puzzle for all ages",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/word-search/garden-birds/",
+"slug": "ws-birds-v2",
+"headline": "Garden Birds Word Search",
+"sub": "Large print, answers included",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/word-search/tea-time/",
+"slug": "ws-tea-v2",
+"headline": "Tea Time Word Search",
+"sub": "A cosy printable puzzle",
+"nth": 1,
+"theme": "plum"
+},
+{
+"path": "/word-search/pets/",
+"slug": "ws-pets-v2",
+"headline": "Pets Word Search",
+"sub": "Printable puzzle for kids and adults",
+"nth": 1,
+"theme": "navy"
+},
+{
+"path": "/word-search/space/",
+"slug": "ws-space-v2",
+"headline": "Space Word Search",
+"sub": "Planets, stars and rockets",
+"nth": 1,
+"theme": "navy"
+},
+{
+"path": "/word-search/ocean-life/",
+"slug": "ws-ocean-v2",
+"headline": "Ocean Life Word Search",
+"sub": "Large print printable",
+"nth": 1,
+"theme": "navy"
+},
+{
+"path": "/word-search/on-the-farm/",
+"slug": "ws-farm-v2",
+"headline": "Farm Word Search",
+"sub": "Printable puzzle with answers",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/word-search/woodland-animals/",
+"slug": "ws-woodland-v2",
+"headline": "Woodland Animals Word Search",
+"sub": "Large print, two levels",
+"nth": 1,
+"theme": "green"
+},
+{
+"path": "/word-search/baking-day/",
+"slug": "ws-baking-v2",
+"headline": "Baking Word Search",
+"sub": "A sweet printable puzzle",
+"nth": 1,
+"theme": "plum"
+},
+{
+"path": "/word-search/winter-weather/",
+"slug": "ws-winter-v2",
+"headline": "Winter Word Search",
+"sub": "Snow, frost and cosy days",
+"nth": 1,
+"theme": "navy"
+},
+{
+"path": "/word-search/board-games/",
+"slug": "ws-games-v2",
+"headline": "Board Games Word Search",
+"sub": "Printable puzzle for game night",
+"nth": 1,
+"theme": "plum"
+}
+]
