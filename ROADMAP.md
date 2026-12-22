@@ -42,13 +42,13 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Pinterest batch 2 (22 Dec): 46 new variant images (tools/pins_manifest2.json, pins.js sel/nth/theme), CSVs marketing/pinterest/schedule-2027-01-13-A.csv (28 pins, 13-26 Jan) + -27-B.csv (18 pins, 27 Jan-4 Feb). Upload needs Jay PC.
 - [x] Large print word search page (22 Dec, /word-search/large-print/, 8 themes, across/down only) -> LP Word Search book
 - [ ] Pages aimed at searches that lead to the books/packs (rest): large print sudoku for seniors, logic puzzles for adults (printable book page), word search large print, mystery logic
-- [ ] Mother's Day UK (14 Mar) pack by mid Jan
+- [x] Mother's Day pack + word search (22 Dec)
 
 ## Next queue (added 18 Dec)
 - [x] Futoshiki + skyscrapers strategy guides (21 Dec)
 - [x] 10 more 10x10 picture nonograms (20 total). [ ] 15x15 picture set still TODO
 - [x] Progress saving (localStorage) for word search, kakuro, futoshiki, skyscrapers, cryptograms
-- [ ] Mother's Day (UK 14 Mar / US 9 May) + Father's Day packs by early Feb / mid Apr
+- [ ] Father's Day pack by mid Apr (Mother's Day done 22 Dec)
 - [ ] Summer holiday / road-trip pack (by May), back to school (by July), Halloween + Thanksgiving packs (by Sept)
 - [ ] 10 more word search themes driven by search demand (e.g. Bible, sports teams-free: football, Olympics, dinosaurs, weather, US national parks)
 - [ ] Printable "puzzle of the week" PDF bundle page (weekly, built by Actions) for newsletter-style return visits

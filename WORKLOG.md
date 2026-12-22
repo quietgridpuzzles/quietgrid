@@ -19,3 +19,4 @@
 - 2026-12-21 night: Valentine's pack expanded (2 heart-shaped mazes via gen/shape_maze.py, 15x15 Cupid's arrow nonogram, 6 PD love-quote cryptograms). Sessions now 4/day until 4 Jan.
 - 2026-12-22 morning: Pinterest batch 2: 46 fresh variant pin images (Valentine pack first), two CSVs for 13 Jan-4 Feb.
 - 2026-12-22 midday: /word-search/large-print/ (8 new 12x12 themes, extra-big type, across/down only, low-vision tips), linked from WS hub, LP sudoku, seniors guide.
+- 2026-12-22 afternoon: Mother's Day pack (/holidays/mothers-day-puzzles/: scramble + breakfast-in-bed logic easy/medium) and /word-search/mothers-day/ (own rng, inserted into library.json; other packs verified unchanged).

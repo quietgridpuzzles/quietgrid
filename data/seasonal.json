@@ -1224,5 +1224,221 @@
 "level": "medium"
 }
 ]
+},
+"mothers-day": {
+"scramble": [
+{
+"clue": "ORTHME",
+"answer": "MOTHER"
+},
+{
+"clue": "SLROFWE",
+"answer": "FLOWERS"
+},
+{
+"clue": "DACR",
+"answer": "CARD"
+},
+{
+"clue": "BFREAATSK",
+"answer": "BREAKFAST"
+},
+{
+"clue": "GSHU",
+"answer": "HUGS"
+},
+{
+"clue": "KSSSEI",
+"answer": "KISSES"
+},
+{
+"clue": "OEVL",
+"answer": "LOVE"
+},
+{
+"clue": "QOBUUTE",
+"answer": "BOUQUET"
+},
+{
+"clue": "CTCHLASOEO",
+"answer": "CHOCOLATES"
+},
+{
+"clue": "SILUTP",
+"answer": "TULIPS"
+},
+{
+"clue": "ICOANTNAR",
+"answer": "CARNATION"
+},
+{
+"clue": "UTYOAHNK",
+"answer": "THANKYOU"
+},
+{
+"clue": "MAIYFL",
+"answer": "FAMILY"
+},
+{
+"clue": "ARNPO",
+"answer": "APRON"
+},
+{
+"clue": "GINRPS",
+"answer": "SPRING"
+},
+{
+"clue": "HMGTEONRI",
+"answer": "MOTHERING"
+}
+],
+"logic": [
+{
+"title": "Breakfast in Bed",
+"intro": "Four children each made breakfast in bed for their mum on Mother's Day. Use the clues to match each person to their time and gift.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Alice",
+"Elena",
+"Quinn",
+"Wren"
+]
+},
+{
+"label": "Time",
+"items": [
+"7:00",
+"8:00",
+"9:00",
+"10:00"
+]
+},
+{
+"label": "Gift",
+"items": [
+"candle",
+"drawing",
+"mug",
+"poem"
+]
+}
+],
+"clues": [
+"The child who served at 9 o'clock gave a poem.",
+"Elena served 2 hours later than the child who gave a mug.",
+"Alice gave a drawing.",
+"Quinn served at 8 o'clock.",
+"The child who served at 8 o'clock did not give a candle."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+3,
+1,
+2
+],
+[
+1,
+0,
+2,
+3
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 6,
+"level": "easy"
+},
+{
+"title": "Breakfast in Bed",
+"intro": "Four children each made breakfast in bed for their mum on Mother's Day. Use the clues to match each person to their time, flowers and gift.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Jonas",
+"Kira",
+"Victor",
+"Wren"
+]
+},
+{
+"label": "Time",
+"items": [
+"7:00",
+"8:00",
+"9:00",
+"10:00"
+]
+},
+{
+"label": "Flowers",
+"items": [
+"carnations",
+"daffodils",
+"primroses",
+"tulips"
+]
+},
+{
+"label": "Gift",
+"items": [
+"bracelet",
+"card",
+"drawing",
+"poem"
+]
+}
+],
+"clues": [
+"The child who served at 8 o'clock is either the child who gave a bracelet or Wren.",
+"Of Victor and Wren, one put daffodils on the tray and the other put primroses on the tray.",
+"The child who gave a poem served 1 hour later than the child who picked carnations.",
+"The child who gave a poem did not put daffodils on the tray.",
+"Of the child who served at 10 o'clock and the child who served at 8 o'clock, one is Wren and the other is Victor.",
+"The child who served at 7 o'clock is either Victor or the child who gave a bracelet.",
+"The child who picked tulips gave a drawing.",
+"The child who gave a drawing is either the child who picked daffodils or Jonas."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+0,
+3,
+1
+],
+[
+3,
+0,
+1,
+2
+],
+[
+2,
+0,
+1,
+3
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 7,
+"level": "medium"
+}
+]
 }
 }

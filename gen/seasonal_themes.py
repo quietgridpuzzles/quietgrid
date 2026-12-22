@@ -65,3 +65,13 @@ add("easter", title="The Egg Hunt",
               "the child who saved the {x}", "saved the {x} for last", "did not save the {x}"),
           num("Eggs", [3, 4, 5, 6, 7], "{v} eggs", "the child who found {v} eggs", "found {v} eggs", "did not find {v} eggs",
               "found {d} more than", "found more eggs than", "{d} eggs")])
+add("mothers-day", title="Breakfast in Bed",
+    intro="{N} children each made breakfast in bed for their mum on Mother's Day. Work out what each child cooked, the flowers they put on the tray and what time they carried it upstairs.",
+    cats=[cat("Breakfast", ["pancakes", "boiled eggs", "French toast", "porridge", "croissants", "fruit salad"],
+              "the child who made {x}", "made {x}", "did not make {x}"),
+          cat("Flowers", ["daffodils", "tulips", "roses", "carnations", "freesias", "primroses"],
+              "the child who picked {x}", "put {x} on the tray", "did not put {x} on the tray"),
+          cat("Gift", ["card", "poem", "bracelet", "drawing", "candle", "mug"],
+              "the child who gave a {x}", "gave a {x}", "did not give a {x}"),
+          num("Time", [7, 8, 9, 10, 11], "{v}:00", "the child who served at {v} o'clock", "served at {v} o'clock", "did not serve at {v} o'clock",
+              "served {d} later than", "served later than", "{d} hours")])

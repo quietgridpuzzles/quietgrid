@@ -83,6 +83,7 @@ WS_THEMES = {
  "Christmas": "Stockings, tinsel, reindeer and gingerbread: this Christmas word search is a cosy activity for the holidays. Print a stack for the kids' table at Christmas dinner, tuck one into a card, or bring them along for a quiet hour with grandparents.",
  "Winter Weather": "Snowflakes, icicles, mittens and a blizzard outside the window. This winter word search suits a snow day at home, a classroom in January, or a warm drink by the radiator.",
  "New Year": "Countdowns, confetti, resolutions and a fresh calendar. Use this New Year word search at a New Year's Eve party for kids, as a January morning work sheet in class, or for yourself while you plan the year ahead.",
+ "Mothers Day": "Flowers, breakfast in bed, hugs and a handmade card. This Mother's Day word search works for Mothering Sunday in March and Mother's Day in May: a gentle activity for children to do with Mum, Grandma or a class.",
  "Valentines Day": "Roses, chocolate, Cupid and lockets. This Valentine's Day word search makes a sweet classroom activity, a party table filler, or a little puzzle to slip into a card.",
  "Easter": "Bunnies, baskets, chicks and daffodils. Add this Easter word search to the egg hunt afternoon, a Sunday school class, or a spring break rainy day.",
  "Spring": "Blossom, seedlings and longer days. This spring word search is a light, cheerful puzzle for March and April.",
@@ -210,6 +211,18 @@ HOLIDAYS = {
 <li><strong>Clue for the hunt.</strong> Tape the unscrambled answers to the spots where eggs are hidden, and give children the scramble as their treasure map.</li>
 <li><strong>Family challenge.</strong> Solve the medium egg-hunt puzzle in teams while the hot cross buns are in the oven.</li>
 <li>Pair it with the <a href="{base}/word-search/easter/">Easter word search</a> and <a href="{base}/mazes/easy/">easy mazes</a> for younger children.</li>
+</ul>"""),
+ "mothers-day": dict(
+   name="Mother's Day", ws=["mothers-day", "spring"],
+   title="Free Printable Mother's Day Puzzles: Word Scramble and Logic Puzzle",
+   desc="Free printable Mother's Day puzzles with answers: a Mother's Day word scramble, a breakfast-in-bed logic puzzle in two levels and a word search. For Mothering Sunday and May.",
+   intro="""<p>Puzzles to make on Mother's Day, or to do together: a word scramble with sixteen words from <em>mum</em> to <em>bouquet</em>, and a logic puzzle about five children making breakfast in bed, in an easy and a medium version. They work for Mothering Sunday in the UK and Ireland (14 March 2027) and for Mother's Day in the US, Canada and Australia (9 May 2027).</p>""",
+   ideas="""<h2>Mother's Day puzzle ideas</h2>
+<ul>
+<li><strong>A puzzle card.</strong> Children can copy the unscrambled words into a homemade card, or write a secret message as a scramble for Mum to solve.</li>
+<li><strong>Breakfast-tray puzzle.</strong> Put the easy logic puzzle on the breakfast tray with a pencil. It takes about ten minutes over a cup of tea.</li>
+<li><strong>For grandmothers.</strong> Print the <a href="{base}/word-search/mothers-day/">Mother's Day word search</a> in large type for Grandma, or bring our <a href="{base}/word-search/large-print/">large print word searches</a> on a visit.</li>
+<li><strong>In class.</strong> The scramble and word search make a calm Friday activity in the week before Mothering Sunday.</li>
 </ul>"""),
 }
 

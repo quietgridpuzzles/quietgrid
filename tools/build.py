@@ -336,7 +336,7 @@ def build_holidays(lib):
         page(path, H["title"], H["desc"], body, crumbs=[("Holiday Puzzles", "/holidays/")], h1=f"{nm} Puzzles Printable")
         sub = "Heart mazes, scramble, logic, picture puzzle and cryptograms" if key == "valentines" else f'Word scramble and {len(d["logic"])} logic puzzles'
         cards.append(f'<a class="card" href="{BASE}{path}"><strong>{E(nm)} puzzles</strong><span>{sub}</span></a>')
-    page("/holidays/", "Free Printable Holiday Puzzles for Every Season", "Free printable holiday puzzles: Christmas, New Year, Valentine's Day, St Patrick's Day and Easter word scrambles, logic puzzles and word searches, with answers.",
+    page("/holidays/", "Free Printable Holiday Puzzles for Every Season", "Free printable holiday puzzles: Christmas, New Year, Valentine's Day, St Patrick's Day, Mother's Day and Easter word scrambles, logic puzzles and word searches, with answers.",
          "<p>Seasonal puzzle packs for the holidays, each with an original word scramble and themed logic puzzles, plus matching word searches. New packs are added well before each holiday.</p>"
          f'<div class="cards">{"".join(cards)}</div>' + f'<p>Seasonal word searches: <a href="{BASE}/word-search/halloween/">Halloween</a> · <a href="{BASE}/word-search/thanksgiving/">Thanksgiving</a> · <a href="{BASE}/word-search/easter/">Easter</a> · <a href="{BASE}/word-search/">all themes</a></p>',
          printable=False, h1="Holiday Puzzles")
@@ -786,17 +786,17 @@ def build_ws_large():
          body, crumbs=[("Word Search", "/word-search/")], h1="Large Print Word Search Printables")
 
 def build_ws(lib):
-    cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
+    cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's").replace("Mothers", "Mother's"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
     page("/word-search/", "Free Printable Word Search Puzzles with Answers", "Free printable word searches by theme: Christmas, winter, Halloween, animals, gardens and more. Large clear letters, two levels, answers included.",
          C.WS_HUB + f'<div class="cards noprint"><a class="card" href="{BASE}/word-search/large-print/"><strong>Large print word search</strong><span>8 extra-big puzzles</span></a>{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
     for t, (easy, hard) in lib["wordsearch"].items():
-        nice = t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's")
-        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
+        nice = t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's").replace("Mothers", "Mother's")
+        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day','Mothers Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
         secs = (f'<section class="puzzle"><h2>{E(nice)} word search (gentle)</h2>{ws_html(easy)}<details class="solution"><summary>Show answer</summary>{ws_html(easy, True)}</details></section>'
                 f'<section class="puzzle"><h2>{E(nice)} word search (challenging)</h2>{ws_html(hard)}<details class="solution"><summary>Show answer</summary>{ws_html(hard, True)}</details></section>')
         rel = [x for x in lib["wordsearch"] if x != t]
         i = list(lib["wordsearch"]).index(t)
-        more = " · ".join(f'<a href="{BASE}/word-search/{slug(x)}/">{E(x.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's"))}</a>' for x in (rel[i:] + rel[:i])[:6])
+        more = " · ".join(f'<a href="{BASE}/word-search/{slug(x)}/">{E(x.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's").replace("Mothers", "Mother's"))}</a>' for x in (rel[i:] + rel[:i])[:6])
         page(f"/word-search/{slug(t)}/", f"{nice} Word Search Printable (Free, with Answers)",
              f"Free printable {nice.lower()} word search puzzles with answers: one gentle, one challenging. Large clear letters, one puzzle per page.",
              intro + secs + f'<p class="noprint">More word searches: {more} · <a href="{BASE}/word-search/">All themes</a></p>' + promo("ws"),
