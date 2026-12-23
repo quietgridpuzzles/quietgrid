@@ -48,7 +48,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 
 ## Next queue (added 18 Dec)
 - [x] Futoshiki + skyscrapers strategy guides (21 Dec)
-- [x] 10 more 10x10 picture nonograms (20 total). [ ] 15x15 picture set still TODO
+- [x] 10 more 10x10 picture nonograms (20 total). [x] 15x15 picture set (23 Dec, /nonograms/pictures-15x15/, gen/nonogram_art15.py)
 - [x] Progress saving (localStorage) for word search, kakuro, futoshiki, skyscrapers, cryptograms
 - [ ] Father's Day pack by mid Apr (Mother's Day done 22 Dec)
 - [ ] Summer holiday / road-trip pack (by May), back to school (by July), Halloween + Thanksgiving packs (by Sept)

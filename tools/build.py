@@ -450,6 +450,7 @@ def build_nonograms():
     howto = C.NONO_HOWTO.replace("{d1}", f"<figure>{line_svg(10, [8], 'Overlap for clue 8 in 10 squares')}</figure>").replace("{d2}", f"<figure>{line_svg(10, [3, 4], 'Overlap for clue 3 4 in 10 squares')}</figure>")
     first = data["easy"][0]
     cards = (f'<a class="card" href="{BASE}/nonograms/easy/"><strong>Easy nonograms</strong><span>{len(data["easy"])} picture puzzles, 10x10</span></a>'
+             f'<a class="card" href="{BASE}/nonograms/pictures-15x15/"><strong>15x15 picture nonograms</strong><span>8 bigger pictures</span></a>'
              f'<a class="card" href="{BASE}/nonograms/hard/"><strong>Hard nonograms</strong><span>15x15 and 20x20</span></a>')
     body = (C.NONO_HUB + f'<div class="cards noprint">{cards}</div>'
             + f'<section class="puzzle"><h2>Try one now: a 10x10 picture</h2>{nono_html(first)}<details class="solution"><summary>Show answer</summary>{nono_html(first, True)}<p>It is {art_(first["name"])}.</p></details></section>'
@@ -464,6 +465,25 @@ def build_nonograms():
         other = "hard" if lv == "easy" else "easy"
         page(f"/nonograms/{lv}/", title, desc, intro + secs + f'<p class="noprint">More: <a href="{BASE}/nonograms/{other}/">{other.title()} nonograms</a> · <a href="{BASE}/nonograms/#how-to-solve">How to solve nonograms</a></p>' + sampler(),
              crumbs=[("Nonograms", "/nonograms/")], h1=title.split(":")[0])
+
+def build_nono15():
+    pics = json.load(open(os.path.join(ROOT, "data", "nonograms15.json")))
+    secs = "".join(f'<section class="puzzle"><h2>Picture nonogram #{i+1} <span class="lvl">15x15</span></h2>{nono_html(p)}'
+                   f'<details class="solution"><summary>Show answer</summary>{nono_html(p, True)}<p>It is {art_(p["name"].lower())}.</p></details></section>' for i, p in enumerate(pics))
+    body = f"""<p>Ready for a bigger picture? These eight nonograms use a 15 by 15 grid, more than twice the squares of our <a href="{BASE}/nonograms/easy/">10x10 picture puzzles</a>, so the pictures have more detail and the solve takes longer, usually 15 to 30 minutes. Each picture was drawn by hand for this page, and our solver checked that every one can be finished one line at a time with logic alone, so there is never any need to guess.</p>
+<p>They are roughly in order of difficulty. The pictures are a surprise until you finish, but each answer names it. Thick lines every five squares help you count; on paper, a ruler and a pencil with a good eraser are your best friends.</p>
+<h2>Tips for 15x15 grids</h2>
+<ul>
+<li><strong>Start with the big numbers.</strong> A clue of 15, or clues that add up to nearly 15 (such as 7 7), fill most of their line straight away.</li>
+<li><strong>Mark empty squares with a dot.</strong> On a bigger grid, knowing where shading cannot go is as useful as knowing where it must.</li>
+<li><strong>Work in passes.</strong> Go down all the rows, then across all the columns, then repeat. Each pass unlocks the next.</li>
+<li><strong>Check the edges.</strong> A shaded square touching the border often fixes a whole run, because the run has to start right there.</li>
+</ul>
+{secs}
+<p class="noprint">More: <a href="{BASE}/nonograms/easy/">10x10 picture nonograms</a> · <a href="{BASE}/nonograms/hard/">hard random nonograms</a> · <a href="{BASE}/nonograms/#how-to-solve">how to solve nonograms</a></p>""" + sampler()
+    page("/nonograms/pictures-15x15/", "15x15 Picture Nonograms Printable: Free Picross with Answers",
+         "Free printable 15x15 picture nonograms (picross): eight hand-drawn pictures, from a sailing boat to a cat, each solvable by logic alone, with answers.",
+         body, crumbs=[("Nonograms", "/nonograms/")], h1="15x15 Picture Nonograms")
 
 def logic_marks(p, known):
     """known: {person: {cat: item}}. Dots where two facts belong to the same person; X where a dot rules a pairing out."""
@@ -998,7 +1018,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
     build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
