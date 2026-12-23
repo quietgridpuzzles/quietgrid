@@ -797,9 +797,36 @@ def build_guides():
          + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',
          printable=False, h1="Puzzle Guides")
 
+def build_kids_logic():
+    ps = json.load(open(os.path.join(ROOT, "data", "kids_logic.json")))
+    for p in ps: p["level"] = "ages 7+"
+    secs = "".join(logic_html(p, i + 1) for i, p in enumerate(ps))
+    body = f"""<p>Logic grid puzzles are wonderful for children: no maths, no spelling tests, just careful reading and thinking. These eight puzzles are made for beginners of about seven and up. Each has <strong>three children and two things to match</strong>, between three and five short clues, and one answer that can be reached by logic alone. Answers are under every puzzle.</p>
+<h2>How to use the grid</h2>
+<ol>
+<li>Read a clue. If it says something is <strong>true</strong> ("Uma had a pet with a green collar"), put a tick in that square.</li>
+<li>A tick means nobody else can have that thing, so put a <strong>cross</strong> in the other squares of that row and that column.</li>
+<li>If a clue says something is <strong>not</strong> true ("Dev did not bring the rabbit"), put a cross in that square.</li>
+<li>When a row has crosses in every square but one, the last square must be a tick.</li>
+<li>Clues that link two things ("The child on the red team won the sack race") let you copy ticks and crosses between the parts of the grid. Ask: if I know this about the team, what do I know about the race?</li>
+</ol>
+<p>Younger children can solve these with a grown-up reading the clues aloud. Older children can race each other, or try our <a href="{BASE}/logic-puzzles/easy/">easy logic puzzles</a> next, which have four people and more clues.</p>
+{secs}
+<h2>Tips for parents and teachers</h2>
+<ul>
+<li><strong>Use a pencil</strong> so wrong ticks can be rubbed out. Mistakes are how children learn to check their reasoning.</li>
+<li><strong>Ask "how do you know?"</strong> Explaining a step out loud is the real skill these puzzles build.</li>
+<li><strong>In class</strong>, solve the first puzzle together on the board, then hand out the rest. Our <a href="{BASE}/guides/puzzles-for-the-classroom/">puzzles for the classroom guide</a> has a full logic lesson plan.</li>
+</ul>
+<p>More for children: <a href="{BASE}/sudoku/kids/">sudoku for kids</a> · <a href="{BASE}/mazes/easy/">easy mazes</a> · <a href="{BASE}/word-search/pets/">pets word search</a></p>""" + promo("maze")
+    page("/logic-puzzles/kids/", "Logic Puzzles for Kids Printable: Free Easy Logic Grids with Answers",
+         "Free printable logic puzzles for kids aged 7 and up: eight easy logic grids with three children, short clues, a how-to and answers. Great for class and home.",
+         body, crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Logic Puzzles for Kids")
+
 def build_logic(lib):
     cards = "".join(f'<a class="card" href="{BASE}/logic-puzzles/{lv}/"><strong>{lv.title()} logic puzzles</strong><span>{len(lib["logic"][lv])} free puzzles</span></a>' for lv in lib["logic"])
     cards += f'<a class="card" href="{BASE}/mystery-logic-puzzles/"><strong>Mystery whodunits</strong><span>{len(lib["mystery"])} free puzzles</span></a>'
+    cards += f'<a class="card" href="{BASE}/logic-puzzles/kids/"><strong>Logic puzzles for kids</strong><span>8 starter puzzles, ages 7+</span></a>'
     body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + f'<p>Want to see it done? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> solves the puzzle above with a diagram at every step.</p>' + promo("logic") + sampler()
     page("/logic-puzzles/", "Free Printable Logic Grid Puzzles with Answers", "Free printable logic grid puzzles for adults and kids, easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
          body, h1="Free Printable Logic Grid Puzzles")
@@ -937,7 +964,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
-    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
+    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
     today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
