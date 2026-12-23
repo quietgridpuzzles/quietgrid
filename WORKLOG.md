@@ -23,3 +23,4 @@
 - 2026-12-22 evening: /sudoku/kids/ (6 4x4 + 8 6x6, unique + singles-solvable, on-screen check, teaching tips), card on sudoku hub.
 - 2026-12-23 morning: /logic-puzzles/kids/ (8 starter 3-child grids, how-to, parent/teacher tips); classroom guide age table links kids sudoku + kids logic.
 - 2026-12-23 midday: 10 new word search themes (own rng per theme, inserted into library.json), 86 pages.
+- 2026-12-23 afternoon: /weekly/ printable pack (sudoku x2, logic, ws, futoshiki, skyscrapers, nonogram, maze); Actions runs tools/weekly.py with the daily job.

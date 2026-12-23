@@ -53,5 +53,5 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Father's Day pack by mid Apr (Mother's Day done 22 Dec)
 - [ ] Summer holiday / road-trip pack (by May), back to school (by July), Halloween + Thanksgiving packs (by Sept)
 - [x] 10 more word search themes (23 Dec): dinosaurs, books of the Bible, fruit, vegetables, music, safari, sports, US states, fairy tales, birthday party
-- [ ] Printable "puzzle of the week" PDF bundle page (weekly, built by Actions) for newsletter-style return visits
+- [x] Weekly puzzle pack /weekly/ (23 Dec): 8 mixed puzzles, new every Monday via Actions (tools/weekly.py), archive noindex
 - [ ] Search Console review once indexed: rewrite titles of pages with impressions but low CTR

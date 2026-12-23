@@ -896,6 +896,38 @@ def build_numlogic(lib):
                        for i, p in enumerate(lib[key]))
         page(f"/{key}/", title, desc, intro.replace("{base}", BASE) + secs + promo("numlogic") + sampler(), h1=title.split(":")[0])
 
+def build_weekly():
+    files = sorted(glob.glob(os.path.join(ROOT, "data", "weekly", "*.json")))
+    if not files: return
+    weeks = [json.load(open(f)) for f in files]
+    def nice(w):
+        m = datetime.date.fromisoformat(w["monday"]); e = m + datetime.timedelta(days=6)
+        return f'{m.strftime("%-d %B")} to {e.strftime("%-d %B %Y")}'
+    def sec(title, inner, ans, tag=""):
+        return f'<section class="puzzle"><h2>{title}{tag}</h2>{inner}<details class="solution"><summary>Show answer</summary>{ans}</details></section>'
+    def body(w):
+        o = f'<p class="date">Week of {nice(w)}</p>'
+        o += sec("1. Sudoku", sudoku_html(w["sudoku_medium"], pid="wm"), sudoku_sol_html(w["sudoku_medium"]), ' <span class="lvl">medium</span>')
+        o += sec("2. Sudoku", sudoku_html(w["sudoku_hard"], pid="wh"), sudoku_sol_html(w["sudoku_hard"]) + techline(w["sudoku_hard"]), ' <span class="lvl">hard</span>')
+        o += logic_html(w["logic"], "3. Logic puzzle")
+        o += sec(f'4. Word search: {E(w["wordsearch"]["theme"])}', ws_html(w["wordsearch"]), ws_html(w["wordsearch"], True))
+        o += sec("5. Futoshiki", '<p class="small">Fill each row and column with 1 to 5. The signs show which neighbour is larger.</p>' + fut_html(w["futoshiki"]), fut_html(w["futoshiki"], True), ' <span class="lvl">5x5</span>')
+        o += sec("6. Skyscrapers", '<p class="small">Fill each row and column with heights 1 to 5. Edge numbers say how many buildings you can see from that side.</p>' + sky_html(w["skyscrapers"]), sky_html(w["skyscrapers"], True), ' <span class="lvl">5x5</span>')
+        o += sec("7. Nonogram", '<p class="small">Shade squares so each row and column matches its numbers, in order. This one makes an abstract pattern rather than a picture.</p>' + nono_html(w["nonogram"]), nono_html(w["nonogram"], True), ' <span class="lvl">10x10</span>')
+        o += sec("8. Maze", maze_svg(w["maze"]), maze_svg(w["maze"], True, 14))
+        return o
+    cur = weeks[-1]
+    arch = "".join(f'<li><a href="{BASE}/weekly/{w["week"]}/">Week of {nice(w)}</a></li>' for w in reversed(weeks[:-1]))
+    intro = (f"<p>One printable puzzle pack a week, with eight different kinds of puzzle so there is something for everyone at the table: two sudokus (medium and hard), "
+             f"a logic grid, a word search, a futoshiki, a skyscraper puzzle, a nonogram and a maze. All are new, made for this pack, and come with answers.</p>"
+             f'<p class="noprint">Press <strong>Print puzzles</strong> to print the whole pack, one puzzle per page (8 pages), or <strong>Print with answers</strong> to add the answers. '
+             f'A new pack appears every Monday. Want something every day? See the <a href="{BASE}/daily/">daily puzzles</a>.</p>')
+    page("/weekly/", "Weekly Printable Puzzle Pack: 8 Free Puzzles with Answers", "A free printable puzzle pack every week: sudoku, logic grid, word search, futoshiki, skyscrapers, nonogram and maze, one per page, with answers.",
+         intro + body(cur) + (f'<h2 class="noprint">Previous packs</h2><ul class="noprint">{arch}</ul>' if arch else "") + promo("sudoku") + sampler(), h1="This Week's Puzzle Pack")
+    for w in weeks[:-1]:
+        page(f'/weekly/{w["week"]}/', f'Puzzle Pack: Week of {nice(w)}', f'Printable puzzle pack for the week of {nice(w)}: eight puzzles with answers.',
+             body(w) + f'<p class="noprint"><a href="{BASE}/weekly/">This week\'s pack</a></p>', crumbs=[("Weekly pack", "/weekly/")], noindex=True)
+
 def build_daily():
     files = sorted(glob.glob(os.path.join(ROOT, "data", "daily", "*.json")))
     if not files: return None
@@ -916,7 +948,8 @@ def build_daily():
     recent = list(reversed(days[-31:-1]))
     arch = "".join(f'<li><a href="{BASE}/daily/{d["date"]}/">{datetime.date.fromisoformat(d["date"]).strftime("%A %-d %B %Y")}</a></li>' for d in recent)
     intro = ("<p>Fresh puzzles every day: three daily sudoku puzzles (easy, medium and hard), a themed word search, a maze and a logic puzzle. "
-             "New puzzles appear each morning (European time). Print them, or solve the sudoku right on screen.</p>")
+             "New puzzles appear each morning (European time). Print them, or solve the sudoku right on screen.</p>"
+             f'<p class="noprint">Prefer one bigger batch? Print the <a href="{BASE}/weekly/">weekly puzzle pack</a>: eight different puzzles, new every Monday.</p>')
     page("/daily/", "Daily Sudoku, Word Search and Logic Puzzle (Free, Printable)", "Free daily sudoku in three levels, plus a daily word search, maze and logic grid puzzle. New every morning, printable, with answers.",
          intro + daybody(today) + (f'<h2 class="noprint">Previous days</h2><ul class="noprint">{arch}</ul>' if arch else "") + promo("sudoku"), h1="Today's Daily Puzzles")
     for i, d in enumerate(days[:-1]):
@@ -965,7 +998,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
     build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
