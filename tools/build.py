@@ -868,7 +868,7 @@ def build_ws(lib):
          C.WS_HUB + f'<div class="cards noprint"><a class="card" href="{BASE}/word-search/large-print/"><strong>Large print word search</strong><span>8 extra-big puzzles</span></a>{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
     for t, (easy, hard) in lib["wordsearch"].items():
         nice = t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's").replace("Mothers", "Mother's")
-        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day','Mothers Day') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
+        intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day','Mothers Day','Books of the Bible','American States') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
         secs = (f'<section class="puzzle"><h2>{E(nice)} word search (gentle)</h2>{ws_html(easy)}<details class="solution"><summary>Show answer</summary>{ws_html(easy, True)}</details></section>'
                 f'<section class="puzzle"><h2>{E(nice)} word search (challenging)</h2>{ws_html(hard)}<details class="solution"><summary>Show answer</summary>{ws_html(hard, True)}</details></section>')
         rel = [x for x in lib["wordsearch"] if x != t]

@@ -62,7 +62,7 @@ def make_numlogic(kind, n, rng):
 
 WS_PAGES = ["Christmas", "Winter Weather", "New Year", "Valentines Day", "Easter", "Spring", "Summer", "Autumn",
             "Halloween", "Thanksgiving", "Garden Birds", "In the Garden", "Baking Day", "By the Sea", "Ocean Life",
-            "Woodland Animals", "Space", "Camping", "Tea Time", "Board Games", "On the Farm", "Pets"]  # "Mothers Day" was added separately (22 Dec, own rng); see WORKLOG
+            "Woodland Animals", "Space", "Camping", "Tea Time", "Board Games", "On the Farm", "Pets"]  # "Mothers Day" (22 Dec) and 10 more themes (23 Dec) were added separately with their own rng; see WORKLOG
 
 if __name__ == "__main__":
     rng = random.Random(20261213)
