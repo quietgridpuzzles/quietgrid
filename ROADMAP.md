@@ -32,6 +32,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Each new type -> also a KDP book + Payhip pack (hand to the book sessions)
 
 ## Site quality
+- [x] /kids/ hub by age + Kids in nav + home tiles refreshed (24 Dec)
 - [x] Play online: word search drag/click-select with found tracking; futoshiki + skyscrapers inputs with Check (progress saving still TODO)
 - [x] Pin/OG images: tools/pins.js renders assets/pins/*.png from built pages (manifest tools/pins_manifest.json); og:image on those pages; list for Pinterest work in /mnt/project-files/website/pins.md. Re-run after adding sections.
 - [ ] Amazon links: switch search link to real product links once ASINs known

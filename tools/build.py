@@ -38,7 +38,7 @@ def write(path, text):
     open(full, "w").write(text)
 
 NAV = [("Sudoku", "/sudoku/"), ("Logic Puzzles", "/logic-puzzles/"), ("Word Search", "/word-search/"),
-       ("Mazes", "/mazes/"), ("Nonograms", "/nonograms/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Guides", "/guides/"), ("Books", "/books/")]
+       ("Kids", "/kids/"), ("Mazes", "/mazes/"), ("Nonograms", "/nonograms/"), ("Number Puzzles", "/futoshiki/"), ("Daily", "/daily/"), ("Guides", "/guides/"), ("Books", "/books/")]
 PAGES = []  # (path, priority) for sitemap
 
 def og_image(path):
@@ -1073,11 +1073,35 @@ def build_books():
     body += sampler() + f'<p>Run a newspaper, newsletter or community magazine? <a href="{PAY["column"]}">Download a free sample of our weekly puzzle column</a>.</p>'
     page("/books/", "Puzzle Books and Printable Puzzle Packs", "Puzzle books and printable PDF packs from Quiet Grid Puzzles: logic grids, large print sudoku, word search, mazes for kids and number logic.", body, printable=False)
 
+def build_kids_hub():
+    def card(t, u, d): return f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>'
+    body = f"""<p>Every puzzle on this site is free to print, comes with its answer and was checked by computer, and many of them were made with children in mind. This page gathers the ones that suit young solvers, sorted by age. Ages are only a guide: a keen six-year-old may race ahead, and there is no shame in an easier puzzle on a tired day.</p>
+<h2 id="5-7">Ages 5 to 7: first puzzles</h2>
+<p>Short tasks with a clear goal. Read the instructions together, then let them take the pencil.</p>
+<div class="cards">{card("Easy mazes", "/mazes/easy/", "Big, bold mazes with an answer path")}{card("4x4 sudoku", "/sudoku/kids/#four", "Numbers 1 to 4 on a tiny grid")}{card("Easy word ladders", "/word-ladders/#easy", "Three-letter words with a clue on every rung")}{card("Large print word search", "/word-search/large-print/", "Big letters, words only across or down")}</div>
+<h2 id="7-10">Ages 7 to 10: puzzles that make you think</h2>
+<p>Children this age enjoy the feeling of working something out. These puzzles reward careful reading and checking.</p>
+<div class="cards">{card("Crosswords for kids", "/crosswords/kids/", "Six themed crosswords with simple clues")}{card("Logic puzzles for kids", "/logic-puzzles/kids/", "Three children, two things to match")}{card("6x6 sudoku", "/sudoku/kids/#six", "The step between 4x4 and full sudoku")}{card("Medium mazes", "/mazes/medium/", "Longer paths and more dead ends")}{card("Picture nonograms", "/nonograms/easy/", "Shade the squares to reveal a picture")}{card("Themed word searches", "/word-search/", "Dinosaurs, pets, space, fairy tales and more")}</div>
+<h2 id="10-plus">Ages 10 and up: ready for the real thing</h2>
+<p>Most children of ten or eleven can tackle the same puzzles adults do, starting at the easy level.</p>
+<div class="cards">{card("Easy sudoku", "/sudoku/easy/", "Full 9x9 puzzles that need no guessing")}{card("Easy logic grids", "/logic-puzzles/easy/", "Four people, three categories")}{card("Futoshiki", "/futoshiki/", "Number logic with greater-than signs")}{card("Proverb cryptograms", "/cryptograms/easy/", "Crack a code to read a saying")}{card("Hard mazes", "/mazes/hard/", "Big mazes for patient explorers")}{card("Mystery whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name")}</div>
+<h2>Seasonal packs</h2>
+<p>Word scrambles, logic puzzles and word searches for <a href="{BASE}/holidays/valentines-puzzles/">Valentine's Day</a>, <a href="{BASE}/holidays/mothers-day-puzzles/">Mother's Day</a>, <a href="{BASE}/holidays/st-patricks-puzzles/">St Patrick's Day</a>, <a href="{BASE}/holidays/easter-puzzles/">Easter</a> and more, on our <a href="{BASE}/holidays/">holiday puzzles</a> page.</p>
+<h2>For teachers and parents</h2>
+<ul>
+<li><strong>Print one puzzle per page.</strong> Every puzzle page has a Print button that puts each puzzle on its own sheet, with answers on separate pages if you want them.</li>
+<li><strong>Solve on screen.</strong> The sudoku, logic, crossword, futoshiki and word search puzzles can be filled in right in the browser, with a Check button.</li>
+<li><strong>Running a class?</strong> Our <a href="{BASE}/guides/puzzles-for-the-classroom/">puzzles for the classroom</a> guide has an early-finisher box, a logic lesson plan and puzzles matched to skills.</li>
+</ul>""" + promo("maze")
+    page("/kids/", "Printable Puzzles for Kids: Free Sudoku, Logic, Crosswords and Mazes by Age",
+         "Free printable puzzles for kids sorted by age: mazes, 4x4 and 6x6 sudoku, easy crosswords, word ladders, logic puzzles and word searches, all with answers.",
+         body, printable=False, h1="Printable Puzzles for Kids")
+
 def build_home(lib, today):
     tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
-             ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", "22 themes, two levels each"),
+             ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", f'{len(lib["wordsearch"])} themes, plus large print'),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
-             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Christmas, New Year and Valentine packs"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote"), ("Kakuro", "/kakuro/", "Number crosswords with sums")]
+             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Valentine's, Mother's Day, Easter and more"), ("Weekly Puzzle Pack", "/weekly/", "Eight mixed puzzles, new every Monday"), ("Puzzles for Kids", "/kids/", "Sudoku, logic, crosswords and mazes by age"), ("Word Ladders", "/word-ladders/", "Change one letter at a time"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote"), ("Kakuro", "/kakuro/", "Number crosswords with sums")]
     cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
     teaser = ""
     if today:
@@ -1097,7 +1121,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
     build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_ladders(); build_crosswords(); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_kids_hub(); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

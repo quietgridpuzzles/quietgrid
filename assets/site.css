@@ -219,3 +219,4 @@ table.xw.small td{width:1.6em;height:1.6em;font-size:.9rem}
 .xwclues{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
 .xwclues h3{margin:.4em 0}.xwclues ol{margin:0;padding-left:1.8em}
 @media print{table.xw td{width:12mm;height:12mm} table.xw input{color:#000}}
+nav.main a{white-space:nowrap}
