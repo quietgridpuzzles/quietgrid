@@ -28,7 +28,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Nonograms / picross: line solver (gen/nonogram.py, verified vs brute force), 10 hand-drawn 10x10 pictures (gen/nonogram_art.py), random 15x15/20x20, /nonograms/ with how-to. TODO: more pictures, 15x15 picture set, nonogram book
 - [x] Cryptograms: gen/cryptogram.py (12 proverbs easy, 10 PD quotes hard), /cryptograms/ with type-to-fill + check, how-to tips
 - [x] Kakuro: gen/kakuro.py (repair loop for uniqueness + logic-only check; tools/make_kakuro.py size bf n seed out). 8 easy 6x6, 5 hard 7x7. 8x8 too slow (0 in 15 min). TODO: more hard puzzles in background runs
-- [ ] Word ladders / kids crosswords
+- [x] Word ladders (24 Dec, /word-ladders/, data/ladders.json from wordfreq-weighted search, hand clues). [ ] kids crosswords
 - [ ] Each new type -> also a KDP book + Payhip pack (hand to the book sessions)
 
 ## Site quality

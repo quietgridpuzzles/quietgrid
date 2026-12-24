@@ -203,3 +203,9 @@ table.mini input{width:100%;height:100%;border:0;text-align:center;font:700 2rem
 table.mini input.bad{color:#c0392b}
 table.mini.small{font-size:1.1rem} table.mini.small td{width:1.9em;height:1.9em}
 @media print{table.mini{font-size:30pt} table.mini td{width:22mm;height:22mm} table.mini.m6 td{width:18mm;height:18mm} table.mini.small{font-size:14pt} table.mini.small td{width:9mm;height:9mm} table.mini input{color:#000}}
+table.ladder{border-collapse:separate;border-spacing:4px;margin:12px auto;font:700 1.5rem system-ui,sans-serif}
+table.ladder td{width:1.8em;height:1.8em;border:2px solid var(--ink);text-align:center;border-radius:4px}
+table.ladder td.g{background:#e8f0ef}
+table.ladder td.lc{border:0;width:auto;font:400 1rem Georgia,serif;text-align:left;padding-left:12px;color:#44535c}
+table.ladder.small{font-size:1rem}
+@media print{table.ladder{font-size:20pt} table.ladder td{width:13mm;height:13mm} table.ladder td.lc{font-size:12pt}}

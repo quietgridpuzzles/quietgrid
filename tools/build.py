@@ -882,10 +882,53 @@ def build_ws_large():
          "Free large print word search printables: extra-big letters on a 12x12 grid, words only across or down, eight themes for seniors, answers included.",
          body, crumbs=[("Word Search", "/word-search/")], h1="Large Print Word Search Printables")
 
+def ladder_html(p, solved=False):
+    path = p["path"]; clues = p.get("clues"); rows = []
+    for i, w in enumerate(path):
+        end = i in (0, len(path) - 1)
+        cells = "".join(f'<td class="{"g" if end else ("s" if solved else "")}">{ch.upper() if end or solved else ""}</td>' for ch in w)
+        clue = f'<td class="lc">{E(clues[i-1])}</td>' if clues and not end else ('<td class="lc"></td>' if clues else "")
+        rows.append(f"<tr>{cells}{clue}</tr>")
+    return f'<table class="ladder{" small" if solved else ""}">' + "".join(rows) + "</table>"
+
+def build_ladders():
+    d = json.load(open(os.path.join(ROOT, "data", "ladders.json")))
+    def secs(lst, lv, start):
+        return "".join(f'<section class="puzzle"><h2>{E(p["path"][0].upper())} to {E(p["path"][-1].upper())} <span class="lvl">{lv}, {len(p["path"]) - 2} steps</span></h2>'
+                       f'{ladder_html(p)}<details class="solution"><summary>Show answer</summary>{ladder_html(p, True)}</details></section>' for p in lst)
+    body = f"""<p>A word ladder turns one word into another, one letter at a time. Lewis Carroll invented the game around Christmas 1877 and called it Doublets; his best-known example turns HEAD into TAIL (you will find our own route for that one below). The rules are simple:</p>
+<ul>
+<li>Change <strong>exactly one letter</strong> on each step. Keep the other letters where they are.</li>
+<li>Every step must be a <strong>real word</strong>.</li>
+<li>Fill every rung of the ladder to reach the bottom word.</li>
+</ul>
+<p>Example: COLD, CORD, CARD, WARD, WARM. Each word differs from the one before by a single letter.</p>
+<p class="noprint">Jump to: <a href="#easy">easy ladders with clues</a> · <a href="#medium">medium (4 letters)</a> · <a href="#hard">hard (5 letters)</a> · <a href="#tips">tips</a></p>
+<h2 id="easy">Easy word ladders with clues (ages 7+)</h2>
+<p>Three-letter words, and a clue beside each rung. A good first step into the game for children.</p>
+{secs(d["easy"], "easy", 1)}
+<h2 id="medium">Medium word ladders</h2>
+<p>Four-letter words with no clues. The number of empty rungs tells you how many steps you need. Our answers use common words; if you find another route of the same length with real words, it counts.</p>
+{secs(d["medium"], "medium", 1)}
+<h2 id="hard">Hard word ladders</h2>
+<p>Five-letter words, where fewer words are only one letter apart, so you have to plan ahead. The last one is a long climb.</p>
+{secs(d["hard"], "hard", 1)}
+<h2 id="tips">Tips for solving word ladders</h2>
+<ul>
+<li><strong>Compare the two ends.</strong> Letters that are already the same in both words can often stay put all the way down.</li>
+<li><strong>Work from both ends.</strong> Write possible words under the top word and above the bottom word, and look for where they meet.</li>
+<li><strong>Vowels are the hinges.</strong> Changing a vowel (CAT, CUT) usually opens more doors than changing a consonant.</li>
+<li><strong>Allow a detour.</strong> Sometimes you must change a letter that is already right and change it back later.</li>
+</ul>
+<p>More word puzzles: <a href="{BASE}/word-search/">word searches</a> · <a href="{BASE}/cryptograms/">cryptograms</a> · <a href="{BASE}/holidays/">holiday word scrambles</a></p>""" + sampler()
+    page("/word-ladders/", "Word Ladders Printable: Free Word Ladder Puzzles with Answers",
+         "Free printable word ladder puzzles with answers: easy 3-letter ladders with clues for kids, 4-letter and 5-letter ladders for adults, plus solving tips.",
+         body, h1="Printable Word Ladders")
+
 def build_ws(lib):
     cards = "".join(f'<a class="card" href="{BASE}/word-search/{slug(t)}/"><strong>{E(t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's").replace("Mothers", "Mother's"))}</strong><span>2 free puzzles</span></a>' for t in lib["wordsearch"])
     page("/word-search/", "Free Printable Word Search Puzzles with Answers", "Free printable word searches by theme: Christmas, winter, Halloween, animals, gardens and more. Large clear letters, two levels, answers included.",
-         C.WS_HUB + f'<div class="cards noprint"><a class="card" href="{BASE}/word-search/large-print/"><strong>Large print word search</strong><span>8 extra-big puzzles</span></a>{cards}</div>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
+         C.WS_HUB + f'<div class="cards noprint"><a class="card" href="{BASE}/word-search/large-print/"><strong>Large print word search</strong><span>8 extra-big puzzles</span></a>{cards}</div>' + f'<p class="noprint">Like word games? Try our <a href="{BASE}/word-ladders/">word ladders</a>: change one letter at a time.</p>' + promo("ws") + sampler(), h1="Free Printable Word Searches")
     for t, (easy, hard) in lib["wordsearch"].items():
         nice = t.replace("Valentines", "Valentine's").replace("Patricks", "Patrick's").replace("Mothers", "Mother's")
         intro = f"<p>{E(C.WS_THEMES[t])}</p><p>Below are two {E(nice.lower() if t not in ('Christmas','Easter','Halloween','Thanksgiving','New Year','Valentines Day','St Patricks Day','Mothers Day','Books of the Bible','American States') else nice)} word searches: the first has words running only forward, down and diagonally down, the second hides words in all eight directions. Answers are under each puzzle.</p>"
@@ -1017,7 +1060,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
-    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_mazes(lib); build_numlogic(lib)
+    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_ladders(); build_mazes(lib); build_numlogic(lib)
     today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)

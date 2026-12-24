@@ -1,0 +1,306 @@
+{
+"easy": [
+{
+"path": [
+"cat",
+"hat",
+"hot",
+"dot",
+"dog"
+],
+"clues": [
+"You wear it on your head",
+"Opposite of cold",
+"A tiny spot"
+]
+},
+{
+"path": [
+"big",
+"pig",
+"pie",
+"tie",
+"toe"
+],
+"clues": [
+"Farm animal that oinks",
+"Baked dish with a pastry crust",
+"Worn round a collar with a shirt"
+]
+},
+{
+"path": [
+"red",
+"bed",
+"bad",
+"bay",
+"boy",
+"box"
+],
+"clues": [
+"Where you sleep",
+"Not good",
+"Part of the sea that curves into the land",
+"A young lad"
+]
+},
+{
+"path": [
+"cup",
+"cop",
+"top",
+"ton",
+"ten",
+"tea"
+],
+"clues": [
+"A police officer",
+"The highest part",
+"A very heavy weight",
+"The number after nine"
+]
+},
+{
+"path": [
+"bed",
+"bad",
+"mad",
+"map",
+"nap"
+],
+"clues": [
+"Not good",
+"Very cross",
+"It helps you find the way"
+]
+},
+{
+"path": [
+"pig",
+"big",
+"bid",
+"mid",
+"mud"
+],
+"clues": [
+"Large",
+"An offer at an auction",
+"In the middle"
+]
+},
+{
+"path": [
+"sea",
+"set",
+"sit",
+"fit",
+"fin"
+],
+"clues": [
+"A group of things that belong together",
+"Take a seat",
+"Healthy and strong"
+]
+},
+{
+"path": [
+"car",
+"cat",
+"cut",
+"but",
+"bus"
+],
+"clues": [
+"A pet that purrs",
+"What scissors do",
+"However"
+]
+}
+],
+"medium": [
+{
+"path": [
+"cold",
+"cord",
+"card",
+"ward",
+"warm"
+]
+},
+{
+"path": [
+"head",
+"held",
+"hold",
+"told",
+"toll",
+"tall",
+"tail"
+]
+},
+{
+"path": [
+"rain",
+"raid",
+"said",
+"slid",
+"slip",
+"ship",
+"shop",
+"show",
+"snow"
+]
+},
+{
+"path": [
+"ship",
+"shop",
+"chop",
+"coop",
+"cook",
+"look",
+"lock",
+"dock"
+]
+},
+{
+"path": [
+"fish",
+"wish",
+"wise",
+"wine",
+"wind",
+"bind",
+"bird"
+]
+},
+{
+"path": [
+"dark",
+"dare",
+"care",
+"came",
+"camp",
+"lamp"
+]
+},
+{
+"path": [
+"wolf",
+"golf",
+"gold",
+"sold",
+"sole",
+"sale",
+"same",
+"lame",
+"lamb"
+]
+},
+{
+"path": [
+"boat",
+"coat",
+"cost",
+"post",
+"port"
+]
+}
+],
+"hard": [
+{
+"path": [
+"stone",
+"store",
+"swore",
+"sword"
+]
+},
+{
+"path": [
+"heart",
+"hears",
+"bears",
+"beats"
+]
+},
+{
+"path": [
+"sleep",
+"bleep",
+"bleed",
+"breed",
+"bread",
+"dread",
+"dream"
+]
+},
+{
+"path": [
+"flour",
+"floor",
+"flood",
+"blood",
+"brood",
+"broad",
+"bread"
+]
+},
+{
+"path": [
+"brain",
+"train",
+"trait",
+"tract",
+"track",
+"trick",
+"thick",
+"think"
+]
+},
+{
+"path": [
+"plant",
+"plans",
+"clans",
+"class",
+"glass",
+"grass",
+"gross",
+"grows"
+]
+},
+{
+"path": [
+"black",
+"slack",
+"shack",
+"shark",
+"share",
+"shale",
+"whale",
+"while",
+"white"
+]
+},
+{
+"path": [
+"paint",
+"saint",
+"stint",
+"sting",
+"sling",
+"slang",
+"slant",
+"plant",
+"plans",
+"clans",
+"class",
+"clash",
+"crash",
+"crush",
+"brush"
+]
+}
+]
+}
