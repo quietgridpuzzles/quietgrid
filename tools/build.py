@@ -891,6 +891,42 @@ def ladder_html(p, solved=False):
         rows.append(f"<tr>{cells}{clue}</tr>")
     return f'<table class="ladder{" small" if solved else ""}">' + "".join(rows) + "</table>"
 
+def xw_html(p, solved=False):
+    nums = {(e["r"], e["c"]): e["n"] for e in p["entries"]}; rows = []
+    for r in range(p["h"]):
+        tds = []
+        for c in range(p["w"]):
+            ch = p["grid"][r][c]
+            if not ch: tds.append('<td class="x"></td>'); continue
+            n = f'<span class="xn">{nums[(r, c)]}</span>' if (r, c) in nums else ""
+            inner = ch if solved else f'<input maxlength="1" data-a="{ch}" aria-label="row {r+1} column {c+1}">'
+            tds.append(f"<td>{n}{inner}</td>")
+        rows.append("<tr>" + "".join(tds) + "</tr>")
+    t = f'<table class="xw{" small" if solved else ""}">' + "".join(rows) + "</table>"
+    if solved: return t
+    def lst(d): return "".join(f'<li value="{e["n"]}">{E(e["clue"])} <span class="small">({len(e["word"])})</span></li>' for e in p["entries"] if e["dir"] == d)
+    return (t + f'<div class="xwclues"><div><h3>Across</h3><ol>{lst("A")}</ol></div><div><h3>Down</h3><ol>{lst("D")}</ol></div></div>'
+            '<p class="noprint actions"><button onclick="qgCheckXw(this)">Check</button> <span class="msg"></span></p>')
+
+def build_crosswords():
+    d = json.load(open(os.path.join(ROOT, "data", "crosswords.json")))
+    secs = "".join(f'<section class="puzzle"><h2>{E(p["theme"])} crossword <span class="lvl">{len(p["entries"])} words</span></h2>{xw_html(p)}'
+                   f'<details class="solution"><summary>Show answer</summary>{xw_html(p, True)}</details></section>' for p in d)
+    body = f"""<p>Six small crosswords for children of about six to ten, each on a theme they know: animals, food, the weather, school, the body and the seaside. The clues are short and friendly, and the number in brackets tells you how many letters the answer has. Every puzzle comes with its answer.</p>
+<p class="noprint">Print the page (each crossword goes on its own sheet), or type the letters straight into the squares and press Check.</p>
+<h2>How to do a crossword</h2>
+<ul>
+<li>Each clue has a number. Find the same number in the grid: that is where the answer starts.</li>
+<li><strong>Across</strong> answers go from left to right. <strong>Down</strong> answers go from top to bottom.</li>
+<li>Where two answers cross, they share a letter. If you are stuck on one clue, solve the one that crosses it first.</li>
+<li>Count the letters: the number in brackets after each clue must match the squares.</li>
+</ul>
+{secs}
+<p>More for children: <a href="{BASE}/word-ladders/#easy">word ladders with clues</a> · <a href="{BASE}/sudoku/kids/">sudoku for kids</a> · <a href="{BASE}/logic-puzzles/kids/">logic puzzles for kids</a> · <a href="{BASE}/word-search/">word searches</a></p>""" + promo("maze")
+    page("/crosswords/kids/", "Crosswords for Kids Printable: Free Easy Crossword Puzzles with Answers",
+         "Free printable crosswords for kids aged 6 to 10: six easy themed crosswords (animals, food, weather, school, body, seaside) with simple clues and answers.",
+         body, h1="Easy Crosswords for Kids")
+
 def build_ladders():
     d = json.load(open(os.path.join(ROOT, "data", "ladders.json")))
     def secs(lst, lv, start):
@@ -1060,7 +1096,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
-    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_ladders(); build_mazes(lib); build_numlogic(lib)
+    build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_ladders(); build_crosswords(); build_mazes(lib); build_numlogic(lib)
     today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)

@@ -59,3 +59,5 @@ document.querySelectorAll('.fut input, table.sky input, table.mini input').forEa
    if(out.length){out[0].c=found}put(k(i,'ws'),JSON.stringify(out))}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
  });
 })();
+function qgCheckXw(btn){var box=btn.closest('.puzzle'),bad=0,empty=0;box.querySelectorAll('table.xw input').forEach(function(i){if(i.closest('details'))return;i.classList.remove('bad');if(!i.value){empty++;return}if(i.value.toUpperCase()!==i.dataset.a){bad++;i.classList.add('bad')}});btn.parentNode.querySelector('.msg').textContent=bad?bad+' wrong (shown in red).':empty?'So far so good! '+empty+' to go.':'Solved! Well done.'}
+document.querySelectorAll('table.xw input').forEach(function(i){i.addEventListener('input',function(){i.value=i.value.replace(/[^a-zA-Z]/g,'').slice(-1).toUpperCase();i.classList.remove('bad')})});

@@ -209,3 +209,13 @@ table.ladder td.g{background:#e8f0ef}
 table.ladder td.lc{border:0;width:auto;font:400 1rem Georgia,serif;text-align:left;padding-left:12px;color:#44535c}
 table.ladder.small{font-size:1rem}
 @media print{table.ladder{font-size:20pt} table.ladder td{width:13mm;height:13mm} table.ladder td.lc{font-size:12pt}}
+table.xw{border-collapse:collapse;margin:12px auto}
+table.xw td{width:2.4em;height:2.4em;border:2px solid var(--ink);position:relative;padding:0;text-align:center;font:700 1.25rem system-ui,sans-serif}
+table.xw td.x{border:0}
+table.xw .xn{position:absolute;top:1px;left:3px;font-size:.62rem;font-weight:600;color:#44535c}
+table.xw input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:700 1.25rem system-ui,sans-serif;text-transform:uppercase;color:var(--teal2);padding:0}
+table.xw input.bad{color:#c0392b}
+table.xw.small td{width:1.6em;height:1.6em;font-size:.9rem}
+.xwclues{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.xwclues h3{margin:.4em 0}.xwclues ol{margin:0;padding-left:1.8em}
+@media print{table.xw td{width:12mm;height:12mm} table.xw input{color:#000}}

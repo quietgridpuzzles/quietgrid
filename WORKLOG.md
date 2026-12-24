@@ -26,3 +26,4 @@
 - 2026-12-23 afternoon: /weekly/ printable pack (sudoku x2, logic, ws, futoshiki, skyscrapers, nonogram, maze); Actions runs tools/weekly.py with the daily job.
 - 2026-12-23 evening: 8 hand-drawn 15x15 picture nonograms (umbrella + cat fixed by flips for line-solvability), new page + card on nonogram hub.
 - 2026-12-24 morning: /word-ladders/ (8 easy with clues, 8 medium, 8 hard; paths from a frequency-weighted search over common words, all checked one-letter steps), linked from WS hub + classroom guide.
+- 2026-12-24 midday: /crosswords/kids/ (6 themed crosswords, hand clues, on-screen check; gen/crossword.py places words with crossings, no side-touching).
