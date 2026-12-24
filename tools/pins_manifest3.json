@@ -1,0 +1,189 @@
+[
+{
+"path": "/sudoku/kids/",
+"slug": "kids-sudoku-v3",
+"headline": "Sudoku for Kids",
+"sub": "Easy 4x4 and 6x6 printables",
+"sel": "table.mini",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/sudoku/kids/",
+"slug": "kids-sudoku6-v3",
+"headline": "6x6 Sudoku for Kids",
+"sub": "The step up to real sudoku",
+"sel": "table.mini",
+"nth": 6,
+"theme": "navy"
+},
+{
+"path": "/logic-puzzles/kids/",
+"slug": "kids-logic-v3",
+"headline": "Logic Puzzles for Kids",
+"sub": "Easy grids for ages 7 and up",
+"sel": "table.lgrid",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/crosswords/kids/",
+"slug": "kids-xw-v3",
+"headline": "Crosswords for Kids",
+"sub": "Six easy themed crosswords",
+"sel": "table.xw",
+"nth": 0,
+"theme": "plum"
+},
+{
+"path": "/crosswords/kids/",
+"slug": "kids-xw2-v3",
+"headline": "Easy Crossword Puzzles",
+"sub": "Simple clues for young solvers",
+"sel": "table.xw",
+"nth": 3,
+"theme": "navy"
+},
+{
+"path": "/word-ladders/",
+"slug": "ladders-v3",
+"headline": "Word Ladders",
+"sub": "Change one letter at a time",
+"sel": "table.ladder",
+"nth": 8,
+"theme": "navy"
+},
+{
+"path": "/word-ladders/",
+"slug": "ladders-kids-v3",
+"headline": "Word Ladders for Kids",
+"sub": "Clues on every rung",
+"sel": "table.ladder",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/nonograms/pictures-15x15/",
+"slug": "nono15-v3",
+"headline": "15x15 Picture Nonograms",
+"sub": "Hand-drawn picross to print",
+"sel": "table.nono",
+"nth": 0,
+"theme": "navy"
+},
+{
+"path": "/word-search/large-print/",
+"slug": "ws-lp-v3",
+"headline": "Large Print Word Search",
+"sub": "Extra-big letters for seniors",
+"sel": "table.ws",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/holidays/mothers-day-puzzles/",
+"slug": "mothers-v3",
+"headline": "Mother's Day Puzzles",
+"sub": "Logic puzzle and word scramble",
+"sel": "table.lgrid",
+"nth": 1,
+"theme": "rose"
+},
+{
+"path": "/word-search/mothers-day/",
+"slug": "ws-mothers-v3",
+"headline": "Mother's Day Word Search",
+"sub": "Free printable with answers",
+"nth": 0,
+"theme": "rose"
+},
+{
+"path": "/weekly/",
+"slug": "weekly-v3",
+"headline": "Weekly Puzzle Pack",
+"sub": "8 mixed puzzles, new every Monday",
+"sel": "table.sudoku",
+"nth": 0,
+"theme": "plum"
+},
+{
+"path": "/word-search/dinosaurs/",
+"slug": "ws-dino-v3",
+"headline": "Dinosaur Word Search",
+"sub": "Printable puzzle for kids",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/word-search/books-of-the-bible/",
+"slug": "ws-bible-v3",
+"headline": "Books of the Bible Word Search",
+"sub": "For Sunday school and Bible study",
+"nth": 0,
+"theme": "navy"
+},
+{
+"path": "/word-search/fruit-bowl/",
+"slug": "ws-fruit-v3",
+"headline": "Fruit Word Search",
+"sub": "Printable puzzle with answers",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/word-search/vegetables/",
+"slug": "ws-veg-v3",
+"headline": "Vegetables Word Search",
+"sub": "Printable puzzle with answers",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/word-search/music/",
+"slug": "ws-music-v3",
+"headline": "Music Word Search",
+"sub": "Instruments and concert words",
+"nth": 0,
+"theme": "plum"
+},
+{
+"path": "/word-search/safari/",
+"slug": "ws-safari-v3",
+"headline": "Safari Animals Word Search",
+"sub": "Lions, zebras and giraffes",
+"nth": 0,
+"theme": "green"
+},
+{
+"path": "/word-search/sports/",
+"slug": "ws-sports-v3",
+"headline": "Sports Word Search",
+"sub": "Fourteen sports to find",
+"nth": 0,
+"theme": "navy"
+},
+{
+"path": "/word-search/american-states/",
+"slug": "ws-states-v3",
+"headline": "US States Word Search",
+"sub": "A geography puzzle to print",
+"nth": 0,
+"theme": "navy"
+},
+{
+"path": "/word-search/fairy-tales/",
+"slug": "ws-fairy-v3",
+"headline": "Fairy Tale Word Search",
+"sub": "Castles, dragons and wizards",
+"nth": 0,
+"theme": "plum"
+},
+{
+"path": "/word-search/birthday-party/",
+"slug": "ws-bday-v3",
+"headline": "Birthday Party Word Search",
+"sub": "A party activity to print",
+"nth": 0,
+"theme": "rose"
+}
+]
