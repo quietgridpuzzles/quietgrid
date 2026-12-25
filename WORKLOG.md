@@ -36,3 +36,4 @@
 - 2026-12-25 afternoon: summer holiday pack /holidays/summer-puzzles/ (road trip logic puzzle easy+medium, scramble) + /word-search/road-trip/; per-theme intro nouns (gen.py make_intro uses theme nouns/who/their). 97 pages.
 - 2026-12-25 evening: back to school pack /holidays/back-to-school-puzzles/ (first-day logic puzzle easy+medium, scramble) + /word-search/school-days/. 99 pages.
 - 2026-12-25: hosted /column/murder-puzzle-sample-letter.pdf (US Letter version, same checked clues).
+- 2026-12-25: US Letter sample replaced with the US case Blue Ribbon (re-solved from the picture: 1 solution, Gail).
