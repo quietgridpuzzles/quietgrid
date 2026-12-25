@@ -1654,5 +1654,221 @@
 "level": "medium"
 }
 ]
+},
+"summer": {
+"scramble": [
+{
+"clue": "SCSIUTAE",
+"answer": "SUITCASE"
+},
+{
+"clue": "ADPAROM",
+"answer": "ROADMAP"
+},
+{
+"clue": "CSKASN",
+"answer": "SNACKS"
+},
+{
+"clue": "NSSEASLSGU",
+"answer": "SUNGLASSES"
+},
+{
+"clue": "RAVCNAA",
+"answer": "CARAVAN"
+},
+{
+"clue": "UTENNL",
+"answer": "TUNNEL"
+},
+{
+"clue": "BDGEIR",
+"answer": "BRIDGE"
+},
+{
+"clue": "OMARWTOY",
+"answer": "MOTORWAY"
+},
+{
+"clue": "RTOCDASP",
+"answer": "POSTCARD"
+},
+{
+"clue": "IGNLGNSOA",
+"answer": "SINGALONG"
+},
+{
+"clue": "CSMAIETP",
+"answer": "CAMPSITE"
+},
+{
+"clue": "DESIESA",
+"answer": "SEASIDE"
+},
+{
+"clue": "NCICPI",
+"answer": "PICNIC"
+},
+{
+"clue": "TSANVA",
+"answer": "SATNAV"
+},
+{
+"clue": "IHALODY",
+"answer": "HOLIDAY"
+},
+{
+"clue": "SNATHU",
+"answer": "SUNHAT"
+}
+],
+"logic": [
+{
+"title": "The Summer Road Trip",
+"intro": "Four friends each set off on a summer road trip. Use the clues to match each friend to their driving time and snack.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Bruno",
+"Kira",
+"Leo",
+"Mila"
+]
+},
+{
+"label": "Hours",
+"items": [
+"2 h",
+"3 h",
+"4 h",
+"5 h"
+]
+},
+{
+"label": "Snack",
+"items": [
+"crisps",
+"flapjacks",
+"popcorn",
+"sandwiches"
+]
+}
+],
+"clues": [
+"Mila drove for longer than Kira.",
+"The friend who packed flapjacks drove 1 hour longer than Kira.",
+"Leo drove for 2 hours.",
+"The friend who packed flapjacks drove 1 hour longer than the friend who packed sandwiches.",
+"The friend who packed crisps drove 1 hour longer than the friend who packed popcorn.",
+"Kira drove for 4 hours."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+1,
+2,
+0,
+3
+],
+[
+0,
+3,
+2,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 4,
+"level": "easy"
+},
+{
+"title": "The Summer Road Trip",
+"intro": "Four friends each set off on a summer road trip. Use the clues to match each friend to their snack, car game and driving time.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Felix",
+"Hugo",
+"Mila",
+"Yusuf"
+]
+},
+{
+"label": "Snack",
+"items": [
+"flapjacks",
+"grapes",
+"popcorn",
+"pretzels"
+]
+},
+{
+"label": "Game",
+"items": [
+"car bingo",
+"spot the cow",
+"the alphabet game",
+"the number-plate game"
+]
+},
+{
+"label": "Hours",
+"items": [
+"2 h",
+"3 h",
+"4 h",
+"5 h"
+]
+}
+],
+"clues": [
+"The friend who played the alphabet game drove for longer than Yusuf.",
+"Felix drove 1 hour longer than Hugo.",
+"Felix drove 1 hour longer than the friend who played spot the cow.",
+"The friend who played car bingo drove 2 hours longer than the friend who packed flapjacks.",
+"The friend who packed popcorn drove for 5 hours.",
+"The friend who played the alphabet game drove 2 hours longer than the friend who packed grapes.",
+"The friend who played the alphabet game drove 3 hours longer than Hugo."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+1,
+0,
+2,
+3
+],
+[
+3,
+1,
+2,
+0
+],
+[
+1,
+0,
+3,
+2
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 4,
+"level": "medium"
+}
+]
 }
 }

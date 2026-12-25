@@ -93,6 +93,7 @@ WS_THEMES = {
  "American States": "Texas, Ohio, Alaska and Vermont: fourteen of the fifty US states hidden in the grid. A handy geography warm-up for students, and a fun one for road-trip planners.",
  "Fairy Tales": "Castles, dragons, wizards, goblins and a magic wand. A fairy tale word search for story time, book week and young readers who love once upon a time.",
  "Birthday Party": "Balloons, candles, presents, streamers and wishes. A birthday party word search for a party activity table, a goody bag or a birthday card surprise.",
+ "Road Trip": "Suitcases packed, snacks within reach and the satnav on. This road trip word search is made for the back seat: print a few copies before a long summer drive, or use it as a holiday activity at a campsite or caravan.",
  "Fathers Day": "Barbecues, fishing trips, terrible jokes and the annual pair of socks. This Father's Day word search is ready for 20 June 2027, the date in the US, UK, Canada, Ireland and the Netherlands: a puzzle for children to do with Dad or Grandad, or for Dad to do over his morning coffee.",
  "Mothers Day": "Flowers, breakfast in bed, hugs and a handmade card. This Mother's Day word search works for Mothering Sunday in March and Mother's Day in May: a gentle activity for children to do with Mum, Grandma or a class.",
  "Valentines Day": "Roses, chocolate, Cupid and lockets. This Valentine's Day word search makes a sweet classroom activity, a party table filler, or a little puzzle to slip into a card.",
@@ -246,6 +247,18 @@ HOLIDAYS = {
 <li><strong>Breakfast puzzle.</strong> Put the easy barbecue puzzle next to his coffee with a pencil. It takes about ten minutes, and the medium one about twenty.</li>
 <li><strong>For grandads.</strong> Print the <a href="{base}/word-search/fathers-day/">Father's Day word search</a>, or bring a few <a href="{base}/sudoku/large-print/">large print sudoku</a> on a visit.</li>
 <li><strong>In class.</strong> The scramble and word search make a calm activity in the week before Father's Day.</li>
+</ul>"""),
+ "summer": dict(
+   name="Summer Holiday", ws=["road-trip", "summer", "by-the-sea", "camping"],
+   title="Free Printable Summer Holiday Puzzles: Road Trip Logic Puzzle and Word Scramble",
+   desc="Free printable summer holiday puzzles with answers: a road trip logic puzzle in two levels, a summer word scramble and a road trip word search. Pack them for the car, the beach or the campsite.",
+   intro="""<p>Puzzles to pack for the summer holidays: a logic puzzle about four friends on a road trip, in an easy and a medium version, and a word scramble with sixteen holiday words from <em>suitcase</em> to <em>sunhat</em>. Print them before you leave. They need only a pencil, no screen and no signal, which makes them good company in the car, on a train, at the beach or on a rainy afternoon at the campsite.</p>""",
+   ideas="""<h2>Summer holiday puzzle ideas</h2>
+<ul>
+<li><strong>A back-seat pack.</strong> Staple the scramble, the easy logic puzzle and the <a href="{base}/word-search/road-trip/">road trip word search</a> together with a pencil for each child, and keep the answers in the front.</li>
+<li><strong>Grown-ups too.</strong> The medium logic puzzle is a good one for a passenger who is tired of the view. Add a few <a href="{base}/sudoku/medium/">medium sudoku</a> for the ferry.</li>
+<li><strong>Rainy day at the campsite.</strong> Print the <a href="{base}/word-search/camping/">camping word search</a> and a couple of <a href="{base}/mazes/easy/">easy mazes</a> before you go, in case the weather turns.</li>
+<li><strong>Last week of school.</strong> The scramble and the <a href="{base}/word-search/summer/">summer word search</a> make a calm end-of-term activity.</li>
 </ul>"""),
 }
 

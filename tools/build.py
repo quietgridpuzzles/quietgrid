@@ -390,7 +390,7 @@ def build_holidays(lib):
             body += logic_html(p, f"{nm} logic puzzle {i+1}")
         if key == "valentines": body += valentine_extras()
         body += H["ideas"].replace("{base}", BASE)
-        more = " · ".join(f'<a href="{BASE}/word-search/{w}/">{E(w.replace("-", " ").title())} word search</a>' for w in H["ws"])
+        more = " · ".join(f'<a href="{BASE}/word-search/{w}/">{E(w.replace("-", " ").title().replace(" The ", " the "))} word search</a>' for w in H["ws"])
         body += f'<p class="noprint">More {E(nm)} printables: {more} · <a href="{BASE}/holidays/">All holiday puzzles</a></p>' + promo("logic") + sampler()
         path = f"/holidays/{key}-puzzles/"
         page(path, H["title"], H["desc"], body, crumbs=[("Holiday Puzzles", "/holidays/")], h1=f"{nm} Puzzles Printable")
