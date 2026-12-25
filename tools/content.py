@@ -93,6 +93,7 @@ WS_THEMES = {
  "American States": "Texas, Ohio, Alaska and Vermont: fourteen of the fifty US states hidden in the grid. A handy geography warm-up for students, and a fun one for road-trip planners.",
  "Fairy Tales": "Castles, dragons, wizards, goblins and a magic wand. A fairy tale word search for story time, book week and young readers who love once upon a time.",
  "Birthday Party": "Balloons, candles, presents, streamers and wishes. A birthday party word search for a party activity table, a goody bag or a birthday card surprise.",
+ "School Days": "Pencils sharpened, a new satchel and a lunchbox ready by the door. This school word search suits the first week back in September, a classroom early-finisher box, or a quiet half hour at home the evening before term starts.",
  "Road Trip": "Suitcases packed, snacks within reach and the satnav on. This road trip word search is made for the back seat: print a few copies before a long summer drive, or use it as a holiday activity at a campsite or caravan.",
  "Fathers Day": "Barbecues, fishing trips, terrible jokes and the annual pair of socks. This Father's Day word search is ready for 20 June 2027, the date in the US, UK, Canada, Ireland and the Netherlands: a puzzle for children to do with Dad or Grandad, or for Dad to do over his morning coffee.",
  "Mothers Day": "Flowers, breakfast in bed, hugs and a handmade card. This Mother's Day word search works for Mothering Sunday in March and Mother's Day in May: a gentle activity for children to do with Mum, Grandma or a class.",
@@ -259,6 +260,18 @@ HOLIDAYS = {
 <li><strong>Grown-ups too.</strong> The medium logic puzzle is a good one for a passenger who is tired of the view. Add a few <a href="{base}/sudoku/medium/">medium sudoku</a> for the ferry.</li>
 <li><strong>Rainy day at the campsite.</strong> Print the <a href="{base}/word-search/camping/">camping word search</a> and a couple of <a href="{base}/mazes/easy/">easy mazes</a> before you go, in case the weather turns.</li>
 <li><strong>Last week of school.</strong> The scramble and the <a href="{base}/word-search/summer/">summer word search</a> make a calm end-of-term activity.</li>
+</ul>"""),
+ "back-to-school": dict(
+   name="Back to School", ws=["school-days", "autumn"],
+   title="Free Printable Back to School Puzzles: Logic Puzzle and Word Scramble",
+   desc="Free printable back to school puzzles with answers: a first-day logic puzzle in two levels, a school word scramble and a school word search. For the first week of term at home or in class.",
+   intro="""<p>Puzzles for the first week back: a logic puzzle about four children on their first day of the new school year, in an easy and a medium version, and a word scramble with sixteen school words from <em>teacher</em> to <em>lunchbox</em>. They make a calm start to a lesson, a good early-finisher sheet, or a way to get back into the habit of thinking before term begins.</p>""",
+   ideas="""<h2>Back to school puzzle ideas</h2>
+<ul>
+<li><strong>First lesson warm-up.</strong> Hand out the scramble while the register is taken. It needs no explanation and settles a new class quickly.</li>
+<li><strong>Logic in pairs.</strong> The easy logic puzzle works well for pairs from about age 8; the medium one suits older children. Our <a href="{base}/guides/how-to-solve-logic-grid-puzzles/">logic grid guide</a> shows how to use the grid.</li>
+<li><strong>Early finishers.</strong> Keep copies of the <a href="{base}/word-search/school-days/">school word search</a>, <a href="{base}/sudoku/kids/">sudoku for kids</a> and <a href="{base}/word-ladders/">word ladders</a> in a box at the front of the room.</li>
+<li><strong>At home.</strong> A puzzle the evening before term starts takes the mind off first-day nerves. More ideas by age are in our <a href="{base}/guides/puzzles-for-the-classroom/">classroom guide</a>.</li>
 </ul>"""),
 }
 

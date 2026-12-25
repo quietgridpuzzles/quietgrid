@@ -96,3 +96,14 @@ add("summer", title="The Summer Road Trip", who="friend", nouns={"Hours": "drivi
               "the friend who played {x}", "played {x}", "did not play {x}"),
           num("Hours", [2, 3, 4, 5, 6], "{v} h", "the friend who drove for {v} hours", "drove for {v} hours", "did not drive for {v} hours",
               "drove {d} longer than", "drove for longer than", "{d} hours")])
+add("back-to-school", title="The First Day Back", who="child",
+    intro="{N} children went back to school after the summer holidays. Work out the colour of each child's new backpack, what was in their lunchbox, their favourite lesson and how many new pencils they brought.",
+    cats=[cat("Backpack", ["red", "blue", "green", "yellow", "purple", "orange"],
+              "the child with the {x} backpack", "carried the {x} backpack", "did not carry the {x} backpack"),
+          cat("Lunch", ["cheese sandwich", "pasta salad", "wrap", "soup", "sushi", "jacket potato"],
+              "the child with the {x}", "brought a {x} for lunch", "did not bring a {x} for lunch"),
+          cat("Lesson", ["art", "maths", "music", "science", "reading", "PE"],
+              "the child who likes {x} best", "likes {x} best", "does not like {x} best"),
+          num("Pencils", [2, 3, 4, 5, 6], "{v}", "the child who brought {v} pencils", "brought {v} pencils", "did not bring {v} pencils",
+              "brought {d} than", "brought more pencils than", "{d} more pencils")],
+    nouns={"Backpack": "backpack colour", "Lunch": "lunch", "Lesson": "favourite lesson", "Pencils": "number of pencils"})

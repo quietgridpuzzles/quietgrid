@@ -1870,5 +1870,221 @@
 "level": "medium"
 }
 ]
+},
+"back-to-school": {
+"scramble": [
+{
+"clue": "ATRHEEC",
+"answer": "TEACHER"
+},
+{
+"clue": "SKED",
+"answer": "DESK"
+},
+{
+"clue": "LHCKA",
+"answer": "CHALK"
+},
+{
+"clue": "ACOALBKRDB",
+"answer": "BLACKBOARD"
+},
+{
+"clue": "CATHLSE",
+"answer": "SATCHEL"
+},
+{
+"clue": "SLOENS",
+"answer": "LESSON"
+},
+{
+"clue": "HRWOKEMO",
+"answer": "HOMEWORK"
+},
+{
+"clue": "GROUPLDYAN",
+"answer": "PLAYGROUND"
+},
+{
+"clue": "LSIEPNLG",
+"answer": "SPELLING"
+},
+{
+"clue": "RELRU",
+"answer": "RULER"
+},
+{
+"clue": "NPIECL",
+"answer": "PENCIL"
+},
+{
+"clue": "MXAE",
+"answer": "EXAM"
+},
+{
+"clue": "BSAYESML",
+"answer": "ASSEMBLY"
+},
+{
+"clue": "SCEERS",
+"answer": "RECESS"
+},
+{
+"clue": "AAPBCKKC",
+"answer": "BACKPACK"
+},
+{
+"clue": "HUCBNXOL",
+"answer": "LUNCHBOX"
+}
+],
+"logic": [
+{
+"title": "The First Day Back",
+"intro": "Four children went back to school after the summer holidays. Use the clues to match each child to their backpack colour and number of pencils.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Mila",
+"Quinn",
+"Tara",
+"Zoe"
+]
+},
+{
+"label": "Backpack",
+"items": [
+"blue",
+"orange",
+"purple",
+"red"
+]
+},
+{
+"label": "Pencils",
+"items": [
+"2",
+"3",
+"4",
+"5"
+]
+}
+],
+"clues": [
+"The child with the blue backpack brought 1 more pencil than Mila.",
+"The child with the red backpack brought 2 more pencils than the child with the orange backpack.",
+"The child with the red backpack brought more pencils than Zoe.",
+"Tara brought 2 pencils.",
+"The child who brought 2 pencils did not carry the purple backpack."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+0,
+1,
+2
+],
+[
+2,
+3,
+0,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 6,
+"level": "easy"
+},
+{
+"title": "The First Day Back",
+"intro": "Four children went back to school after the summer holidays. Use the clues to match each child to their favourite lesson, number of pencils and lunch.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Felix",
+"Mila",
+"Uma",
+"Wren"
+]
+},
+{
+"label": "Lesson",
+"items": [
+"PE",
+"art",
+"music",
+"science"
+]
+},
+{
+"label": "Pencils",
+"items": [
+"2",
+"3",
+"4",
+"5"
+]
+},
+{
+"label": "Lunch",
+"items": [
+"cheese sandwich",
+"jacket potato",
+"pasta salad",
+"wrap"
+]
+}
+],
+"clues": [
+"The child with the pasta salad brought 1 more pencil than Felix.",
+"The child with the wrap brought 1 more pencil than Wren.",
+"The child who brought 2 pencils did not bring a jacket potato for lunch.",
+"Of the child who likes art best and the child who likes PE best, one brought 5 pencils and the other brought 4 pencils.",
+"The child who likes PE best brought 3 more pencils than the child who likes music best.",
+"Of the child who brought 4 pencils and the child who brought 2 pencils, one is Wren and the other is Felix.",
+"Wren does not like music best.",
+"The child who brought 3 pencils is either Mila or the child who likes music best."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+3,
+0,
+1
+],
+[
+0,
+1,
+3,
+2
+],
+[
+0,
+2,
+3,
+1
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 5,
+"level": "medium"
+}
+]
 }
 }

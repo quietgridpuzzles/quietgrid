@@ -55,7 +55,8 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Progress saving (localStorage) for word search, kakuro, futoshiki, skyscrapers, cryptograms
 - [x] Father's Day pack (25 Dec): barbecue logic puzzle easy+medium, scramble, word search; pins for it go in a May batch
 - [x] Summer holiday / road-trip pack (25 Dec)
-- [ ] Back to school (by July), Halloween + Thanksgiving packs (by Sept)
+- [x] Back to school pack (25 Dec)
+- [ ] Halloween + Thanksgiving packs (by Sept)
 - [x] 10 more word search themes (23 Dec): dinosaurs, books of the Bible, fruit, vegetables, music, safari, sports, US states, fairy tales, birthday party
 - [x] Weekly puzzle pack /weekly/ (23 Dec): 8 mixed puzzles, new every Monday via Actions (tools/weekly.py), archive noindex
 - [ ] Search Console review once indexed: rewrite titles of pages with impressions but low CTR

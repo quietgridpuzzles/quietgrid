@@ -34,3 +34,4 @@
 - 2026-12-25: hosted /column/murder-puzzle-sample.pdf (AU/NZ column pitch sample; checker OK, no personal details).
 - 2026-12-25 morning: Father's Day pack (/holidays/fathers-day-puzzles/ + /word-search/fathers-day/), apostrophes fixed in all holiday theme names (Father's/Mother's/Valentine's/St Patrick's), 2 murder sudoku pins added to Pinterest CSV C (now 24 pins, 5-16 Feb).
 - 2026-12-25 afternoon: summer holiday pack /holidays/summer-puzzles/ (road trip logic puzzle easy+medium, scramble) + /word-search/road-trip/; per-theme intro nouns (gen.py make_intro uses theme nouns/who/their). 97 pages.
+- 2026-12-25 evening: back to school pack /holidays/back-to-school-puzzles/ (first-day logic puzzle easy+medium, scramble) + /word-search/school-days/. 99 pages.
