@@ -2086,5 +2086,221 @@
 "level": "medium"
 }
 ]
+},
+"halloween": {
+"scramble": [
+{
+"clue": "KPUNIPM",
+"answer": "PUMPKIN"
+},
+{
+"clue": "CTEOMSU",
+"answer": "COSTUME"
+},
+{
+"clue": "RLNNTEA",
+"answer": "LANTERN"
+},
+{
+"clue": "RIPSDE",
+"answer": "SPIDER"
+},
+{
+"clue": "ACYND",
+"answer": "CANDY"
+},
+{
+"clue": "LRDACOUN",
+"answer": "CAULDRON"
+},
+{
+"clue": "SMBORIOTKC",
+"answer": "BROOMSTICK"
+},
+{
+"clue": "WHITC",
+"answer": "WITCH"
+},
+{
+"clue": "HTGSO",
+"answer": "GHOST"
+},
+{
+"clue": "NOEKELST",
+"answer": "SKELETON"
+},
+{
+"clue": "BWCEOB",
+"answer": "COBWEB"
+},
+{
+"clue": "EATRT",
+"answer": "TREAT"
+},
+{
+"clue": "AHUNETD",
+"answer": "HAUNTED"
+},
+{
+"clue": "OMHLIONTG",
+"answer": "MOONLIGHT"
+},
+{
+"clue": "SETRONM",
+"answer": "MONSTER"
+},
+{
+"clue": "PVMARIE",
+"answer": "VAMPIRE"
+}
+],
+"logic": [
+{
+"title": "Trick or Treat on Maple Street",
+"intro": "Four children went trick-or-treating on Maple Street. Use the clues to match each child to their bucket colour and number of sweets.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Dev",
+"Hugo",
+"Mila",
+"Uma"
+]
+},
+{
+"label": "Bucket",
+"items": [
+"black",
+"orange",
+"purple",
+"white"
+]
+},
+{
+"label": "Sweets",
+"items": [
+"10",
+"12",
+"14",
+"16"
+]
+}
+],
+"clues": [
+"The child who collected 10 sweets carried the white bucket.",
+"Hugo did not collect 12 sweets.",
+"The child with the orange bucket collected 4 more sweets than Mila.",
+"Dev collected 16 sweets.",
+"Uma did not carry the black bucket.",
+"The child who collected 16 sweets did not carry the orange bucket."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+1,
+3,
+2
+],
+[
+3,
+2,
+0,
+1
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 6,
+"level": "easy"
+},
+{
+"title": "Trick or Treat on Maple Street",
+"intro": "Four children went trick-or-treating on Maple Street. Use the clues to match each child to their number of sweets, costume and bucket colour.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Nadia",
+"Tara",
+"Uma",
+"Zoe"
+]
+},
+{
+"label": "Sweets",
+"items": [
+"10",
+"12",
+"14",
+"16"
+]
+},
+{
+"label": "Costume",
+"items": [
+"pirate",
+"pumpkin",
+"skeleton",
+"witch"
+]
+},
+{
+"label": "Bucket",
+"items": [
+"green",
+"purple",
+"silver",
+"white"
+]
+}
+],
+"clues": [
+"The child dressed as a witch is either the child who collected 10 sweets or Nadia.",
+"The child with the silver bucket collected 2 more sweets than the child dressed as a witch.",
+"Uma collected 2 more sweets than the child dressed as a skeleton.",
+"Of Uma and Tara, one collected 12 sweets and the other collected 16 sweets.",
+"The child dressed as a skeleton did not carry the white bucket.",
+"Uma collected more sweets than Tara.",
+"The child dressed as a pumpkin carried the green bucket."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+1,
+3,
+0
+],
+[
+2,
+0,
+1,
+3
+],
+[
+1,
+2,
+0,
+3
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 6,
+"level": "medium"
+}
+]
 }
 }

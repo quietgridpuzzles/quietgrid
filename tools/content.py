@@ -273,6 +273,18 @@ HOLIDAYS = {
 <li><strong>Early finishers.</strong> Keep copies of the <a href="{base}/word-search/school-days/">school word search</a>, <a href="{base}/sudoku/kids/">sudoku for kids</a> and <a href="{base}/word-ladders/">word ladders</a> in a box at the front of the room.</li>
 <li><strong>At home.</strong> A puzzle the evening before term starts takes the mind off first-day nerves. More ideas by age are in our <a href="{base}/guides/puzzles-for-the-classroom/">classroom guide</a>.</li>
 </ul>"""),
+ "halloween": dict(
+   name="Halloween", ws=["halloween", "autumn"],
+   title="Free Printable Halloween Puzzles: Trick or Treat Logic Puzzle and Word Scramble",
+   desc="Free printable Halloween puzzles with answers: a trick-or-treat logic puzzle in two levels, a spooky word scramble and a Halloween word search. For parties, classrooms and the evening of 31 October.",
+   intro="""<p>Puzzles for Halloween that are more fun than frightening: a logic puzzle about four children trick-or-treating on Maple Street, in an easy and a medium version, and a word scramble with sixteen spooky words from <em>pumpkin</em> to <em>vampire</em>. Halloween 2027 falls on a Sunday, so there is a whole weekend to fill. The puzzles suit a class party, a quiet table at a Halloween get-together, or the wait for the doorbell.</p>""",
+   ideas="""<h2>Halloween puzzle ideas</h2>
+<ul>
+<li><strong>Party station.</strong> Put the scramble and the <a href="{base}/word-search/halloween/">Halloween word search</a> on a table with orange pencils. The first to finish picks a sweet from the bowl.</li>
+<li><strong>Who ate the most?</strong> The easy logic puzzle works for children from about age 8. Older children and adults can race each other on the medium one.</li>
+<li><strong>In class.</strong> Both puzzles are calm enough for the last lesson before a school disco. Add <a href="{base}/mazes/easy/">easy mazes</a> for younger pupils.</li>
+<li><strong>A bigger mystery.</strong> For a grown-up Halloween party, try our <a href="{base}/murder-mystery-sudoku/">murder mystery sudoku</a> cases or plan a full evening with the <a href="{base}/guides/mystery-puzzle-party/">mystery puzzle party guide</a>.</li>
+</ul>"""),
 }
 
 NONO_HUB = """

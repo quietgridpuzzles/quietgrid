@@ -15,8 +15,9 @@ EXTRA = {  # extra scramble words beyond the word-search lists
  "fathers-day": "GRILL PICNIC HERO SHED BICYCLE PRESENT",
  "summer": "HOLIDAY SUNHAT SANDCASTLE ICECREAM SUNSHINE ADVENTURE",
  "back-to-school": "BACKPACK LUNCHBOX UNIFORM CLASSMATE CRAYONS SCISSORS",
+ "halloween": "MONSTER VAMPIRE MUMMY GOBLIN SPOOKY POTION",
 }
-WS = {"christmas": "Christmas", "new-year": "New Year", "valentines": "Valentines Day", "st-patricks": "St Patricks Day", "easter": "Easter", "mothers-day": "Mothers Day", "fathers-day": "Fathers Day", "summer": "Road Trip", "back-to-school": "School Days"}
+WS = {"christmas": "Christmas", "new-year": "New Year", "valentines": "Valentines Day", "st-patricks": "St Patricks Day", "easter": "Easter", "mothers-day": "Mothers Day", "fathers-day": "Fathers Day", "summer": "Road Trip", "back-to-school": "School Days", "halloween": "Halloween"}
 
 if __name__ == "__main__":
     themes = ws.load_themes(os.path.join(ROOT, "gen", "ws_themes.txt"))

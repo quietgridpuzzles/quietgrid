@@ -37,3 +37,4 @@
 - 2026-12-25 evening: back to school pack /holidays/back-to-school-puzzles/ (first-day logic puzzle easy+medium, scramble) + /word-search/school-days/. 99 pages.
 - 2026-12-25: hosted /column/murder-puzzle-sample-letter.pdf (US Letter version, same checked clues).
 - 2026-12-25: US Letter sample replaced with the US case Blue Ribbon (re-solved from the picture: 1 solution, Gail).
+- 2026-12-25 night: Halloween pack /holidays/halloween-puzzles/ (trick-or-treat logic puzzle easy+medium, scramble). 100 pages.
