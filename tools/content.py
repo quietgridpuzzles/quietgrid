@@ -285,6 +285,18 @@ HOLIDAYS = {
 <li><strong>In class.</strong> Both puzzles are calm enough for the last lesson before a school disco. Add <a href="{base}/mazes/easy/">easy mazes</a> for younger pupils.</li>
 <li><strong>A bigger mystery.</strong> For a grown-up Halloween party, try our <a href="{base}/murder-mystery-sudoku/">murder mystery sudoku</a> cases or plan a full evening with the <a href="{base}/guides/mystery-puzzle-party/">mystery puzzle party guide</a>.</li>
 </ul>"""),
+ "thanksgiving": dict(
+   name="Thanksgiving", ws=["thanksgiving", "autumn"],
+   title="Free Printable Thanksgiving Puzzles: Logic Puzzle and Word Scramble with Answers",
+   desc="Free printable Thanksgiving puzzles with answers: a Thanksgiving dinner logic puzzle in two levels, a word scramble from turkey to gratitude, and a Thanksgiving word search. For the kids' table and family time.",
+   intro="""<p>Puzzles for the long Thanksgiving weekend: a logic puzzle about four relatives driving to Aunt Ruth's house with side dishes and pies, in an easy and a medium version, and a word scramble with sixteen Thanksgiving words from <em>turkey</em> to <em>gratitude</em>. Thanksgiving 2027 is on Thursday 25 November. Print a stack before the guests arrive and hand them out while the turkey rests.</p>""",
+   ideas="""<h2>Thanksgiving puzzle ideas</h2>
+<ul>
+<li><strong>The kids' table.</strong> Put the scramble and the <a href="{base}/word-search/thanksgiving/">Thanksgiving word search</a> at each place with a pencil. It keeps younger guests busy between courses.</li>
+<li><strong>Who brought the pie?</strong> The easy logic puzzle works for children from about age 8. Grandparents and teens can race each other on the medium one after dinner.</li>
+<li><strong>The quiet hour.</strong> While the football is on, older relatives often enjoy <a href="{base}/large-print-puzzles/">large print puzzles</a> or a <a href="{base}/sudoku/large-print/">large print sudoku</a>.</li>
+<li><strong>In class.</strong> Both puzzles are a calm activity for the last day before the break. Our <a href="{base}/guides/puzzles-for-the-classroom/">classroom guide</a> has more ideas by age.</li>
+</ul>"""),
 }
 
 NONO_HUB = """

@@ -40,3 +40,4 @@
 - 2026-12-25 night: Halloween pack /holidays/halloween-puzzles/ (trick-or-treat logic puzzle easy+medium, scramble). 100 pages.
 - 2026-12-26 night: murder sudoku set 2 (6 EN + 6 NL harder cases, checker ALL OK on 24 cases), how-to-solve guides EN + NL with hand-checked worked examples, PACK slot (tools/murder_page.py) for the paid English murder pack. 104 pages.
 - 2026-12-26: /large-print-puzzles/ hub (cards + 6 new large print logic puzzles), linked from seniors guide and LP pages; intro lines now name categories plainly (gen/wording.py fix_intro); 105 pages
+- 2026-12-26: Thanksgiving pack (Thanksgiving Table logic easy+medium, scramble, ideas); 106 pages

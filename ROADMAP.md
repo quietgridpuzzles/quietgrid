@@ -11,7 +11,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Valentine's Day pack (21 Dec): heart mazes, Cupid's arrow 15x15 nonogram, 6 love-quote cryptograms added to /holidays/valentines-puzzles/
 - [x] St Patrick's Day pack + word search page
 - [x] Easter pack (scramble + egg-hunt logic)
-- [ ] (Mother's + Father's Day done) summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
+- [ ] (Mother's + Father's Day done) (summer, back to school, Halloween, Thanksgiving done 26 Dec) Christmas 2027
 
 ## Guides (/guides/, 1-3 per week, 1,000+ words, diagrams drawn by our own engine)
 - [x] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams

@@ -2302,5 +2302,218 @@
 "level": "medium"
 }
 ]
+},
+"thanksgiving": {
+"scramble": [
+{
+"clue": "YETKUR",
+"answer": "TURKEY"
+},
+{
+"clue": "GYRAV",
+"answer": "GRAVY"
+},
+{
+"clue": "IFFGNTSU",
+"answer": "STUFFING"
+},
+{
+"clue": "RYREARBCN",
+"answer": "CRANBERRY"
+},
+{
+"clue": "MNUPPKI",
+"answer": "PUMPKIN"
+},
+{
+"clue": "RAHSTEV",
+"answer": "HARVEST"
+},
+{
+"clue": "FYMAIL",
+"answer": "FAMILY"
+},
+{
+"clue": "KLNUHFAT",
+"answer": "THANKFUL"
+},
+{
+"clue": "FTASE",
+"answer": "FEAST"
+},
+{
+"clue": "TEPSOOTA",
+"answer": "POTATOES"
+},
+{
+"clue": "DEAARP",
+"answer": "PARADE"
+},
+{
+"clue": "OBRENRADC",
+"answer": "CORNBREAD"
+},
+{
+"clue": "ATREITDUG",
+"answer": "GRATITUDE"
+},
+{
+"clue": "UNTAMU",
+"answer": "AUTUMN"
+},
+{
+"clue": "INKNPA",
+"answer": "NAPKIN"
+},
+{
+"clue": "IIRLPMG",
+"answer": "PILGRIM"
+}
+],
+"logic": [
+{
+"title": "The Thanksgiving Table",
+"intro": "Four relatives drove to Aunt Ruth's house for Thanksgiving dinner. Use the clues to match each guest to their home state and driving distance.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Elena",
+"Felix",
+"Tara",
+"Wren"
+]
+},
+{
+"label": "State",
+"items": [
+"Georgia",
+"Iowa",
+"Ohio",
+"Oregon"
+]
+},
+{
+"label": "Miles",
+"items": [
+"20 mi",
+"40 mi",
+"60 mi",
+"80 mi"
+]
+}
+],
+"clues": [
+"The guest from Ohio drove 40 miles farther than Tara.",
+"Felix drove 20 miles.",
+"The guest from Ohio drove 20 miles farther than Wren.",
+"The guest from Oregon drove 40 miles farther than the guest from Georgia."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+0,
+1,
+3
+],
+[
+3,
+0,
+1,
+2
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 5,
+"level": "easy"
+},
+{
+"title": "The Thanksgiving Table",
+"intro": "Four relatives drove to Aunt Ruth's house for Thanksgiving dinner. Use the clues to match each guest to their driving distance, home state and pie.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Bruno",
+"Sam",
+"Victor",
+"Wren"
+]
+},
+{
+"label": "Miles",
+"items": [
+"20 mi",
+"40 mi",
+"60 mi",
+"80 mi"
+]
+},
+{
+"label": "State",
+"items": [
+"Iowa",
+"Maine",
+"Oregon",
+"Texas"
+]
+},
+{
+"label": "Pie",
+"items": [
+"cherry",
+"pecan",
+"pumpkin",
+"sweet potato"
+]
+}
+],
+"clues": [
+"Bruno baked the sweet potato pie.",
+"The guest who baked the pumpkin pie drove farther than Victor.",
+"The guest from Maine baked the cherry pie.",
+"The guest who baked the pecan pie drove 40 miles farther than the guest from Iowa.",
+"Of Wren and Bruno, one drove from Iowa and the other drove from Texas.",
+"Of the guest who baked the pumpkin pie and the guest who baked the cherry pie, one is Wren and the other is Sam."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+0,
+1,
+2
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 6,
+"level": "medium"
+}
+]
 }
 }
