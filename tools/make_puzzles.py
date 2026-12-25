@@ -44,7 +44,8 @@ def make_mystery(level, theme, seed):
     q = p["sol"][c][culprit]; item = p["cats"][c]["items"][q]
     x = str(tc["values"][q]) if tc["numeric"] and not item[0].isalpha() else item
     txt = theme["crime"].replace("{fact}", tc["fact"].replace("{x}", x))
-    p["evidence"] = re.sub(r"\b([Aa]) ([aeiouAEIOU])", r"\1n \2", txt)
+    from wording import post
+    p["evidence"] = post(re.sub(r"\ba ([aeiouAEIOU])", r"an \1", txt))
     p["culprit"] = p["cats"][0]["items"][culprit]
     p["intro"] = theme["intro"].replace("{N}", NUMW[n])
     return p

@@ -2,6 +2,7 @@ import itertools, random, json, sys, re
 import numpy as np
 import logic
 from themes import THEMES
+from wording import post
 
 PERMS = {n: np.array(list(itertools.permutations(range(n))), dtype=np.int8) for n in (3, 4, 5)}
 
@@ -75,7 +76,9 @@ class Puzzle:
     def negf(self, r): return self.cats[r[0]]["neg"].replace("{x}", self.x(r))
 
     def text(self, cl):
-        return re.sub(r"\b([Aa]) ([aeiouAEIOU])", r"\1n \2", self._text(cl))
+        t = re.sub(r"\ba ([aeiouAEIOU])", r"an \1", self._text(cl))
+        t = re.sub(r"^A ([aeiouAEIOU])", r"An \1", t)   # only a sentence-initial capital A is an article
+        return post(t)
 
     def _text(self, cl):
         t = cl["t"]
