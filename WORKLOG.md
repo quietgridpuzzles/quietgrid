@@ -42,3 +42,4 @@
 - 2026-12-26: /large-print-puzzles/ hub (cards + 6 new large print logic puzzles), linked from seniors guide and LP pages; intro lines now name categories plainly (gen/wording.py fix_intro); 105 pages
 - 2026-12-26: Thanksgiving pack (Thanksgiving Table logic easy+medium, scramble, ideas); 106 pages
 - 2026-12-26: /logic-puzzles/ retitled 'Printable Logic Puzzles for Adults' (book-buyer search) instead of a duplicate page
+- 2026-12-26: Pinterest CSV D (6 pins 17-19 Feb, tools/pins_manifest4.json, make_csv4.py)

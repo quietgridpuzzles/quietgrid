@@ -1,0 +1,8 @@
+[
+{"path": "/large-print-puzzles/", "slug": "lp-hub-v4", "headline": "Large Print Puzzles", "sub": "Big type for seniors, with answers", "sel": "table.lgrid", "nth": 0, "theme": "navy"},
+{"path": "/murder-mystery-sudoku/harder/", "slug": "murder-harder-v4", "headline": "Harder Murder Puzzles", "sub": "Seven suspects, one killer", "sel": "svg.mplan", "nth": 0, "theme": "plum"},
+{"path": "/logic-puzzles/", "slug": "logic-adults-v4", "headline": "Logic Puzzles for Adults", "sub": "Free printable logic grids", "sel": "table.lgrid", "nth": 0, "theme": "green"},
+{"path": "/large-print-puzzles/", "slug": "lp-hub2-v4", "headline": "Easy Logic Puzzles in Large Print", "sub": "Printable activities for seniors", "sel": "table.lgrid", "nth": 3, "theme": "plum"},
+{"path": "/guides/how-to-solve-murder-mystery-sudoku/", "slug": "murder-guide-v4", "headline": "How to Solve Murder Mystery Sudoku", "sub": "Step-by-step worked case", "sel": "svg.mplan", "nth": 0, "theme": "navy"},
+{"path": "/murder-mystery-sudoku/harder/", "slug": "murder-harder2-v4", "headline": "Printable Whodunit Puzzles", "sub": "Find who was alone with the victim", "sel": "svg.mplan", "nth": 2, "theme": "green"}
+]
