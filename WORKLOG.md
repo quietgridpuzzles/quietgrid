@@ -31,3 +31,4 @@
 - 2026-12-24 evening: Pinterest batch 3, 22 new pin images (kids, ladders, crosswords, 15x15 nonograms, LP + new WS themes, Mother's Day, weekly); CSV C 5-15 Feb (upload on/after ~6 Jan).
 - 2026-12-25 night: clue wording fixes (car car, plot An, the potatoes grower, noodles seller, placed lower than, etc.) in gen/wording.py, applied to every generated clue and to all stored puzzles (library + 7 daily files); a/an rule no longer touches capital letters mid-sentence.
 - 2026-12-25 night: /murder-mystery-sudoku/ (6 cases) and /nl/moordpuzzels/ (6 Dutch cases), new cases separate from the Dutch book; generator tools/make_murder.py (one solution, no guessing, no rooms with two stoves/tills), tools/check_murder.py re-solves the printed clues from the HTML; hidden book slot; home tile replaces Skyscrapers; page() takes lang + hreflang.
+- 2026-12-25: hosted /column/murder-puzzle-sample.pdf (AU/NZ column pitch sample; checker OK, no personal details).
