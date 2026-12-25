@@ -39,7 +39,7 @@ SUDOKU_LEVEL = {
  "large-print": ("Large Print Sudoku Printable: Free Easy Puzzles",
           "Free large print sudoku: one big 9x9 grid per page with extra-large bold numbers. Easy puzzles for seniors and anyone who wants to skip the squinting.",
           """<p>These large print sudoku puzzles fill a whole sheet of paper with one grid, using big bold digits and wide squares that leave plenty of room for notes. They are easy-level puzzles, which makes them a calm, enjoyable daily habit for seniors, for people with low vision, or for anyone who simply prefers a bigger page.</p>
-<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type. Running an activity session? See our <a href=\"{base}/guides/puzzles-for-seniors/\">guide to puzzles for seniors</a>, and try our <a href=\"{base}/word-search/large-print/\">large print word searches</a> too.</p>"""),
+<p>Print on Letter or A4 paper. Answers are on a separate page in the same large type. Running an activity session? See our <a href=\"{base}/guides/puzzles-for-seniors/\">guide to puzzles for seniors</a>, and try our <a href=\"{base}/word-search/large-print/\">large print word searches</a> too. All our large print puzzles, including easy logic puzzles, are on one page: <a href=\"{base}/large-print-puzzles/\">large print puzzles for seniors</a>.</p>"""),
 }
 
 LOGIC_HUB = """
@@ -372,6 +372,7 @@ KAKURO_LEVEL = {
 
 SENIORS = """
 <p>Printable puzzles are one of the easiest activities to run for older adults, whether you are an activity coordinator in a care home, a volunteer at a day centre, or a family member looking for something to share on a visit. They cost nothing, need only a pencil, and can be done alone or together. This guide covers which puzzles suit which people, how to make them easier to see and handle, and how to turn a stack of puzzle sheets into a group session people look forward to.</p>
+<p>Want everything in one place? Our <a href="{base}/large-print-puzzles/">large print puzzles page</a> collects large print sudoku, word searches, easy mazes and six large print logic puzzles.</p>
 <p>A note on honesty: you will read many claims online that puzzles "prevent dementia" or "keep the brain young". The research is mixed, and we do not make that claim. What we can say is simpler and well established by anyone who has run an activity session: puzzles are absorbing, they give a sense of achievement, and they are a natural way to start a conversation.</p>
 
 <h2 id="choosing">Choosing the right puzzle</h2>

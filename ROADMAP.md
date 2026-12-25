@@ -47,7 +47,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Large print word search page (22 Dec, /word-search/large-print/, 8 themes, across/down only) -> LP Word Search book
 - [x] Sudoku for kids 4x4/6x6 (22 Dec, /sudoku/kids/, gen/minisudoku.py, singles-only + unique) -> kids mazes pack
 - [x] Logic puzzles for kids (23 Dec, /logic-puzzles/kids/, 8 themes 3x3, tools/make_kids_logic.py)
-- [ ] Pages aimed at searches that lead to the books/packs (rest): large print sudoku for seniors, logic puzzles for adults (printable book page), word search large print, mystery logic
+- [ ] Pages aimed at searches that lead to the books/packs (rest): large print sudoku for seniors, logic puzzles for adults (printable book page), word search large print, mystery logic — 26 Dec: /large-print-puzzles/ hub done
 - [x] Mother's Day pack + word search (22 Dec)
 
 ## Next queue (added 18 Dec)

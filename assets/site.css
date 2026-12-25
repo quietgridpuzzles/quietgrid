@@ -241,3 +241,10 @@ ol.people .vnote{margin:.2em 0 0 1.1em;color:#7a1f2b}
 @media (max-width:760px){.mgrid{grid-template-columns:1fr}}
 @media print{.murder{break-before:page} .mgrid{grid-template-columns:1fr 1fr} svg.mplan{max-width:100%} ol.people{font-size:11pt}}
 svg.mplan{max-width:470px} .mplanwrap{max-width:420px;margin:12px 0 18px}
+/* large print logic puzzles */
+.lp .clues{font-size:1.35rem;line-height:1.6}
+.lp .intro{font-size:1.2rem}
+.lp table.lgrid{font-size:1.15rem}
+.lp table.lgrid td{min-width:2.1em;height:2.1em}
+@media print{.lp .clues{font-size:16pt} .lp table.lgrid{font-size:13pt} .lp table.lgrid td{min-width:9mm;height:9mm}}
+.lp table.lgrid th.v{height:auto;min-height:92px} .lp table.lgrid th.cat{font-size:14px}

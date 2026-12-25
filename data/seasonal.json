@@ -69,7 +69,7 @@
 "logic": [
 {
 "title": "The Cookie Swap",
-"intro": "Four neighbours met for the annual Christmas cookie swap. Use the clues to match each person to their cookies and tin.",
+"intro": "Four neighbours met for the annual Christmas cookie swap. Use the clues to match each person to their number of cookies and tin.",
 "cats": [
 {
 "label": "Name",
@@ -134,7 +134,7 @@
 },
 {
 "title": "The Cookie Swap",
-"intro": "Four neighbours met for the annual Christmas cookie swap. Use the clues to match each person to their cookie, tin and cookies.",
+"intro": "Four neighbours met for the annual Christmas cookie swap. Use the clues to match each person to their cookie, tin and number of cookies.",
 "cats": [
 {
 "label": "Name",
@@ -217,7 +217,7 @@
 },
 {
 "title": "Carol Singers",
-"intro": "Four carol singers went door to door on Christmas Eve. Use the clues to match each person to their minutes and carol.",
+"intro": "Four carol singers went door to door on Christmas Eve. Use the clues to match each person to their singing time and carol.",
 "cats": [
 {
 "label": "Name",
@@ -281,7 +281,7 @@
 },
 {
 "title": "Carol Singers",
-"intro": "Four carol singers went door to door on Christmas Eve. Use the clues to match each person to their carol, minutes and instrument.",
+"intro": "Four carol singers went door to door on Christmas Eve. Use the clues to match each person to their carol, singing time and instrument.",
 "cats": [
 {
 "label": "Name",
@@ -647,7 +647,7 @@
 "logic": [
 {
 "title": "Valentine's Cards",
-"intro": "Four classmates each made a Valentine's card. Use the clues to match each person to their flower and hearts.",
+"intro": "Four classmates each made a Valentine's card. Use the clues to match each person to their flower and number of hearts.",
 "cats": [
 {
 "label": "Name",
@@ -710,7 +710,7 @@
 },
 {
 "title": "Valentine's Cards",
-"intro": "Four classmates each made a Valentine's card. Use the clues to match each person to their envelope, hearts and flower.",
+"intro": "Four classmates each made a Valentine's card. Use the clues to match each person to their envelope, number of hearts and flower.",
 "cats": [
 {
 "label": "Name",
@@ -861,7 +861,7 @@
 "logic": [
 {
 "title": "The Parade Floats",
-"intro": "Four friends each built a float for the St Patrick's Day parade. Use the clues to match each person to their length and music.",
+"intro": "Four friends each built a float for the St Patrick's Day parade. Use the clues to match each person to their float length and music.",
 "cats": [
 {
 "label": "Name",
@@ -926,7 +926,7 @@
 },
 {
 "title": "The Parade Floats",
-"intro": "Four friends each built a float for the St Patrick's Day parade. Use the clues to match each person to their music, float and length.",
+"intro": "Four friends each built a float for the St Patrick's Day parade. Use the clues to match each person to their music, float and float length.",
 "cats": [
 {
 "label": "Name",
@@ -1078,7 +1078,7 @@
 "logic": [
 {
 "title": "The Egg Hunt",
-"intro": "Four children joined the Easter egg hunt in the village garden. Use the clues to match each person to their eggs and spot.",
+"intro": "Four children joined the Easter egg hunt in the village garden. Use the clues to match each person to their number of eggs and hiding spot.",
 "cats": [
 {
 "label": "Name",
@@ -1142,7 +1142,7 @@
 },
 {
 "title": "The Egg Hunt",
-"intro": "Four children joined the Easter egg hunt in the village garden. Use the clues to match each person to their treat, basket and eggs.",
+"intro": "Four children joined the Easter egg hunt in the village garden. Use the clues to match each person to their treat, basket and number of eggs.",
 "cats": [
 {
 "label": "Name",
@@ -1295,7 +1295,7 @@
 "logic": [
 {
 "title": "Breakfast in Bed",
-"intro": "Four children each made breakfast in bed for their mum on Mother's Day. Use the clues to match each person to their time and gift.",
+"intro": "Four children each made breakfast in bed for their mum on Mother's Day. Use the clues to match each person to their serving time and gift.",
 "cats": [
 {
 "label": "Name",
@@ -1359,7 +1359,7 @@
 },
 {
 "title": "Breakfast in Bed",
-"intro": "Four children each made breakfast in bed for their mum on Mother's Day. Use the clues to match each person to their time, flowers and gift.",
+"intro": "Four children each made breakfast in bed for their mum on Mother's Day. Use the clues to match each person to their serving time, flowers and gift.",
 "cats": [
 {
 "label": "Name",

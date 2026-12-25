@@ -2,7 +2,7 @@ import itertools, random, json, sys, re
 import numpy as np
 import logic
 from themes import THEMES
-from wording import post
+from wording import post, fix_intro
 
 PERMS = {n: np.array(list(itertools.permutations(range(n))), dtype=np.int8) for n in (3, 4, 5)}
 
@@ -212,7 +212,7 @@ def make_intro(theme, pz, n):
         if lab == "Place" and c["numeric"]: nouns.append("final place")
         elif lab == "Place": nouns.append("destination")
         else: nouns.append(theme.get("nouns", {}).get(lab) or NOUN.get(lab, lab.lower()))
-    return first + " Use the clues to match each " + theme.get("who", "person") + " to " + theme.get("their", "their") + " " + ", ".join(nouns[:-1]) + " and " + nouns[-1] + "."
+    return fix_intro(theme["title"], first + " Use the clues to match each " + theme.get("who", "person") + " to " + theme.get("their", "their") + " " + ", ".join(nouns[:-1]) + " and " + nouns[-1] + ".")
 
 NAMES = ["Alice", "Bruno", "Clara", "Dev", "Elena", "Felix", "Greta", "Hugo", "Iris", "Jonas", "Kira", "Leo", "Mila", "Nadia", "Oscar", "Priya", "Quinn", "Rosa", "Sam", "Tara", "Uma", "Victor", "Wren", "Yusuf", "Zoe"]
 

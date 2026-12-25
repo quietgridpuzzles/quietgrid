@@ -872,6 +872,32 @@ def build_logic(lib):
     intro += f'<p>Hosting a game night? See <a href="{BASE}/guides/mystery-puzzle-party/">how to run a mystery puzzle party</a> with these cases.</p>'
     page("/mystery-logic-puzzles/", title, desc, intro + secs + C.LOGIC_TIPS + promo("logic"), crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Printable Mystery Logic Puzzles")
 
+def build_lp_hub():
+    data = json.load(open(os.path.join(ROOT, "data", "lp_logic.json")))
+    secs = "".join(f'<div class="lp">{logic_html(p, f"Large print logic puzzle {i+1}")}</div>' for i, p in enumerate(data))
+    cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{t}</strong><span>{d}</span></a>' for t, u, d in [
+        ("Large print sudoku", "/sudoku/large-print/", "One big grid per page, easy and medium"),
+        ("Large print word search", "/word-search/large-print/", "Extra-big letters, words only across or down"),
+        ("Easy mazes", "/mazes/easy/", "Wide paths, bold lines"),
+        ("Word ladders", "/word-ladders/", "Change one letter at a time")])
+    body = f"""<p>Puzzles that are kind to the eyes: big type, plenty of white space and nothing crammed into the corners. Everything here is free to print, comes with the answers, and was checked by computer so every puzzle has exactly one solution. Below you will find our large print sudoku and word searches, and a new set of six large print logic puzzles.</p>
+<div class="cards noprint">{cards}</div>
+<h2>Large print logic puzzles</h2>
+<p>Each puzzle has four people and three things to match, with five to seven short clues. The clues and the solving grid are printed in large type, and the grid has big squares for crosses and dots. These are a good first step into logic puzzles: no maths, no tricks, just careful reading. Use the grid to mark an X where a clue rules a match out and a dot where you know a match is true. New to them? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">logic grid guide</a> walks through one step by step.</p>
+{secs}
+<h2>Making puzzles easier to see</h2>
+<ul>
+<li><strong>Print at 100%.</strong> In the print window choose "actual size" rather than "fit to page", so the type stays big.</li>
+<li><strong>Use good light.</strong> A lamp over the shoulder helps more than anything else.</li>
+<li><strong>Use a soft pencil or a felt-tip pen.</strong> Dark marks are easier to see than a hard pencil.</li>
+<li><strong>One puzzle per page.</strong> Every puzzle here prints on its own sheet, so there is nothing else to distract the eye.</li>
+</ul>
+<p>Running a group in a care home or a memory café? Our <a href="{BASE}/guides/puzzles-for-seniors/">guide to puzzles for seniors</a> has ideas for choosing puzzles and running a session.</p>
+""" + promo("sudoku") + promo("ws")
+    page("/large-print-puzzles/", "Large Print Puzzles for Seniors: Free Printable Sudoku, Word Search and Logic Puzzles",
+         "Free large print puzzles to print for seniors and anyone who likes big type: large print sudoku, word searches and six new large print logic puzzles, all with answers.",
+         body, h1="Large Print Puzzles for Seniors")
+
 def build_ws_large():
     data = json.load(open(os.path.join(ROOT, "data", "ws_large.json")))
     secs = "".join(f'<section class="puzzle"><h2>{E(p["theme"])} <span class="lvl">large print</span></h2>{ws_html(p, lp=True)}'
@@ -889,7 +915,7 @@ def build_ws_large():
 <li><strong>Use a thick pen or highlighter</strong> to ring each word, and tick it off the list so you can see your progress.</li>
 <li><strong>Good light matters</strong> more than anything else: a lamp over your shoulder beats a dim room every time.</li>
 </ul>
-<p>More large print puzzles: <a href="{BASE}/sudoku/large-print/">large print sudoku</a> · <a href="{BASE}/word-search/">all word search themes</a> (these use bigger grids and more directions).</p>""" + promo("ws")
+<p>More large print puzzles: <a href="{BASE}/large-print-puzzles/">all large print puzzles, including easy logic puzzles</a> · <a href="{BASE}/sudoku/large-print/">large print sudoku</a> · <a href="{BASE}/word-search/">all word search themes</a> (these use bigger grids and more directions).</p>""" + promo("ws")
     page("/word-search/large-print/", "Large Print Word Search Printable: Free Puzzles for Seniors",
          "Free large print word search printables: extra-big letters on a 12x12 grid, words only across or down, eight themes for seniors, answers included.",
          body, crumbs=[("Word Search", "/word-search/")], h1="Large Print Word Search Printables")
@@ -1133,7 +1159,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     PAGES.clear()
     build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_ladders(); build_crosswords(); build_mazes(lib); build_numlogic(lib)
-    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_kids_hub(); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
+    today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_kids_hub(); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro(); build_lp_hub()
     import murder_page; murder_page.build(page, ROOT, BASE)
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)

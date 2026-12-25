@@ -27,3 +27,27 @@ def fix_tree(o):
     if isinstance(o, list): return [fix_tree(x) for x in o]
     if isinstance(o, dict): return {k: fix_tree(v) for k, v in o.items()}
     return o
+
+# Category names in the intro line ("Use the clues to match each person to their ...") read badly when the
+# label is a bare word such as "balls" or "built". These say what the category is.
+NOUNS = {"arrival": "arrival time", "balls": "number of yarn balls", "yarn": "yarn colour", "cookies": "number of cookies",
+         "eggs": "number of eggs", "hearts": "number of hearts", "height": "plant height", "nights": "number of nights",
+         "round": "best round", "years": "years served", "harvest": "harvest weight", "minutes": "singing time",
+         "built": "sand creation", "found": "beach find", "carried": "prop", "spot": "hiding spot"}
+BY_TITLE = {("Board Game Café", "length"): "playing time", ("The Parade Floats", "length"): "float length",
+            ("Garden Bugs", "final place"): "hunting spot", ("Charity Fun Run", "time"): "finishing time", ("Breakfast in Bed", "time"): "serving time"}
+
+def fix_intro(title, intro):
+    def rep(m):
+        words = re.split(r", | and ", m.group(2))
+        words = [BY_TITLE.get((title, w)) or NOUNS.get(w, w) for w in words]
+        return f"to {m.group(1)} " + (", ".join(words[:-1]) + " and " + words[-1] if len(words) > 1 else words[0]) + "."
+    return re.sub(r"to (their|his) ([^.]*)\.$", rep, intro)
+
+def fix_intros(o):
+    if isinstance(o, list): return [fix_intros(x) for x in o]
+    if isinstance(o, dict):
+        o = {k: fix_intros(v) for k, v in o.items()}
+        if isinstance(o.get("intro"), str) and isinstance(o.get("title"), str): o["intro"] = fix_intro(o["title"], o["intro"])
+        return o
+    return o
