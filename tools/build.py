@@ -47,7 +47,7 @@ def og_image(path):
         return f'<meta property="og:image" content="{SITE}/assets/pins/{slug}.png"><meta name="twitter:card" content="summary_large_image">'
     return ""
 
-def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None):
+def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None, lang="en", alt=None):
     if not noindex: PAGES.append(path)
     canon = SITE + path
     nav = "".join(f'<a href="{BASE}{u}">{E(t)}</a>' for t, u in NAV)
@@ -59,17 +59,19 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
         ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + u} for i, (t, u) in enumerate(items)]}
         jsonld = (jsonld or []) + [ld]
-    tools = ('<div class="printbar noprint"><button onclick="qgPrint(false)">Print puzzles</button>'
-             '<button onclick="qgPrint(true)">Print with answers</button></div>') if printable else ""
+    nl = lang == "nl"
+    tools = ('<div class="printbar noprint"><button onclick="qgPrint(false)">' + ("Puzzels printen" if nl else "Print puzzles") + '</button>'
+             '<button onclick="qgPrint(true)">' + ("Printen met oplossingen" if nl else "Print with answers") + '</button></div>') if printable else ""
+    alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{u}">' for k, u in (alt or {}).items())
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (jsonld or []))
     full_title = title if title.endswith(NAME) or path == "/" else f"{title} | {NAME}"
     write(path, f"""<!doctype html>
-<html lang="en"><head>
+<html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="1sZldQqkfM1zsKNEKj28fWg-MgHxnGAKxDJVTQMw3aw">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">{alts}
 {'<meta name="robots" content="noindex,follow">' if noindex else ''}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 {og_image(path)}<meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="{NAME}">
@@ -80,7 +82,7 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
 <header class="noprint"><div class="wrap"><a class="logo" href="{BASE}/"><span class="mark"></span>{NAME}</a><nav class="main">{nav}</nav></div></header>
 <main class="wrap">{bc}<h1>{E(h1 or title)}</h1>{tools}
 {with_strip(body)}
-<div class="printonly">More free puzzles and 100-puzzle books: quietgridpuzzles.github.io/quietgrid</div>
+<div class="printonly">{"Meer gratis puzzels" if nl else "More free puzzles and 100-puzzle books"}: quietgridpuzzles.github.io/quietgrid</div>
 </main>
 <footer class="noprint"><div class="wrap">
 <p><strong>{NAME}</strong>: free printable puzzles, checked by computer for exactly one solution.</p>
@@ -846,6 +848,7 @@ def build_kids_logic():
 def build_logic(lib):
     cards = "".join(f'<a class="card" href="{BASE}/logic-puzzles/{lv}/"><strong>{lv.title()} logic puzzles</strong><span>{len(lib["logic"][lv])} free puzzles</span></a>' for lv in lib["logic"])
     cards += f'<a class="card" href="{BASE}/mystery-logic-puzzles/"><strong>Mystery whodunits</strong><span>{len(lib["mystery"])} free puzzles</span></a>'
+    cards += f'<a class="card" href="{BASE}/murder-mystery-sudoku/"><strong>Murder mystery sudoku</strong><span>Floor-plan whodunits</span></a>'
     cards += f'<a class="card" href="{BASE}/logic-puzzles/kids/"><strong>Logic puzzles for kids</strong><span>8 starter puzzles, ages 7+</span></a>'
     body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + f'<p>Want to see it done? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> solves the puzzle above with a diagram at every step.</p>' + promo("logic") + sampler()
     page("/logic-puzzles/", "Free Printable Logic Grid Puzzles with Answers", "Free printable logic grid puzzles for adults and kids, easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
@@ -1101,7 +1104,7 @@ def build_home(lib, today):
     tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
              ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", f'{len(lib["wordsearch"])} themes, plus large print'),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
-             ("Skyscrapers", "/skyscrapers/", "How many buildings can you see?"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Valentine's, Mother's Day, Easter and more"), ("Weekly Puzzle Pack", "/weekly/", "Eight mixed puzzles, new every Monday"), ("Puzzles for Kids", "/kids/", "Sudoku, logic, crosswords and mazes by age"), ("Word Ladders", "/word-ladders/", "Change one letter at a time"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote"), ("Kakuro", "/kakuro/", "Number crosswords with sums")]
+             ("Murder Mystery Sudoku", "/murder-mystery-sudoku/", "Place the suspects, find the killer"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Valentine's, Mother's Day, Easter and more"), ("Weekly Puzzle Pack", "/weekly/", "Eight mixed puzzles, new every Monday"), ("Puzzles for Kids", "/kids/", "Sudoku, logic, crosswords and mazes by age"), ("Word Ladders", "/word-ladders/", "Change one letter at a time"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote"), ("Kakuro", "/kakuro/", "Number crosswords with sums")]
     cards = "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(s)}</span></a>' for t, u, s in tiles)
     teaser = ""
     if today:
@@ -1122,6 +1125,7 @@ def main():
     PAGES.clear()
     build_sudoku(lib); build_kids_sudoku(); build_logic(lib); build_kids_logic(); build_ws(lib); build_ws_large(); build_ladders(); build_crosswords(); build_mazes(lib); build_numlogic(lib)
     today = build_daily(); build_weekly(); build_books(); build_home(lib, today); build_kids_hub(); build_logic_guide(lib); build_seniors(); build_classroom(); build_party(); build_fut_guide(); build_sky_guide(); build_column(); build_guides(); build_holidays(lib); build_nonograms(); build_nono15(); build_cryptograms(); build_kakuro()
+    import murder_page; murder_page.build(page, ROOT, BASE)
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))

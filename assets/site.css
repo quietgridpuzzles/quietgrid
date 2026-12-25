@@ -220,3 +220,23 @@ table.xw.small td{width:1.6em;height:1.6em;font-size:.9rem}
 .xwclues h3{margin:.4em 0}.xwclues ol{margin:0;padding-left:1.8em}
 @media print{table.xw td{width:12mm;height:12mm} table.xw input{color:#000}}
 nav.main a{white-space:nowrap}
+/* murder floor-plan puzzles */
+.murder .lvl{font-weight:400;font-size:.8em;color:#5b6663}
+.murder .mplace{font-style:italic;color:#5b6663;margin:.2em 0}
+.murder .mstory{font-size:1.1rem}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+svg.mplan{width:100%;max-width:470px;height:auto;display:block}
+svg.mplan text{font-family:Inter,Arial,sans-serif}
+svg.mplan .num{font-size:14px;font-weight:700;fill:#1d2b2a;text-anchor:middle}
+svg.mplan .rn{font-size:11px;font-weight:700;fill:#22504d;text-transform:uppercase;letter-spacing:.03em}
+svg.mplan .ol{font-size:11.5px;fill:#2b3332;text-anchor:middle}
+svg.mplan .ol.solid{fill:#fff;font-weight:600}
+svg.mplan .pn{font-size:11px;fill:#fff;font-weight:700;text-anchor:middle}
+ol.people{list-style:none;padding:0;margin:0;font-size:1.08rem}
+ol.people>li{margin:0 0 .7em}
+ul.clues{margin:.2em 0 0 1.1em;padding:0}
+ul.clues li{margin:.1em 0}
+ol.people .vnote{margin:.2em 0 0 1.1em;color:#7a1f2b}
+.murder .mask{font-size:1.15rem;margin-top:1em}
+@media (max-width:760px){.mgrid{grid-template-columns:1fr}}
+@media print{.murder{break-before:page} .mgrid{grid-template-columns:1fr 1fr} svg.mplan{max-width:100%} ol.people{font-size:11pt}}

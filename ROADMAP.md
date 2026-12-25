@@ -32,6 +32,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [ ] Each new type -> also a KDP book + Payhip pack (hand to the book sessions)
 
 ## Site quality
+- [x] Murder mystery sudoku (floor-plan whodunits): 6 EN cases + 6 NL cases (/nl/moordpuzzels/), independent checker tools/check_murder.py, book slot BOOK in tools/murder_page.py (25 Dec)
 - [x] Pinterest batch 3: 22 pins for the 22-24 Dec pages, CSV C 5-15 Feb (24 Dec)
 - [x] /kids/ hub by age + Kids in nav + home tiles refreshed (24 Dec)
 - [x] Play online: word search drag/click-select with found tracking; futoshiki + skyscrapers inputs with Check (progress saving still TODO)
