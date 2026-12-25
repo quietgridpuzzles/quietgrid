@@ -1,5 +1,23 @@
 [
 {
+"path": "/murder-mystery-sudoku/",
+"slug": "murder-sudoku-v3",
+"headline": "Murder Mystery Sudoku",
+"sub": "Place the suspects, find the killer",
+"sel": "svg.mplan",
+"nth": 0,
+"theme": "plum"
+},
+{
+"path": "/murder-mystery-sudoku/",
+"slug": "murder-sudoku2-v3",
+"headline": "Floor-Plan Murder Puzzles",
+"sub": "Free printable whodunits",
+"sel": "svg.mplan",
+"nth": 3,
+"theme": "navy"
+},
+{
 "path": "/sudoku/kids/",
 "slug": "kids-sudoku-v3",
 "headline": "Sudoku for Kids",

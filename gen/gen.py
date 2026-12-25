@@ -203,7 +203,7 @@ def build(theme, n, k, seed, weights, minimize, max_clues):
                     clues=[pz.text(c) for c in clues], sol=pz.sol, n=n, k=k, rounds=rounds)
     raise RuntimeError("failed")
 
-NOUN = {"Spotted": "wildlife sighting", "Travel": "transport", "Dog": "dog's name", "Meals": "meals sold", "Hours": "hours spent", "Car": "train car", "Day": "lesson day", "Month": "hosting month"}
+NOUN = {"Spotted": "wildlife sighting", "Travel": "transport", "Dog": "dog's name", "Meals": "meals sold", "Hours": "hours spent", "Car": "train car", "Day": "lesson day", "Month": "hosting month", "Hot dogs": "number of hot dogs", "Grill": "barbecue food", "Game": "park game"}
 def make_intro(theme, pz, n):
     first = theme["intro"].split(". ")[0].replace("{N}", {3:"Three",4:"Four",5:"Five"}[n]) + "."
     nouns = []
@@ -212,7 +212,7 @@ def make_intro(theme, pz, n):
         if lab == "Place" and c["numeric"]: nouns.append("final place")
         elif lab == "Place": nouns.append("destination")
         else: nouns.append(NOUN.get(lab, lab.lower()))
-    return first + " Use the clues to match each person to their " + ", ".join(nouns[:-1]) + " and " + nouns[-1] + "."
+    return first + " Use the clues to match each " + theme.get("who", "person") + " to " + theme.get("their", "their") + " " + ", ".join(nouns[:-1]) + " and " + nouns[-1] + "."
 
 NAMES = ["Alice", "Bruno", "Clara", "Dev", "Elena", "Felix", "Greta", "Hugo", "Iris", "Jonas", "Kira", "Leo", "Mila", "Nadia", "Oscar", "Priya", "Quinn", "Rosa", "Sam", "Tara", "Uma", "Victor", "Wren", "Yusuf", "Zoe"]
 

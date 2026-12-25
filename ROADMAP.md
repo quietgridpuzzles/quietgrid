@@ -11,7 +11,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Valentine's Day pack (21 Dec): heart mazes, Cupid's arrow 15x15 nonogram, 6 love-quote cryptograms added to /holidays/valentines-puzzles/
 - [x] St Patrick's Day pack + word search page
 - [x] Easter pack (scramble + egg-hunt logic)
-- [ ] Mother's Day / Father's Day, summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
+- [ ] (Mother's + Father's Day done) summer holiday pack, back to school, Halloween, Thanksgiving, Christmas 2027
 
 ## Guides (/guides/, 1-3 per week, 1,000+ words, diagrams drawn by our own engine)
 - [x] How to solve sudoku: beginner to advanced (singles, pairs, pointing, X-wing) with diagrams
@@ -37,7 +37,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] /kids/ hub by age + Kids in nav + home tiles refreshed (24 Dec)
 - [x] Play online: word search drag/click-select with found tracking; futoshiki + skyscrapers inputs with Check (progress saving still TODO)
 - [x] Pin/OG images: tools/pins.js renders assets/pins/*.png from built pages (manifest tools/pins_manifest.json); og:image on those pages; list for Pinterest work in /mnt/project-files/website/pins.md. Re-run after adding sections.
-- [ ] Amazon links: switch search link to real product links once ASINs known
+- [x] Amazon links: all 4 books use /dp/ASIN links (checked 24 Dec)
 - [ ] Bing Webmaster Tools (Jay, project Gmail)
 - [ ] Weekly: read Search Console (Jay's Chrome) -> double down on pages getting impressions
 
@@ -53,7 +53,7 @@ Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 - [x] Futoshiki + skyscrapers strategy guides (21 Dec)
 - [x] 10 more 10x10 picture nonograms (20 total). [x] 15x15 picture set (23 Dec, /nonograms/pictures-15x15/, gen/nonogram_art15.py)
 - [x] Progress saving (localStorage) for word search, kakuro, futoshiki, skyscrapers, cryptograms
-- [ ] Father's Day pack by mid Apr (Mother's Day done 22 Dec)
+- [x] Father's Day pack (25 Dec): barbecue logic puzzle easy+medium, scramble, word search; pins for it go in a May batch
 - [ ] Summer holiday / road-trip pack (by May), back to school (by July), Halloween + Thanksgiving packs (by Sept)
 - [x] 10 more word search themes (23 Dec): dinosaurs, books of the Bible, fruit, vegetables, music, safari, sports, US states, fairy tales, birthday party
 - [x] Weekly puzzle pack /weekly/ (23 Dec): 8 mixed puzzles, new every Monday via Actions (tools/weekly.py), archive noindex

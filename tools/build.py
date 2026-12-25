@@ -47,7 +47,15 @@ def og_image(path):
         return f'<meta property="og:image" content="{SITE}/assets/pins/{slug}.png"><meta name="twitter:card" content="summary_large_image">'
     return ""
 
+APOS = [("Fathers Day", "Father's Day"), ("Mothers Day", "Mother's Day"), ("Valentines Day", "Valentine's Day"), ("St Patricks Day", "St Patrick's Day")]
+def apos(t):
+    """Theme names are stored without apostrophes (file keys); print them properly."""
+    for a, b in APOS:
+        t = t.replace(a, b).replace(a.lower(), b.lower().replace("father", "Father").replace("mother", "Mother").replace("valentine", "Valentine").replace("st patrick", "St Patrick"))
+    return t
+
 def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, jsonld=None, h1=None, lang="en", alt=None):
+    title, desc, body, h1 = (apos(x) if x else x for x in (title, desc, body, h1))
     if not noindex: PAGES.append(path)
     canon = SITE + path
     nav = "".join(f'<a href="{BASE}{u}">{E(t)}</a>' for t, u in NAV)

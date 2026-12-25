@@ -93,6 +93,7 @@ WS_THEMES = {
  "American States": "Texas, Ohio, Alaska and Vermont: fourteen of the fifty US states hidden in the grid. A handy geography warm-up for students, and a fun one for road-trip planners.",
  "Fairy Tales": "Castles, dragons, wizards, goblins and a magic wand. A fairy tale word search for story time, book week and young readers who love once upon a time.",
  "Birthday Party": "Balloons, candles, presents, streamers and wishes. A birthday party word search for a party activity table, a goody bag or a birthday card surprise.",
+ "Fathers Day": "Barbecues, fishing trips, terrible jokes and the annual pair of socks. This Father's Day word search is ready for 20 June 2027, the date in the US, UK, Canada, Ireland and the Netherlands: a puzzle for children to do with Dad or Grandad, or for Dad to do over his morning coffee.",
  "Mothers Day": "Flowers, breakfast in bed, hugs and a handmade card. This Mother's Day word search works for Mothering Sunday in March and Mother's Day in May: a gentle activity for children to do with Mum, Grandma or a class.",
  "Valentines Day": "Roses, chocolate, Cupid and lockets. This Valentine's Day word search makes a sweet classroom activity, a party table filler, or a little puzzle to slip into a card.",
  "Easter": "Bunnies, baskets, chicks and daffodils. Add this Easter word search to the egg hunt afternoon, a Sunday school class, or a spring break rainy day.",
@@ -233,6 +234,18 @@ HOLIDAYS = {
 <li><strong>Breakfast-tray puzzle.</strong> Put the easy logic puzzle on the breakfast tray with a pencil. It takes about ten minutes over a cup of tea.</li>
 <li><strong>For grandmothers.</strong> Print the <a href="{base}/word-search/mothers-day/">Mother's Day word search</a> in large type for Grandma, or bring our <a href="{base}/word-search/large-print/">large print word searches</a> on a visit.</li>
 <li><strong>In class.</strong> The scramble and word search make a calm Friday activity in the week before Mothering Sunday.</li>
+</ul>"""),
+ "fathers-day": dict(
+   name="Father's Day", ws=["fathers-day", "summer"],
+   title="Free Printable Father's Day Puzzles: Word Scramble and Logic Puzzle",
+   desc="Free printable Father's Day puzzles with answers: a Father's Day word scramble, a barbecue logic puzzle in two levels and a word search. For 20 June 2027.",
+   intro="""<p>Puzzles for Father's Day, to give or to do together: a word scramble with sixteen words from <em>father</em> to <em>picnic</em>, and a logic puzzle about four dads at a park barbecue, in an easy and a medium version. Father's Day 2027 falls on Sunday 20 June in the US, the UK, Canada, Ireland and the Netherlands. In Australia and New Zealand it is on 5 September.</p>""",
+   ideas="""<h2>Father's Day puzzle ideas</h2>
+<ul>
+<li><strong>A card with a puzzle in it.</strong> Children can write a secret message as a word scramble inside a homemade card and let Dad work it out.</li>
+<li><strong>Breakfast puzzle.</strong> Put the easy barbecue puzzle next to his coffee with a pencil. It takes about ten minutes, and the medium one about twenty.</li>
+<li><strong>For grandads.</strong> Print the <a href="{base}/word-search/fathers-day/">Father's Day word search</a>, or bring a few <a href="{base}/sudoku/large-print/">large print sudoku</a> on a visit.</li>
+<li><strong>In class.</strong> The scramble and word search make a calm activity in the week before Father's Day.</li>
 </ul>"""),
 }
 

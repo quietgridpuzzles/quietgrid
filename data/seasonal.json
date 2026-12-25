@@ -1440,5 +1440,219 @@
 "level": "medium"
 }
 ]
+},
+"fathers-day": {
+"scramble": [
+{
+"clue": "THRFEA",
+"answer": "FATHER"
+},
+{
+"clue": "NRAPAGD",
+"answer": "GRANDPA"
+},
+{
+"clue": "CBUAREBE",
+"answer": "BARBECUE"
+},
+{
+"clue": "LSOOT",
+"answer": "TOOLS"
+},
+{
+"clue": "EADNGR",
+"answer": "GARDEN"
+},
+{
+"clue": "GIFHNIS",
+"answer": "FISHING"
+},
+{
+"clue": "FTALOBOL",
+"answer": "FOOTBALL"
+},
+{
+"clue": "OSKCS",
+"answer": "SOCKS"
+},
+{
+"clue": "ADCR",
+"answer": "CARD"
+},
+{
+"clue": "GSUH",
+"answer": "HUGS"
+},
+{
+"clue": "EJOKS",
+"answer": "JOKES"
+},
+{
+"clue": "ADPRTRIO",
+"answer": "ROADTRIP"
+},
+{
+"clue": "AMMKHCO",
+"answer": "HAMMOCK"
+},
+{
+"clue": "MSUERM",
+"answer": "SUMMER"
+},
+{
+"clue": "LIRLG",
+"answer": "GRILL"
+},
+{
+"clue": "NIICCP",
+"answer": "PICNIC"
+}
+],
+"logic": [
+{
+"title": "The Father's Day Barbecue",
+"intro": "Four families held a Father's Day barbecue in the park. Use the clues to match each dad to his number of hot dogs and gift.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Ben",
+"Frank",
+"Neil",
+"Wes"
+]
+},
+{
+"label": "Hot dogs",
+"items": [
+"2",
+"3",
+"4",
+"5"
+]
+},
+{
+"label": "Gift",
+"items": [
+"apron",
+"mug",
+"tie",
+"toolbox"
+]
+}
+],
+"clues": [
+"Wes is either the dad who ate 4 hot dogs or the dad who got a new apron.",
+"The dad who got a new toolbox did not eat 4 hot dogs.",
+"Ben ate 1 more hot dog than Neil.",
+"The dad who got a new apron ate 2 more hot dogs than the dad who got a new mug.",
+"Neil ate 3 hot dogs."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+2,
+0,
+1,
+3
+],
+[
+2,
+3,
+1,
+0
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 5,
+"level": "easy"
+},
+{
+"title": "The Father's Day Barbecue",
+"intro": "Four families held a Father's Day barbecue in the park. Use the clues to match each dad to his gift, number of hot dogs and barbecue food.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Carlos",
+"Hassan",
+"Raj",
+"Simon"
+]
+},
+{
+"label": "Gift",
+"items": [
+"apron",
+"book",
+"mug",
+"toolbox"
+]
+},
+{
+"label": "Hot dogs",
+"items": [
+"2",
+"3",
+"4",
+"5"
+]
+},
+{
+"label": "Grill",
+"items": [
+"corn cobs",
+"halloumi",
+"kebabs",
+"sausages"
+]
+}
+],
+"clues": [
+"The dad who got a new apron ate 2 more hot dogs than the dad who got a new mug.",
+"The dad who grilled sausages ate 3 more hot dogs than the dad who got a new toolbox.",
+"Of the dad who got a new toolbox and the dad who got a new mug, one is Hassan and the other is Carlos.",
+"The dad who grilled kebabs ate 1 more hot dog than the dad who grilled halloumi.",
+"Of the dad who got a new book and the dad who got a new toolbox, one is Simon and the other is Carlos.",
+"Carlos did not grill corn cobs."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+3,
+2,
+0,
+1
+],
+[
+0,
+1,
+3,
+2
+],
+[
+1,
+2,
+3,
+0
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 6,
+"level": "medium"
+}
+]
 }
 }

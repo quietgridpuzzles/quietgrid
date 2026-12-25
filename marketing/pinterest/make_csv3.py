@@ -13,12 +13,16 @@ from make_csv2 import kind_of
 
 def kind3(path):
     if "mothers-day" in path: return "holiday"
+    if path.startswith("/murder-"): return "logic"
     if path.startswith(("/crosswords/", "/word-ladders/", "/weekly/", "/nonograms/")): return "brain"
     return kind_of(path)
 
 KIDS_DESC = ("Free printable puzzles for kids, each with its answer on the next page: easy 4x4 sudoku, starter logic grids, "
              "crosswords with simple clues and word ladders. Original puzzles, checked by computer, great for classrooms, "
              "rainy days and quiet time.")
+MURDER_DESC = ("Free printable murder mystery sudoku: place every suspect on the floor plan, one per row and column, then find who was "
+               "alone with the victim. Six original cases with solutions, easy to harder, each with exactly one answer.")
+MURDER_KW = "murder mystery puzzle, murder sudoku, whodunit puzzle, logic puzzles for adults, printable brain games"
 KIDS_KW = "puzzles for kids, printable kids activities, kids worksheets, easy puzzles, classroom activities"
 
 def rows():
@@ -26,11 +30,12 @@ def rows():
     out = []
     for x in m:
         k = kind3(x["path"])
+        mur = x["path"].startswith("/murder-")
         kid = "kids" in x["slug"] or "ladders-kids" in x["slug"] or x["path"] == "/crosswords/kids/"
         board = BOARDS["ws"] if x["path"].startswith("/word-search/") else BOARDS[k]
         title = f'{x["headline"]}: {x["sub"]} | Free Printable'
         out.append(dict(Title=title[:100], **{"Media URL": f'{SITE}/assets/pins/{x["slug"]}.png', "Pinterest board": board},
-                        Thumbnail="", Description=(KIDS_DESC if kid else DESC[k])[:500], Link=SITE + x["path"], Keywords=KIDS_KW if kid else KW[k], slug=x["slug"]))
+                        Thumbnail="", Description=(MURDER_DESC if mur else KIDS_DESC if kid else DESC[k])[:500], Link=SITE + x["path"], Keywords=MURDER_KW if mur else KIDS_KW if kid else KW[k], slug=x["slug"]))
     late = [r for r in out if "mothers" in r["slug"]]
     rest = [r for r in out if r not in late]
     groups = {}
