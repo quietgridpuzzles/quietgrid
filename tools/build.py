@@ -860,8 +860,8 @@ def build_logic(lib):
     cards += f'<a class="card" href="{BASE}/murder-mystery-sudoku/"><strong>Murder mystery sudoku</strong><span>Floor-plan whodunits</span></a>'
     cards += f'<a class="card" href="{BASE}/logic-puzzles/kids/"><strong>Logic puzzles for kids</strong><span>8 starter puzzles, ages 7+</span></a>'
     body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + f'<p>Want to see it done? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> solves the puzzle above with a diagram at every step.</p>' + promo("logic") + sampler()
-    page("/logic-puzzles/", "Free Printable Logic Grid Puzzles with Answers", "Free printable logic grid puzzles for adults and kids, easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
-         body, h1="Free Printable Logic Grid Puzzles")
+    page("/logic-puzzles/", "Printable Logic Puzzles for Adults: Free Logic Grids with Answers", "Free printable logic grid puzzles for adults (and a kids section), easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
+         body, h1="Printable Logic Puzzles for Adults")
     for lv, (title, desc, intro) in C.LOGIC_LEVEL.items():
         secs = "".join(logic_html(p, i+1) for i, p in enumerate(lib["logic"][lv]))
         others = " · ".join(f'<a href="{BASE}/logic-puzzles/{o}/">{o.title()}</a>' for o in lib["logic"] if o != lv)
