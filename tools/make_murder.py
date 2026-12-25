@@ -5,6 +5,7 @@ from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "gen"))
 from murder_engine import make, count, logic, Plan
 import murder_scenes as S
+SETS = ("EN", "NL", "EN2", "NL2", "EXEN", "EXNL")
 
 def job(a):
     lang, i, seed = a
@@ -34,12 +35,12 @@ if __name__ == "__main__":
     if "--missing" in sys.argv:   # keep the cases already in data/murder.json, only make the missing ones
         old = json.load(open(os.path.join(ROOT, "data", "murder.json")))
         keep = {(lang, c["id"]): c for lang in old for c in old[lang]}
-    jobs = [(lang, c["id"], 7770000 + (lang == "NL")*100000 + c["id"]*1000 + s) for s in range(per) for lang in ("EN", "NL") for c in getattr(S, lang) if (lang, c["id"]) not in keep]
+    jobs = [(lang, c["id"], 7770000 + SETS.index(lang)*100000 + c["id"]*1000 + s) for s in range(per) for lang in SETS for c in getattr(S, lang) if (lang, c["id"]) not in keep]
     best = {}
     with Pool(4) as p:
         for lang, i, c in p.imap_unordered(job, jobs, 1):
             if c and plausible(c) and ((lang, i) not in best or score(c) > score(best[lang, i])): best[lang, i] = c
-    out = {"EN": [], "NL": []}
+    out = {k: [] for k in SETS}
     for (lang, i), c in keep.items(): best[lang, i] = dict(c, objs={(r, q): k for r, q, k in c["objs"]}, clues={p: [tuple(x) for x in v] for p, v in c["clues"].items()}, pos={p: tuple(x) for p, x in c["pos"].items()})
     for (lang, i), c in sorted(best.items()):
         pl = Plan(c["n"], c["rooms"], c["objs"]); people = c["people"]

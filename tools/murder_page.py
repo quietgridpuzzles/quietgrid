@@ -5,6 +5,8 @@ E = html.escape
 SOLID = {"tafel", "kast", "plant", "kachel", "koelkast", "tv", "kist", "boom", "wastafel", "kassa"}
 # Book link slot: set to (heading, text, [(label, url)]) once a book is on sale. None = nothing shown.
 BOOK = {"EN": None, "NL": None}
+# Paid printable pack slot (Payhip), same format. English pages only for now. None = nothing shown.
+PACK = {"EN": None, "NL": None}
 
 W = dict(
  EN=dict(obj={"tafel": "a table", "kast": "a cupboard", "plant": "a plant", "kachel": "a stove", "koelkast": "a fridge", "tv": "a television", "kist": "a crate", "boom": "a tree",
@@ -44,7 +46,7 @@ def fit(t, w):
     return f' textLength="{w}" lengthAdjust="spacingAndGlyphs"' if len(t) * 6.4 > w else ""
 
 TONES = ["#fbf8f1", "#eef3f1", "#f6efe4", "#eceff6", "#f4ecef"]
-def svg(case, spec, L, solved=False):
+def svg(case, spec, L, solved=False, show=None):
     n = case["n"]; s = 62; m = 26; g = case["rooms"]; ob = {(r, c): k for r, c, k in case["objs"]}; W_ = m + n*s + 4
     out = [f'<svg class="mplan" viewBox="0 0 {W_} {W_}" role="img" aria-label="{E(L["case"])} floor plan">']
     for r in range(n):
@@ -73,8 +75,9 @@ def svg(case, spec, L, solved=False):
             seen.add(i); w = sum(1 for q in range(n) if g[r][q] == i) * s; name = spec["rooms"][i][0]
             rfit = fit(name, w - 10)
             out.append(f'<text x="{m + c*s + 5}" y="{m + r*s + 13}" class="rn"{rfit}>{E(name)}</text>')
-    if solved:
+    if solved or show:
         for p, (r, c) in case["pos"].items():
+            if show and p not in show: continue
             x, y = m + c*s, m + r*s; vic = p == case["victim"]
             out.append(f'<circle cx="{x+s/2}" cy="{y+s/2+4}" r="{s/2-6}" fill="{"#7a1f2b" if vic else "#22504d"}"/>'
                        f'<text x="{x+s/2}" y="{y+s/2+8}" class="pn"{" textLength=%d lengthAdjust=%s" % (s-14, "spacingAndGlyphs") if len(p) > 6 else ""}>{E(p)}</text>')
@@ -99,8 +102,13 @@ def case_html(case, spec, lang):
             f'<div><p><strong>{E(L["did"].format(case["killer"]))}</strong></p><p>{E(L["motive"])}: {E(spec["end"])}</p></div></div></details></section>')
 
 def book_slot(lang):
-    b = BOOK[lang]
-    if not b: return "<!-- book slot: set BOOK in tools/murder_page.py when the book is on sale -->"
+    out = ""
+    for name, d in (("BOOK", BOOK), ("PACK", PACK)):
+        b = d[lang]
+        out += _slot(b) if b else f"<!-- {name.lower()} slot: set {name} in tools/murder_page.py when it is on sale -->"
+    return out
+
+def _slot(b):
     h, t, links = b
     return f'<aside class="promo noprint"><h2>{E(h)}</h2><p>{t}</p><p>' + "".join(f'<a class="btn" href="{u}">{E(l)}</a>' for l, u in links) + "</p></aside>"
 
@@ -109,11 +117,24 @@ def build(page, root, base):
     sp = importlib.util.spec_from_file_location("murder_scenes", os.path.join(root, "gen", "murder_scenes.py")); S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
     data = json.load(open(os.path.join(root, "data", "murder.json")))
     import murder_copy as C
-    for lang, path in (("EN", "/murder-mystery-sudoku/"), ("NL", "/nl/moordpuzzels/")):
-        specs = {s["id"]: s for s in getattr(S, lang)}
-        cases = [case_html(c, specs[c["id"]], lang) for c in data[lang]]
-        T = C.TEXT[lang]
-        body = (T["intro"] + T["rules"] + cases[0] + book_slot(lang) + "".join(cases[1:]) + T["tips"] + book_slot(lang) + T["faq"]).replace("{base}", base)
-        alt = {"en": "/murder-mystery-sudoku/", "nl": "/nl/moordpuzzels/"}
-        page(path, T["title"], T["desc"], body, crumbs=[(T["crumb"], T["crumb_url"])] if T.get("crumb") else None,
-             jsonld=[T["faqld"]], h1=T["h1"], lang=lang.lower(), alt=alt)
+    alt_hub = {"en": "/murder-mystery-sudoku/", "nl": "/nl/moordpuzzels/"}
+    alt_hard = {"en": "/murder-mystery-sudoku/harder/", "nl": "/nl/moordpuzzels/moeilijk/"}
+    alt_guide = {"en": "/guides/how-to-solve-murder-mystery-sudoku/", "nl": "/nl/moordpuzzels/zo-los-je-ze-op/"}
+    for key, lang, path, alt in (("EN", "EN", alt_hub["en"], alt_hub), ("NL", "NL", alt_hub["nl"], alt_hub),
+                                 ("EN2", "EN", alt_hard["en"], alt_hard), ("NL2", "NL", alt_hard["nl"], alt_hard)):
+        specs = {s_["id"]: s_ for s_ in getattr(S, key)}
+        cases = [case_html(c, specs[c["id"]], lang) for c in data[key]]
+        T = C.TEXT[key]
+        body = (T["intro"] + T["rules"] + cases[0] + book_slot(lang) + "".join(cases[1:]) + T["tips"] + book_slot(lang) + T.get("faq", "")).replace("{base}", base)
+        page(path, T["title"], T["desc"], body, crumbs=T.get("crumbs"), jsonld=[T["faqld"]] if T.get("faqld") else None, h1=T["h1"], lang=lang.lower(), alt=alt)
+    for key, lang in (("EXEN", "EN"), ("EXNL", "NL")):
+        c = data[key][0]; spec = getattr(S, key)[0]; L = W[lang]; G = C.GUIDE[lang]
+        plans = {"plan0": svg(c, spec, L)}
+        for name, who in G["stages"].items(): plans[name] = svg(c, spec, L, show=who)
+        plans["planall"] = svg(c, spec, L, True)
+        clues = "".join(f'<li><strong>{E(n)}</strong>, {E(r)}: ' + (E(L["victim"]) if n == c["victim"] else " ".join(E(clue(L, spec, n, x)) for x in c["clues"][n])) + "</li>" for n, _, r in spec["people"])
+        body = G["body"].replace("{clues}", f"<ul>{clues}</ul>").replace("{story}", E(spec["story"]))
+        for k, v in plans.items(): body = body.replace("{" + k + "}", f'<div class="mplanwrap">{v}</div>')
+        body = (body + book_slot(lang)).replace("{base}", base)
+        art = {"@context": "https://schema.org", "@type": "HowTo", "name": G["h1"], "step": [{"@type": "HowToStep", "text": t} for t in G["steps"]]}
+        page(alt_guide[lang.lower()], G["title"], G["desc"], body, crumbs=G.get("crumbs"), printable=False, jsonld=[art], h1=G["h1"], lang=lang.lower(), alt=alt_guide)

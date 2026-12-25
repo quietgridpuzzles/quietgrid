@@ -821,7 +821,8 @@ def build_guides():
               ("Puzzles for the classroom", "/guides/puzzles-for-the-classroom/", "Puzzles by age, an early finisher box and a logic lesson plan."),
               ("Host a mystery puzzle party", "/guides/mystery-puzzle-party/", "Run a whodunit evening with printable mystery logic puzzles."),
               ("How to solve futoshiki", "/guides/how-to-solve-futoshiki/", "Inequality chains and a complete worked example."),
-              ("How to solve skyscrapers", "/guides/how-to-solve-skyscrapers/", "What the edge clues mean and a full puzzle solved step by step.")]
+              ("How to solve skyscrapers", "/guides/how-to-solve-skyscrapers/", "What the edge clues mean and a full puzzle solved step by step."),
+              ("How to solve murder mystery sudoku", "/guides/how-to-solve-murder-mystery-sudoku/", "The rules of floor-plan whodunits and a full case solved with pictures.")]
     page("/guides/", "Puzzle Guides: How to Solve Sudoku, Logic Puzzles and More", "Illustrated, step-by-step guides to solving sudoku, logic grid puzzles and other puzzles, from beginner to expert.",
          "<p>Step-by-step guides written around real puzzles from this site.</p>" + '<div class="cards">' + "".join(f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>' for t, u, d in guides) + "</div>"
          + f'<p>The <a href="{BASE}/logic-puzzles/">logic grid</a>, <a href="{BASE}/futoshiki/">futoshiki</a> and <a href="{BASE}/skyscrapers/">skyscrapers</a> pages each include rules and tips too.</p>',

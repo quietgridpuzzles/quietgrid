@@ -9,7 +9,8 @@ import sys, os, re, json, html, itertools, importlib.util
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOLID = {"tafel", "kast", "plant", "kachel", "koelkast", "tv", "kist", "boom", "wastafel", "kassa"}
-PAGES = dict(EN="murder-mystery-sudoku/index.html", NL="nl/moordpuzzels/index.html")
+PAGES = dict(EN="murder-mystery-sudoku/index.html", NL="nl/moordpuzzels/index.html",
+             EN2="murder-mystery-sudoku/harder/index.html", NL2="nl/moordpuzzels/moeilijk/index.html")
 OBJ = dict(
     EN={"table": "tafel", "cupboard": "kast", "plant": "plant", "stove": "kachel", "fridge": "koelkast", "television": "tv",
         "crate": "kist", "tree": "boom", "sink": "wastafel", "till": "kassa", "chair": "stoel", "bed": "bed", "rug": "kleed",
@@ -43,7 +44,7 @@ NOT = dict(EN="was not ", NL="was niet ")
 def load_scenes():
     spec = importlib.util.spec_from_file_location("murder_scenes_data", os.path.join(ROOT, "gen", "murder_scenes.py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return dict(EN={s["id"]: s for s in m.EN}, NL={s["id"]: s for s in m.NL})
+    return {k: {s["id"]: s for s in getattr(m, k)} for k in PAGES}
 
 
 def parse_page(text):
@@ -146,16 +147,17 @@ def check_case(lang, k, sc, lists):
 def main():
     site = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
     data = json.load(open(os.path.join(ROOT, "data", "murder.json"))); scenes = load_scenes(); bad = 0
-    for lang in ("EN", "NL"):
-        path = os.path.join(site, PAGES[lang])
+    for key in PAGES:
+        lang = key[:2]
+        path = os.path.join(site, PAGES[key])
         if not os.path.exists(path): print(lang, "MISSING", path); bad += 1; continue
         page = parse_page(open(path, encoding="utf-8").read())
-        want_ids = sorted(k["id"] for k in data[lang])
-        if sorted(page) != want_ids: print(lang, "FAIL cases on page", sorted(page), "expected", want_ids); bad += 1
-        for k in data[lang]:
-            if k["id"] not in page: print(lang, k["id"], "FAIL missing on page"); bad += 1; continue
-            ok, msg = check_case(lang, k, scenes[lang][k["id"]], page[k["id"]])
-            bad += not ok; print(lang, k["id"], "OK" if ok else "FAIL", msg)
+        want_ids = sorted(k["id"] for k in data[key])
+        if sorted(page) != want_ids: print(key, "FAIL cases on page", sorted(page), "expected", want_ids); bad += 1
+        for k in data[key]:
+            if k["id"] not in page: print(key, k["id"], "FAIL missing on page"); bad += 1; continue
+            ok, msg = check_case(lang, k, scenes[key][k["id"]], page[k["id"]])
+            bad += not ok; print(key, k["id"], "OK" if ok else "FAIL", msg)
     print("ALL OK" if not bad else f"{bad} FAILURE(S)")
     sys.exit(1 if bad else 0)
 
