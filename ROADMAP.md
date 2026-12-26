@@ -4,6 +4,11 @@ Goal: search traffic that buys our books and Payhip packs. Rule: fewer, better p
 be useful on its own (original puzzles, real explanation, worked examples). No templated filler, no
 mass-produced near-duplicate pages, no medical or invented claims.
 
+**PAGE FREEZE (26 Dec 2026):** Google has indexed only the homepage. Make NO new pages until Search Console shows
+most pages indexed. Allowed: fixes, the Dutch book link (BOOK in tools/murder_page.py), the "Murder in Crumb Harbor"
+pack link (PACK["EN"], only once the coordinator sends the URL), sample PDF swaps. Otherwise a session checks the
+deploy, fixes problems and stops early.
+
 Pick the top unfinished item, do it properly, tick it, log it in WORKLOG.md.
 
 ## Seasonal (publish 4-6 weeks before demand peaks)
