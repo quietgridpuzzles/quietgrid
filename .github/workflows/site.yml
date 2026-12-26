@@ -31,6 +31,13 @@ jobs:
           git add data/daily data/weekly
           git diff --cached --quiet || (git commit -m "Daily puzzles $(date -u +%F)" && git push)
       - run: python tools/build.py
+      - name: List new and changed pages for Bing
+        run: python tools/indexnow.py plan > indexnow.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow
+          path: indexnow.json
+          retention-days: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,3 +52,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+      - name: Announce them to Bing (IndexNow)
+        continue-on-error: true   # the site is already live, so a refusal here must not fail the deploy
+        run: python3 tools/indexnow.py send indexnow.json
