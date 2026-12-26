@@ -1,3 +1,4 @@
+import random
 """Floor-plan murder puzzles ("murder mystery sudoku"): English page and Dutch page.
 Cases come from data/murder.json (tools/make_murder.py); text from gen/murder_scenes.py."""
 import json, os, html
@@ -84,10 +85,17 @@ def svg(case, spec, L, solved=False, show=None):
     out.append("</svg>")
     return "".join(out)
 
+def listed(case, spec, salt=""):
+    """Victim first, then the suspects in a shuffled order. The scenes list the killer first, which would give the answer away."""
+    vic = [p for p in spec["people"] if p[0] == case["victim"]]
+    rest = [p for p in spec["people"] if p[0] != case["victim"]]
+    random.Random(f'order-{salt}-{case["id"]}-{spec["title"]}').shuffle(rest)
+    return vic + rest
+
 def case_html(case, spec, lang):
     L = W[lang]; vic = case["victim"]
     people = []
-    for name, sex, role in spec["people"]:
+    for name, sex, role in listed(case, spec, lang):
         if name == vic:
             people.append(f'<li class="victim"><strong>{E(name)}</strong>, {E(role)}<ul class="clues victim" data-who="{E(name)}"></ul><p class="vnote">{E(L["victim"])}</p></li>')
         else:
@@ -132,7 +140,7 @@ def build(page, root, base):
         plans = {"plan0": svg(c, spec, L)}
         for name, who in G["stages"].items(): plans[name] = svg(c, spec, L, show=who)
         plans["planall"] = svg(c, spec, L, True)
-        clues = "".join(f'<li><strong>{E(n)}</strong>, {E(r)}: ' + (E(L["victim"]) if n == c["victim"] else " ".join(E(clue(L, spec, n, x)) for x in c["clues"][n])) + "</li>" for n, _, r in spec["people"])
+        clues = "".join(f'<li><strong>{E(n)}</strong>, {E(r)}: ' + (E(L["victim"]) if n == c["victim"] else " ".join(E(clue(L, spec, n, x)) for x in c["clues"][n])) + "</li>" for n, _, r in listed(c, spec, lang))
         body = G["body"].replace("{clues}", f"<ul>{clues}</ul>").replace("{story}", E(spec["story"]))
         for k, v in plans.items(): body = body.replace("{" + k + "}", f'<div class="mplanwrap">{v}</div>')
         body = (body + book_slot(lang)).replace("{base}", base)
