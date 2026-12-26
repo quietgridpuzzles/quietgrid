@@ -45,3 +45,4 @@
 - 2026-12-26: Pinterest CSV D (6 pins 17-19 Feb, tools/pins_manifest4.json, make_csv4.py)
 - 2026-12-26: murder pages list suspects in a shuffled order per case (scenes listed the killer first); checker ALL OK
 - 2026-12-26: merged PR #4 (IndexNow to Bing after deploy); home links large print hub + Dutch murder page; sitemap without fake lastmod. Pause on new pages (Google has indexed only the homepage)
+- 2026-12-26: swapped in rebuilt murder sample PDFs (suspects shuffled) from the column thread
