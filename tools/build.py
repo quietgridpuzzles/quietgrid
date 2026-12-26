@@ -1136,7 +1136,7 @@ def build_kids_hub():
          body, printable=False, h1="Printable Puzzles for Kids")
 
 def build_home(lib, today):
-    tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
+    tiles = [("Sudoku", "/sudoku/", "Easy, medium, hard and large print"), ("Large Print Puzzles", "/large-print-puzzles/", "Big type for seniors: sudoku, word search, logic"), ("Logic Grid Puzzles", "/logic-puzzles/", "Classic deduction puzzles with grids"),
              ("Mystery Whodunits", "/mystery-logic-puzzles/", "Logic puzzles with a culprit to name"), ("Word Search", "/word-search/", f'{len(lib["wordsearch"])} themes, plus large print'),
              ("Mazes for Kids", "/mazes/", "Easy to hard, with answer keys"), ("Futoshiki", "/futoshiki/", "Number logic with greater-than signs"),
              ("Murder Mystery Sudoku", "/murder-mystery-sudoku/", "Place the suspects, find the killer"), ("Daily Puzzles", "/daily/", "New sudoku, word search and maze every day"), ("Holiday Puzzles", "/holidays/", "Valentine's, Mother's Day, Easter and more"), ("Weekly Puzzle Pack", "/weekly/", "Eight mixed puzzles, new every Monday"), ("Puzzles for Kids", "/kids/", "Sudoku, logic, crosswords and mazes by age"), ("Word Ladders", "/word-ladders/", "Change one letter at a time"), ("Expert Sudoku", "/sudoku/expert/", "X-wings, swordfish and triples"), ("Nonograms", "/nonograms/", "Picture logic puzzles (picross)"), ("Cryptograms", "/cryptograms/", "Crack the code to reveal a quote"), ("Kakuro", "/kakuro/", "Number crosswords with sums")]
@@ -1147,7 +1147,8 @@ def build_home(lib, today):
         teaser = f'<section class="puzzle"><h2>Today\'s easy sudoku</h2>{sudoku_html(p, pid="home")}<details class="solution"><summary>Show answer</summary>{sudoku_sol_html(p)}</details><p class="noprint"><a href="{BASE}/daily/">See all of today\'s puzzles</a></p></section>'
     body = ("<p class=lead>Free printable puzzles for adults and kids: sudoku, logic grid puzzles, word searches, mazes and number logic. "
             "Every puzzle is original, prints on its own page, comes with the answer, and was checked by computer to have exactly one solution. No sign-up, no clutter.</p>"
-            f'<div class="cards">{cards}</div>' + teaser + sampler())
+            f'<div class="cards">{cards}</div>'
+            f'<p lang="nl">Nederlands: <a href="{BASE}/nl/moordpuzzels/" hreflang="nl">gratis moordpuzzels om te printen</a>, met plattegrond en oplossing.</p>' + teaser + sampler())
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}]
     page("/", f"Free Printable Puzzles with Answers | {NAME}", "Free printable sudoku, logic grid puzzles, word searches, mazes and futoshiki, with answers. Original puzzles, one per page, plus new daily puzzles.",
          body, printable=False, jsonld=ld, h1="Free Printable Puzzles")
@@ -1164,8 +1165,8 @@ def main():
     page("/about/", "About Quiet Grid Puzzles", "Who makes these free printable puzzles and how every puzzle is checked.", C.ABOUT.replace("{base}", BASE), printable=False)
     page("/privacy/", "Privacy Policy", "Privacy policy for Quiet Grid Puzzles: no cookies, no tracking.", C.PRIVACY, printable=False)
     write("404.html", open(os.path.join(OUT, "about", "index.html")).read().replace("About Quiet Grid Puzzles</h1>", "Page not found</h1><p>That page does not exist. Try the <a href=\"" + BASE + "/\">home page</a>.</p>"))
-    lastmod = datetime.date.today().isoformat()
-    sm = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{lastmod}</lastmod></url>" for p in PAGES)
+    # no <lastmod>: every build would stamp every page with today, and Google ignores dates it cannot trust
+    sm = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in PAGES)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(f"built {len(PAGES)} indexable pages")
