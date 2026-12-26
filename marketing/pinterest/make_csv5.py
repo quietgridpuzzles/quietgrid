@@ -10,7 +10,7 @@ Usage: python3 marketing/pinterest/make_csv5.py now                     -> E-1.c
 import csv, datetime, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from make_csv import SITE, BOARDS, KW
-IMG = "https://raw.githubusercontent.com/quietgridpuzzles/quietgrid/2148764a56585d67dbe8ecf579bf43686238924c/assets/pins/"
+IMG = "https://raw.githubusercontent.com/quietgridpuzzles/quietgrid/70b065edcc7f2089cc249e1010c7646537db87b2/assets/pins/"
 COLS = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"]
 # Product links. Leave empty until the product is on sale: rows without a link are left out.
 LIVE = {"moord_nl": "", "moord_be": "", "crumb": "", "logic3_us": "", "logic3_uk": ""}
