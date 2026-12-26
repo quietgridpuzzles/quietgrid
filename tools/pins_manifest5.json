@@ -1,0 +1,16 @@
+[
+{"path": "/murder-mystery-sudoku/", "slug": "murder-regatta-v5", "headline": "Murder at the Sailing Club", "sub": "Free murder mystery sudoku", "sel": "svg.mplan", "nth": 1, "theme": "navy"},
+{"path": "/murder-mystery-sudoku/", "slug": "murder-croquet-v5", "headline": "Murder on the Croquet Lawn", "sub": "Place seven people, find the killer", "sel": "svg.mplan", "nth": 4, "theme": "green"},
+{"path": "/murder-mystery-sudoku/", "slug": "murder-theatre-v5", "headline": "Like Sudoku, but with Suspects", "sub": "Six free floor-plan murder cases", "sel": "svg.mplan", "nth": 2, "theme": "rose"},
+{"path": "/murder-mystery-sudoku/harder/", "slug": "murder-train-v5", "headline": "Murder on the 6.15", "sub": "A harder case with seven people", "sel": "svg.mplan", "nth": 3, "theme": "teal"},
+{"path": "/murder-mystery-sudoku/harder/", "slug": "murder-ferry-v5", "headline": "Rough Crossing", "sub": "Can you solve this murder at sea?", "sel": "svg.mplan", "nth": 5, "theme": "navy"},
+{"path": "/guides/how-to-solve-murder-mystery-sudoku/", "slug": "murder-how-v5", "headline": "Solve a Murder in Five Steps", "sub": "A worked case, one clue at a time", "sel": "svg.mplan", "nth": 1, "theme": "plum", "foot": "Free step-by-step guide"},
+{"path": "/nl/moordpuzzels/", "slug": "moord-ronde-v5", "headline": "Gratis moordpuzzels", "sub": "Zes zaken om te printen", "sel": "svg.mplan", "nth": 0, "theme": "rose", "foot": "Gratis printen · met oplossingen"},
+{"path": "/nl/moordpuzzels/", "slug": "moord-kerst-v5", "headline": "Wie heeft het gedaan?", "sub": "Vind de dader op de plattegrond", "sel": "svg.mplan", "nth": 2, "theme": "navy", "foot": "Gratis printen · met oplossingen"},
+{"path": "/nl/moordpuzzels/", "slug": "moord-verhuis-v5", "headline": "Sudoku met verdachten", "sub": "Eén persoon per rij en per kolom", "sel": "svg.mplan", "nth": 3, "theme": "green", "foot": "Gratis printen · met oplossingen"},
+{"path": "/nl/moordpuzzels/moeilijk/", "slug": "moord-pakjes-v5", "headline": "Moeilijke moordpuzzels", "sub": "Zeven personen, één dader", "sel": "svg.mplan", "nth": 1, "theme": "plum", "foot": "Gratis printen · met oplossingen"},
+{"path": "/nl/moordpuzzels/moeilijk/", "slug": "moord-rondvaart-v5", "headline": "Moord op de rondvaart", "sub": "Een pittige zaak om te printen", "sel": "svg.mplan", "nth": 4, "theme": "teal", "foot": "Gratis printen · met oplossingen"},
+{"path": "/nl/moordpuzzels/zo-los-je-ze-op/", "slug": "moord-uitleg-v5", "headline": "Zo los je een moordpuzzel op", "sub": "Uitleg met een voorbeeldzaak", "sel": "svg.mplan", "nth": 1, "theme": "navy", "foot": "Gratis uitleg in vijf stappen"},
+{"path": "/mystery-logic-puzzles/", "slug": "mystery-violin-v5", "headline": "The Vanishing Violin", "sub": "A free whodunit logic puzzle", "sel": "table.lgrid", "nth": 1, "theme": "plum"},
+{"path": "/mystery-logic-puzzles/", "slug": "mystery-lighthouse-v5", "headline": "The Lighthouse Lantern", "sub": "Read the clues, find the culprit", "sel": "table.lgrid", "nth": 2, "theme": "teal"}
+]
