@@ -93,9 +93,9 @@ SHORT_RULES_NL = ('<section class="prose"><h2>De regels in het kort</h2><ul>'
 
 TEXT["EN2"] = dict(
   title="Harder Murder Mystery Sudoku: 6 More Free Printable Cases",
-  desc="Six harder murder mystery sudoku puzzles to print free: seven suspects, four rooms and longer chains of reasoning. Original floor-plan whodunits with full solutions.",
+  desc="Six harder murder mystery sudoku puzzles to print free: seven people, four rooms and longer chains of reasoning. Original floor-plan whodunits with full solutions.",
   h1="Harder Murder Mystery Sudoku: 6 More Cases", crumbs=[("Logic Puzzles", "/logic-puzzles/"), ("Murder Mystery Sudoku", "/murder-mystery-sudoku/")],
-  intro='<p class="lead">Six more floor-plan whodunits, all with seven suspects and four rooms. These cases have fewer clues that pin a person to one square, '
+  intro='<p class="lead">Six more floor-plan whodunits, all with seven people and four rooms. These cases have fewer clues that pin a person to one square, '
         'so you will need to combine clues about two people and keep track of rows and columns as you go. Every case still has exactly one solution and never needs a guess.</p>',
   rules=SHORT_RULES_EN,
   tips='<section class="prose"><h2>When you get stuck</h2><ul>'
