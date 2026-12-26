@@ -1,5 +1,5 @@
 """Render the static site into _site/ from data/library.json and data/daily/*.json."""
-import os, json, glob, html, shutil, datetime, re
+import base64, os, json, glob, html, shutil, datetime, re
 import content as C
 import guide_sudoku as GS, diagrams as DG
 
@@ -141,7 +141,18 @@ def logic_grid_html(p, marks=None):
     cats = p["cats"]; k = p["k"]; n = p["n"]
     cols = cats[1:]                      # column categories: 1..k-1
     rowcats = [cats[0]] + cats[:0:-1][:-1]  # 0, k-1, ..., 2
-    h = ['<table class="lgrid"><thead><tr><th class="corner" colspan="2"></th>']
+    key = ""
+    if marks is None and "sol" in p:   # answer key for the on-screen Check button, base64 so it isn't readable at a glance
+        bits = []
+        for ri, rc in enumerate(rowcats):
+            ncols = len(cols) if ri == 0 else (k - 1 - ri)
+            a = cats.index(rc)
+            for j in range(n):
+                for ci in range(ncols):
+                    b = cats.index(cols[ci])
+                    for jj in range(n): bits.append("1" if any(p["sol"][a][e] == j and p["sol"][b][e] == jj for e in range(n)) else "0")
+        key = ' data-key="' + base64.b64encode("".join(bits).encode()).decode() + '"'
+    h = [f'<table class="lgrid"{key}><thead><tr><th class="corner" colspan="2"></th>']
     for c in cols: h.append(f'<th class="cat" colspan="{n}">{E(c["label"])}</th>')
     h.append('</tr><tr><th class="corner" colspan="2"></th>')
     for ci, c in enumerate(cols):
@@ -178,7 +189,9 @@ def logic_html(p, num, mystery=False):
     ev = f'<p class="evidence"><strong>The evidence:</strong> {E(p["evidence"])} <strong>Who did it?</strong> ________________</p>' if mystery else ""
     ans = logic_sol_html(p) + (f'<p><strong>Culprit:</strong> {E(p["culprit"])}</p>' if mystery else "")
     return (f'<section class="puzzle"><h2>{num}{": " if isinstance(num, str) else ". "}{E(p["title"])} <span class="lvl">{p["level"].title()}</span></h2>'
-            f'<p class="intro">{E(p["intro"])}</p><div class="logicwrap"><ol class="clues">{clues}</ol>{logic_grid_html(p)}</div>{ev}'
+            f'<p class="intro">{E(p["intro"])}</p><div class="logicwrap"><ol class="clues">{clues}</ol>{logic_grid_html(p)}</div>'
+            '<p class="noprint lcheck" hidden><button type="button" onclick="qgCheckLogic(this)">Check my grid</button> <button type="button" class="ghost" onclick="qgClearLogic(this)">Clear</button> <span class="msg" aria-live="polite"></span></p>'
+            f'{ev}'
             f'<details class="solution"><summary>Show answer</summary>{ans}</details></section>')
 
 def ws_html(p, show=False, lp=False):

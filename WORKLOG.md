@@ -46,3 +46,4 @@
 - 2026-12-26: murder pages list suspects in a shuffled order per case (scenes listed the killer first); checker ALL OK
 - 2026-12-26: merged PR #4 (IndexNow to Bing after deploy); home links large print hub + Dutch murder page; sitemap without fake lastmod. Pause on new pages (Google has indexed only the homepage)
 - 2026-12-26: swapped in rebuilt murder sample PDFs (suspects shuffled) from the column thread
+- 2026-12-26: on-screen play: murder cases (place people, check, hint, saved progress, honest book line) + Check/Clear on every logic grid; FIXED mobile layout (nav forced 881px-wide pages on phones since 24 Dec) and puzzle overflow on 5 pages

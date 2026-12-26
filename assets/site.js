@@ -61,3 +61,49 @@ document.querySelectorAll('.fut input, table.sky input, table.mini input').forEa
 })();
 function qgCheckXw(btn){var box=btn.closest('.puzzle'),bad=0,empty=0;box.querySelectorAll('table.xw input').forEach(function(i){if(i.closest('details'))return;i.classList.remove('bad');if(!i.value){empty++;return}if(i.value.toUpperCase()!==i.dataset.a){bad++;i.classList.add('bad')}});btn.parentNode.querySelector('.msg').textContent=bad?bad+' wrong (shown in red).':empty?'So far so good! '+empty+' to go.':'Solved! Well done.'}
 document.querySelectorAll('table.xw input').forEach(function(i){i.addEventListener('input',function(){i.value=i.value.replace(/[^a-zA-Z]/g,'').slice(-1).toUpperCase();i.classList.remove('bad')})});
+(function(){
+ // Murder mystery sudoku: place people on the floor plan, check, hint. Progress is kept in localStorage only.
+ var NS='http://www.w3.org/2000/svg';
+ document.querySelectorAll('.mplay[data-sol]').forEach(function(box){
+  var sec=box.closest('.puzzle'),svg=sec.querySelector('.mgrid svg.mplan');if(!svg)return;
+  var n=+box.dataset.n,s=+box.dataset.s,m=+box.dataset.m,sol,M;
+  try{sol=JSON.parse(atob(box.dataset.sol));M=JSON.parse(box.dataset.msg)}catch(e){return}
+  var block={};(box.dataset.block||'').split(',').forEach(function(x){if(x!=='')block[x]=1});
+  var key='qg:'+location.pathname+':m:'+sec.id,place={},sel=null,layer=document.createElementNS(NS,'g');svg.appendChild(layer);
+  var msg=box.querySelector('.msg'),more=box.querySelector('.more'),chips=box.querySelectorAll('.chip');
+  try{place=JSON.parse(localStorage.getItem(key))||{}}catch(e){place={}}
+  function save(){try{localStorage.setItem(key,JSON.stringify(place))}catch(e){}}
+  function f(t,a,b){return t.replace(/\{0\}/g,a).replace(/\{1\}/g,b)}
+  function draw(bad){layer.textContent='';Object.keys(place).forEach(function(p){var r=place[p][0],c=place[p][1],x=m+c*s,y=m+r*s;
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','pp'+(bad&&bad[p]?' bad':'')+(p===sel?' sel':''));
+    var ci=document.createElementNS(NS,'circle');ci.setAttribute('cx',x+s/2);ci.setAttribute('cy',y+s/2+4);ci.setAttribute('r',s/2-6);
+    var t=document.createElementNS(NS,'text');t.setAttribute('x',x+s/2);t.setAttribute('y',y+s/2+8);t.setAttribute('class','pn');t.textContent=p;
+    if(p.length>6){t.setAttribute('textLength',s-14);t.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    g.appendChild(ci);g.appendChild(t);layer.appendChild(g)});
+   chips.forEach(function(ch){ch.classList.toggle('on',ch.dataset.p===sel);ch.classList.toggle('placed',!!place[ch.dataset.p])})}
+  function who(r,c){for(var p in place)if(place[p][0]===r&&place[p][1]===c)return p;return null}
+  chips.forEach(function(ch){ch.addEventListener('click',function(){sel=sel===ch.dataset.p?null:ch.dataset.p;draw()})});
+  svg.style.cursor='pointer';svg.style.touchAction='manipulation';
+  svg.addEventListener('click',function(e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse());
+   var c=Math.floor((q.x-m)/s),r=Math.floor((q.y-m)/s);if(r<0||c<0||r>=n||c>=n)return;var here=who(r,c);
+   if(here&&(!sel||here===sel)){delete place[here];sel=here;msg.textContent=''}
+   else if(sel){if(block[r*n+c]){msg.textContent=M.block;return}if(here)delete place[here];place[sel]=[r,c];
+    var nx=null;chips.forEach(function(ch){if(!nx&&!place[ch.dataset.p])nx=ch.dataset.p});sel=nx;msg.textContent=''}
+   else if(here){sel=here}
+   save();draw()});
+  box.addEventListener('click',function(e){var a=e.target.dataset&&e.target.dataset.act;if(!a)return;
+   if(a==='clear'){place={};sel=null;save();draw();msg.textContent='';more.hidden=true;return}
+   if(a==='hint'){var ps=Object.keys(sol.p),w=null;for(var i=0;i<chips.length;i++){var p=chips[i].dataset.p,ok=place[p]&&place[p][0]===sol.p[p][0]&&place[p][1]===sol.p[p][1];if(!ok&&p!==sol.v&&p!==sol.k){w=p;break}}
+    if(!w){for(var j=0;j<ps.length;j++){var p2=ps[j];if(!(place[p2]&&place[p2][0]===sol.p[p2][0]&&place[p2][1]===sol.p[p2][1])){w=p2;break}}}
+    if(!w)return;var h=who(sol.p[w][0],sol.p[w][1]);if(h)delete place[h];place[w]=sol.p[w];save();draw();msg.textContent=f(M.hinted,w,sol.p[w][0]+1).replace('{2}',sol.p[w][1]+1);return}
+   if(a==='check'){var bad={},nb=0,left=0;Object.keys(sol.p).forEach(function(p){if(!place[p]){left++;return}if(place[p][0]!==sol.p[p][0]||place[p][1]!==sol.p[p][1]){bad[p]=1;nb++}});
+    draw(bad);if(nb){msg.textContent=f(M.wrong,nb);more.hidden=true}else if(left){msg.textContent=f(M.good,left);more.hidden=true}else{msg.textContent=f(M.done,sol.k,sol.v);more.hidden=!more.innerHTML}}});
+  box.hidden=false;draw()});
+})();
+function qgLogicT(btn){return btn.closest('.puzzle').querySelector('table.lgrid[data-key]')}
+function qgCheckLogic(btn){var t=qgLogicT(btn),msg=btn.parentNode.querySelector('.msg');if(!t)return;var k=atob(t.dataset.key),bad=0,miss=0;
+ t.querySelectorAll('td.m').forEach(function(td,i){td.classList.remove('bad');var o=td.classList.contains('o'),x=td.classList.contains('x');
+  if((o&&k[i]!=='1')||(x&&k[i]!=='0')){bad++;td.classList.add('bad')}else if(k[i]==='1'&&!o)miss++});
+ msg.textContent=bad?bad+' mark'+(bad>1?'s are':' is')+' wrong (shown in red).':miss?'No mistakes so far. Keep going!':'Solved! Every match is right.'}
+function qgClearLogic(btn){var t=qgLogicT(btn);if(!t)return;t.querySelectorAll('td.m').forEach(function(td){td.classList.remove('x','o','bad');td.textContent=''});btn.parentNode.querySelector('.msg').textContent=''}
+document.querySelectorAll('p.lcheck').forEach(function(p){if(p.closest('.puzzle').querySelector('table.lgrid[data-key]'))p.hidden=false});

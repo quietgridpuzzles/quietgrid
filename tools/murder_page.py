@@ -1,4 +1,4 @@
-import random
+import random, base64, json
 """Floor-plan murder puzzles ("murder mystery sudoku"): English page and Dutch page.
 Cases come from data/murder.json (tools/make_murder.py); text from gen/murder_scenes.py."""
 import json, os, html
@@ -8,6 +8,17 @@ SOLID = {"tafel", "kast", "plant", "kachel", "koelkast", "tv", "kist", "boom", "
 BOOK = {"EN": None, "NL": None}
 # Paid printable pack slot (Payhip), same format. English pages only for now. None = nothing shown.
 PACK = {"EN": None, "NL": None}
+
+PLAY = dict(
+ EN=dict(title="Solve it on screen", how="Tap a name, then tap a square to put that person there. Tap the person again to take them off.",
+         check="Check", hint="Hint", clear="Start again", block="Nobody can stand on furniture like that.", wrong="{0} in the wrong place (shown in red).",
+         good="So far so good. {0} still to place.", done="Solved! {0} was alone with {1}, so {0} did it.", hinted="Hint: {0} goes in row {1}, column {2}.",
+         more='Enjoyed it? Our <a href="https://www.amazon.com/dp/B0HWFR3LLM">Logic Grid Puzzles for Adults</a> (paperback, by Elsie Gridwell) has 100 deduction puzzles of a different kind: grids rather than floor plans.'),
+ NL=dict(title="Los het op het scherm op", how="Tik op een naam en dan op een vakje om die persoon daar te zetten. Tik nog eens op de persoon om hem weg te halen.",
+         check="Controleer", hint="Hint", clear="Opnieuw", block="Op meubels zoals deze kan niemand staan.", wrong="{0} staat nog niet goed (in het rood).",
+         good="Tot nu toe goed. Nog {0} te plaatsen.", done="Opgelost! {0} was alleen met {1}, dus {0} heeft het gedaan.", hinted="Hint: {0} hoort in rij {1}, kolom {2}.",
+         more=""),
+)
 
 W = dict(
  EN=dict(obj={"tafel": "a table", "kast": "a cupboard", "plant": "a plant", "kachel": "a stove", "koelkast": "a fridge", "tv": "a television", "kist": "a crate", "boom": "a tree",
@@ -104,10 +115,30 @@ def case_html(case, spec, lang):
     lv = L["level"][case["level"]]
     return (f'<section class="puzzle murder" id="case-{case["id"]}"><h2>{L["case"]} {case["id"]}: {E(spec["title"])} <span class="lvl">({lv})</span></h2>'
             f'<p class="mplace">{E(spec["place"])}</p><p class="mstory">{E(spec["story"])}</p>'
-            f'<div class="mgrid"><div>{svg(case, spec, L)}</div><ol class="people">{"".join(people)}</ol></div>'
+            f'<div class="mgrid"><div>{svg(case, spec, L)}' + play_html(case, spec, lang) + f'</div><ol class="people">{"".join(people)}</ol></div>'
             f'<p class="mask"><strong>{E(L["ask"].format(vic))}</strong></p>'
+
             f'<details class="solution"><summary>{L["show"]}</summary><div class="mgrid"><div>{svg(case, spec, L, True)}</div>'
             f'<div><p><strong>{E(L["did"].format(case["killer"]))}</strong></p><p>{E(L["motive"])}: {E(spec["end"])}</p></div></div></details></section>')
+
+def play_html(case, spec, lang):
+    """On-screen play block. Hidden until site.js starts it, never printed. The answer is base64 so it isn't readable at a glance."""
+    P = PLAY[lang]; n = case["n"]
+    order = [p[0] for p in listed(case, spec, lang)]
+    sol = base64.b64encode(json.dumps({"p": {k: v for k, v in case["pos"].items()}, "k": case["killer"], "v": case["victim"]}).encode()).decode()
+    block = [r * n + c for r, c, k in case["objs"] if k in SOLID]
+    msgs = {k: P[k] for k in ("block", "wrong", "good", "done", "hinted")}
+    chips = "".join(f'<button type="button" class="chip" data-p="{E(x)}">{E(x)}</button>' for x in order)
+    more = PACK[lang] and _pack_line(PACK[lang]) or P["more"]
+    return (f'<div class="mplay noprint" hidden data-n="{n}" data-s="62" data-m="26" data-sol="{sol}" data-block="{",".join(map(str, block))}" data-msg="{E(json.dumps(msgs))}">'
+            f'<h3>{E(P["title"])}</h3><p class="how">{E(P["how"])}</p><div class="chips">{chips}</div>'
+            f'<p class="btns"><button type="button" class="btn" data-act="check">{E(P["check"])}</button> <button type="button" class="btn ghost" data-act="hint">{E(P["hint"])}</button> '
+            f'<button type="button" class="btn ghost" data-act="clear">{E(P["clear"])}</button></p><p class="msg" aria-live="polite"></p>'
+            f'<p class="more" hidden>{more}</p></div>')
+
+def _pack_line(b):
+    h, t, links = b
+    return f'{E(h)}: {t} ' + " ".join(f'<a href="{u}">{E(l)}</a>' for l, u in links)
 
 def book_slot(lang):
     out = ""
