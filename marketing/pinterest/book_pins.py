@@ -26,7 +26,7 @@ pin("book-logic1-cover", "#1F2A44", "#EDB54A", "Logic Grid Puzzles, Easy to Hard
 pin("book-logic2-page", "#5A1F2B", "#EDB54A", "Hard Logic Puzzles for Adults", "100 puzzles: 50 hard, 50 expert", AZ, "Logic Grid Puzzles, Volume 2", render(inside(2), 20, 200))
 pin("book-number-cover", "#2D1F3D", "#7FDCC0", "Love Sudoku? Try These Next", "50 futoshiki and 50 skyscrapers", AZ, BY, C("book4/v3/cover.pdf"))
 M, MB = "../murder-sudoku/moord-achter-de-dijk-omslag.pdf", "Paperback op Amazon"
-pin("book-moord-cover", "#7A1220", "#FFD98A", "In Stilwoude gebeurt nooit iets", "Behalve elke week een moord", MB, BY, C(M))
+pin("book-moord-cover", "#7A1220", "#FFD98A", "In Stilwoude gebeurt nooit iets", "Behalve elke week een moord", MB, "van Elsie Gridwell", C(M))
 pin("book-moord-zaak", "#7A1220", "#FFD98A", "Wie sloeg de voorzitter van de VvE neer?", "50 moordpuzzels met plattegrond", MB, "Moord achter de Dijk", render(inside("moord"), 7, 200))
 pin("book-moord-plan", "#1F3557", "#F3D27A", "Vind de dader met logica", "Zaak 7: de huisartsenpraktijk", MB, "Moord achter de Dijk", crop("moord", 13, (.5, .5, 8.0, 10.1)))
 pin("book-moord-cadeau", "#24575F", "#F3D27A", "Cadeau voor een puzzelliefhebber", "50 moordzaken om zelf op te lossen", MB, "Moord achter de Dijk", C(M))
