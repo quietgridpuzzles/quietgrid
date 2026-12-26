@@ -24,7 +24,7 @@ pin("book-cozy-cover", "#16324A", "#F2B94B", "A Puzzle Book for Cozy Mystery Fan
 pin("book-cozy-page", "#16324A", "#F2B94B", "Solve the Grid. Name the Culprit.", "100 gentle whodunits, no violence", AZ, "Cozy Mystery Logic Puzzles", render(inside(7), 41, 200))
 pin("book-logic1-cover", "#1F2A44", "#EDB54A", "Logic Grid Puzzles, Easy to Hard", "100 puzzles, a hint for every one", AZ, BY, C("book1/v2/cover.pdf"))
 pin("book-logic2-page", "#5A1F2B", "#EDB54A", "Hard Logic Puzzles for Adults", "100 puzzles: 50 hard, 50 expert", AZ, "Logic Grid Puzzles, Volume 2", render(inside(2), 20, 200))
-pin("book-number-cover", "#2D1F3D", "#7FDCC0", "Love Sudoku? Try These Next", "50 futoshiki and 50 skyscrapers", AZ, BY, C("book4/number-logic-cover.pdf"))
+pin("book-number-cover", "#2D1F3D", "#7FDCC0", "Love Sudoku? Try These Next", "50 futoshiki and 50 skyscrapers", AZ, BY, C("book4/v3/cover.pdf"))
 M, MB = "../murder-sudoku/moord-achter-de-dijk-omslag.pdf", "Paperback op Amazon"
 pin("book-moord-cover", "#7A1220", "#FFD98A", "In Stilwoude gebeurt nooit iets", "Behalve elke week een moord", MB, BY, C(M))
 pin("book-moord-zaak", "#7A1220", "#FFD98A", "Wie sloeg de voorzitter van de VvE neer?", "50 moordpuzzels met plattegrond", MB, "Moord achter de Dijk", render(inside("moord"), 7, 200))
