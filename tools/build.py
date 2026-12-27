@@ -1112,6 +1112,8 @@ def build_books():
     items = [
       ("Logic Grid Puzzles for Adults", "100 original logic grid puzzles from easy to hard, with a solving grid on every page and full answers.", [("Printable PDF, $4.99", PAY["logic1"]), ("Paperback, $9.99", AMZ["logic1"])]),
       ("Logic Grid Puzzles for Adults, Volume 2", "100 hard and expert logic grid puzzles for experienced solvers.", [("Printable PDF, $4.99", PAY["logic2"]), ("Paperback, $9.99", AMZ["logic2"])]),
+      ("Murder in Crumb Harbor", "30 printable murder mystery sudoku cases set in a small Maine town, easy to hard, with a solved practice case and every solution.", [("Printable PDF, $3.99", "https://payhip.com/b/N0RmW")]),
+      ("Moord achter de Dijk (in Dutch)", "50 murder mystery floor-plan puzzles in Dutch, set in the village of Stilwoude, with a worked practice case and all solutions.", [("Paperback on Amazon.nl, €14.99", "https://www.amazon.nl/dp/B0HXXP6DYX")]),
       ("Large Print Sudoku for Adults", "100 easy and medium sudoku, one extra-large grid per page.", [("Printable PDF, $3.99", PAY["sudoku"]), ("Paperback, $11.99", AMZ["sudoku"])]),
       ("Large Print Word Search for Adults", "100 themed word searches in big, bold letters, one per page.", [("Paperback, $12.99", AMZ["ws"])]),
       ("Number Logic Puzzles: Futoshiki and Skyscrapers", "50 futoshiki and 50 skyscraper puzzles with rules, tips and answers.", [("Printable PDF, $3.99", PAY["numlogic"])]),
@@ -1122,7 +1124,7 @@ def build_books():
             "Printable PDFs come in US Letter and A4 sizes, so you can print as many copies as you need for your family or classroom.</p>")
     body += '<div class="books">' + "".join(f'<div class="book"><h2>{E(t)}</h2><p>{E(d)}</p><p>' + "".join(f'<a class="btn" href="{u}">{E(l)}</a>' for l, u in ls) + "</p></div>" for t, d, ls in items) + "</div>"
     body += sampler() + f'<p>Run a newspaper, newsletter or community magazine? <a href="{PAY["column"]}">Download a free sample of our weekly puzzle column</a>.</p>'
-    page("/books/", "Puzzle Books and Printable Puzzle Packs", "Puzzle books and printable PDF packs from Quiet Grid Puzzles: logic grids, large print sudoku, word search, mazes for kids and number logic.", body, printable=False)
+    page("/books/", "Puzzle Books and Printable Puzzle Packs", "Puzzle books and printable PDF packs from Quiet Grid Puzzles: logic grids, murder mystery sudoku, large print sudoku, word search, mazes for kids and number logic.", body, printable=False)
 
 def build_kids_hub():
     def card(t, u, d): return f'<a class="card" href="{BASE}{u}"><strong>{E(t)}</strong><span>{E(d)}</span></a>'

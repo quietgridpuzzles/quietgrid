@@ -5,9 +5,13 @@ import json, os, html
 E = html.escape
 SOLID = {"tafel", "kast", "plant", "kachel", "koelkast", "tv", "kist", "boom", "wastafel", "kassa"}
 # Book link slot: set to (heading, text, [(label, url)]) once a book is on sale. None = nothing shown.
-BOOK = {"EN": None, "NL": None}
+BOOK = {"EN": None, "NL": ("Meer moordpuzzels? Er is een boek",
+    "<em>Moord achter de Dijk</em> (paperback, door Elsie Gridwell): 50 nieuwe moordzaken in het dorpje Stilwoude, van makkelijk tot moeilijk, met een oefenzaak die stap voor stap is uitgelegd en alle oplossingen achterin.",
+    [("Bekijk op Amazon.nl, €14,99", "https://www.amazon.nl/dp/B0HXXP6DYX")])}
 # Paid printable pack slot (Payhip), same format. English pages only for now. None = nothing shown.
-PACK = {"EN": None, "NL": None}
+PACK = {"EN": ("Want 30 more cases?",
+    "<em>Murder in Crumb Harbor</em>: 30 new printable murder mystery sudoku cases set in a small Maine town, easy (6 people) to hard (9 people), with a solved practice case and every solution. Instant PDF download, US Letter and A4.",
+    [("Get the PDF pack, $3.99", "https://payhip.com/b/N0RmW")]), "NL": None}
 
 PLAY = dict(
  EN=dict(title="Solve it on screen", how="Tap a name, then tap a square to put that person there. Tap the person again to take them off.",
@@ -129,7 +133,7 @@ def play_html(case, spec, lang):
     block = [r * n + c for r, c, k in case["objs"] if k in SOLID]
     msgs = {k: P[k] for k in ("block", "wrong", "good", "done", "hinted")}
     chips = "".join(f'<button type="button" class="chip" data-p="{E(x)}">{E(x)}</button>' for x in order)
-    more = PACK[lang] and _pack_line(PACK[lang]) or P["more"]
+    more = (PACK[lang] and _pack_line(PACK[lang])) or (BOOK[lang] and _pack_line(BOOK[lang])) or P["more"]
     return (f'<div class="mplay noprint" hidden data-n="{n}" data-s="62" data-m="26" data-sol="{sol}" data-block="{",".join(map(str, block))}" data-msg="{E(json.dumps(msgs))}">'
             f'<h3>{E(P["title"])}</h3><p class="how">{E(P["how"])}</p><div class="chips">{chips}</div>'
             f'<p class="btns"><button type="button" class="btn" data-act="check">{E(P["check"])}</button> <button type="button" class="btn ghost" data-act="hint">{E(P["hint"])}</button> '
