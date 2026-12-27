@@ -13,7 +13,7 @@ from make_csv import SITE, BOARDS, KW
 IMG = "https://raw.githubusercontent.com/quietgridpuzzles/quietgrid/70b065edcc7f2089cc249e1010c7646537db87b2/assets/pins/"
 COLS = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"]
 # Product links. Leave empty until the product is on sale: rows without a link are left out.
-LIVE = {"moord_nl": "", "moord_be": "", "crumb": "", "logic3_us": "", "logic3_uk": ""}
+LIVE = {"moord_nl": "https://www.amazon.nl/dp/B0HXXP6DYX", "moord_be": "https://www.amazon.com.be/dp/B0HXXP6DYX", "crumb": "https://payhip.com/b/N0RmW", "logic3_us": "", "logic3_uk": ""}
 DP = "https://www.amazon.com/dp/"
 L, B, NL = BOARDS["logic"], BOARDS["brain"], "Moordpuzzels en breinbrekers"
 MK = "murder mystery puzzle, murder sudoku, whodunit puzzle, logic puzzles for adults, printable brain games"
@@ -51,13 +51,11 @@ NOW = [
  ("book-logic2-page", "Hard Logic Puzzles for Adults: 100 Hard and Expert Grids (Book)", "Logic Grid Puzzles for Adults, Volume 2 by Elsie Gridwell: 50 hard and 50 expert puzzles with five people and four categories each. Hints for when you are stuck and full solutions at the back. Paperback, 8.5 x 11 inches.", DP + "B0HWFQGS1P", L, KW["logic"]),
  ("moord-verhuis-v5", "Sudoku met verdachten: gratis moordpuzzels om te printen", N, SITE + "/nl/moordpuzzels/", NL, NK),
 ]
-LAUNCH = [
+LAUNCH = [   # the two Crumb Harbor pins were uploaded on 27 Dec inside E-1 and E-2
  ("book-moord-cover", "Moord achter de Dijk: puzzelboek met 50 moordzaken", DK, "moord_nl", NL, NK),
- ("pack-crumb-cover", "Murder in Crumb Harbor: 30 Printable Murder Mystery Puzzles", CR, "crumb", L, MK),
  ("book-moord-zaak", "Wie sloeg de voorzitter van de VvE neer? Moordpuzzelboek", DK, "moord_be", NL, NK),
  ("book-logic3-cover", "Giant Logic Grid Puzzles for Adults: 60 Longer Puzzles (Book)", V3, "logic3_us", L, KW["logic"]),
  ("book-moord-plan", "Vind de dader met logica: Nederlands moordpuzzelboek", DK, "moord_nl", NL, NK),
- ("pack-crumb-sample", "Printable Murder Mystery Puzzles with Solutions (PDF, 30 Cases)", CR, "crumb", L, MK),
  ("book-logic3-clues", "Logic Puzzle Book with Big, Easy-to-Read Clues", V3, "logic3_uk", L, KW["logic"]),
  ("book-moord-cadeau", "Cadeau voor een puzzelliefhebber: Moord achter de Dijk", DK, "moord_nl", NL, NK),
 ]
