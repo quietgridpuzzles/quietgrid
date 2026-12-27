@@ -13,7 +13,7 @@ from make_csv import SITE, BOARDS, KW
 IMG = "https://raw.githubusercontent.com/quietgridpuzzles/quietgrid/70b065edcc7f2089cc249e1010c7646537db87b2/assets/pins/"
 COLS = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"]
 # Product links. Leave empty until the product is on sale: rows without a link are left out.
-LIVE = {"moord_nl": "", "moord_be": "", "crumb": "", "logic3_us": "", "logic3_uk": ""}
+LIVE = {"moord_nl": "", "moord_be": "", "crumb": "https://payhip.com/b/N0RmW", "logic3_us": "", "logic3_uk": ""}
 DP = "https://www.amazon.com/dp/"
 L, B, NL = BOARDS["logic"], BOARDS["brain"], "Moordpuzzels en breinbrekers"
 MK = "murder mystery puzzle, murder sudoku, whodunit puzzle, logic puzzles for adults, printable brain games"
