@@ -17,13 +17,21 @@ PAY = {k: "https://payhip.com/b/" + v for k, v in dict(sampler="QmsLw", bundle="
 # Live books link straight to their product page; books still in review fall back to the author search.
 AMAZON = "https://www.amazon.com/s?k=Elsie+Gridwell&i=stripbooks"
 AMZ = dict(logic1="https://www.amazon.com/dp/B0HWFR3LLM", logic2="https://www.amazon.com/dp/B0HWFQGS1P",
+           logic3="https://www.amazon.com/dp/B0HY4YKKD6", cozy="https://www.amazon.com/dp/B0HXS6TWTH", numlogic="https://www.amazon.com/dp/B0HXSV9CDW",
            sudoku="https://www.amazon.com/dp/B0HWLJRKNG", ws="https://www.amazon.com/dp/B0HWL7K88Z")
 
 PROMO = {
  "sudoku": ("Want 100 more?", "<em>Large Print Sudoku for Adults</em>: 100 easy and medium puzzles, one big grid per page, with answers.",
             [("Printable PDF, $3.99", PAY["sudoku"]), ("Paperback on Amazon, $11.99", AMZ["sudoku"])]),
- "logic": ("Love logic grids?", "<em>Logic Grid Puzzles for Adults</em>, Volumes 1 and 2: 200 original puzzles with solving grids and full answers.",
-           [("Vol. 1 printable PDF, $4.99", PAY["logic1"]), ("Vol. 2 printable PDF, $4.99", PAY["logic2"]), ("Vol. 1 paperback, $9.99", AMZ["logic1"]), ("Vol. 2 paperback, $9.99", AMZ["logic2"])]),
+ # Logic offers match the page's level, paperback first, so each page points at the one book that fits it.
+ "logic": ("Love logic grids?", "<em>Logic Grid Puzzles for Adults</em> by Elsie Gridwell: Volume 1 builds up from easy, Volume 2 has 100 hard and expert puzzles, and Volume 3 has 60 giant grids.",
+           [("Vol. 1, easy to hard, $9.99", AMZ["logic1"]), ("Vol. 2, hard and expert, $9.99", AMZ["logic2"]), ("Vol. 3, giant grids, $12.99", AMZ["logic3"])]),
+ "logic_easy": ("100 more, from easy to hard", "<em>Logic Grid Puzzles for Adults</em> by Elsie Gridwell starts with easy puzzles and builds up to hard ones. One puzzle per page with its own solving grid, plus hints and full answers.",
+           [("Paperback on Amazon, $9.99", AMZ["logic1"]), ("Printable PDF, $4.99", PAY["logic1"])]),
+ "logic_hard": ("Ready for 100 harder ones?", "<em>Logic Grid Puzzles for Adults, Volume 2</em> by Elsie Gridwell has 50 hard and 50 expert puzzles, all with five people and four categories. One puzzle per page with its own solving grid, plus hints and full answers.",
+           [("Vol. 2 paperback on Amazon, $9.99", AMZ["logic2"]), ("Vol. 2 printable PDF, $4.99", PAY["logic2"])]),
+ "logic_mystery": ("100 more cases to crack", "<em>Cozy Mystery Logic Puzzles</em> by Elsie Gridwell: 100 different whodunits in one village, from easy to hard. Every one ends with a culprit to name.",
+           [("Paperback on Amazon, $13.99", AMZ["cozy"])]),
  "ws": ("A whole book of these", "<em>Large Print Word Search for Adults</em>: 100 themed puzzles in big, bold letters, one per page, with answers.",
         [("Paperback on Amazon, $12.99", AMZ["ws"])]),
  "maze": ("100 mazes in one pack", "<em>Mazes for Kids Ages 6 to 9</em>: 100 mazes from easy to challenge, one per page, with answers. Print as many copies as you need.",
@@ -90,7 +98,7 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
 <header class="noprint"><div class="wrap"><a class="logo" href="{BASE}/"><span class="mark"></span>{NAME}</a><nav class="main">{nav}</nav></div></header>
 <main class="wrap">{bc}<h1>{E(h1 or title)}</h1>{tools}
 {with_strip(body)}
-<div class="printonly">{"Meer gratis puzzels" if nl else "More free puzzles and 100-puzzle books"}: quietgridpuzzles.github.io/quietgrid</div>
+<div class="printonly">{print_line(path, nl)}</div>
 </main>
 <footer class="noprint"><div class="wrap">
 <p><strong>{NAME}</strong>: free printable puzzles, checked by computer for exactly one solution.</p>
@@ -99,6 +107,16 @@ def page(path, title, desc, body, crumbs=None, noindex=False, printable=True, js
 </div></footer>
 <script src="{BASE}/assets/site.js"></script>
 </body></html>""")
+
+def print_line(path, nl=False):
+    """Last line of every printout. Logic pages name the matching book, because a printed page has no buttons."""
+    url = "quietgridpuzzles.github.io/quietgrid"
+    if nl: return f"Meer gratis puzzels: {url}"
+    book = {"/logic-puzzles/": "Logic Grid Puzzles for Adults", "/logic-puzzles/easy/": "Logic Grid Puzzles for Adults",
+            "/logic-puzzles/medium/": "Logic Grid Puzzles for Adults, Volume 2", "/logic-puzzles/hard/": "Logic Grid Puzzles for Adults, Volume 2",
+            "/mystery-logic-puzzles/": "Cozy Mystery Logic Puzzles"}.get(path)
+    if book: return f"100 more puzzles like these: <em>{book}</em> by Elsie Gridwell, on Amazon. Free puzzles: {url}"
+    return f"More free puzzles and 100-puzzle books: {url}"
 
 def with_strip(body):
     """Repeat the page's product offer as a one-line strip right after the first puzzle,
@@ -110,8 +128,14 @@ def with_strip(body):
     strip = f'<aside class="strip noprint"><strong>{m.group(1)}</strong> {m.group(2)}</aside>'
     return body[:cut + 10] + strip + body[cut + 10:]
 
+COVER = {"logic_easy": ("logic1", "Logic Grid Puzzles for Adults"), "logic_hard": ("logic2", "Logic Grid Puzzles for Adults, Volume 2"),
+         "logic_mystery": ("cozy", "Cozy Mystery Logic Puzzles")}
+
 def promo(key):
     h, t, links = PROMO[key]
+    if key in COVER:
+        img, alt = COVER[key]
+        t = f'<img class="cover" src="{BASE}/assets/books/{img}.jpg" width="120" height="155" loading="lazy" alt="Cover of {alt}">' + t
     btns = "".join(f'<a class="btn" href="{u}">{E(l)}</a>' for l, u in links)
     return f'<aside class="promo noprint"><h2>{E(h)}</h2><p>{t}</p><p>{btns}</p></aside>'
 
@@ -687,7 +711,7 @@ def build_party():
            "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}, "datePublished": "2026-12-18"}
     page("/guides/mystery-puzzle-party/", "How to Host a Mystery Puzzle Party (Free Printable Whodunits)",
          "Host a murder-mystery style puzzle party with free printable whodunit logic puzzles: what you need, choosing cases, running rounds, scoring and variations.",
-         C.PARTY.replace("{base}", BASE) + promo("logic"), crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Host a Mystery Puzzle Party")
+         C.PARTY.replace("{base}", BASE) + promo("logic_mystery"), crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Host a Mystery Puzzle Party")
 
 def build_fut_guide():
     ex = json.load(open(os.path.join(ROOT, "data", "fut_example.json")))
@@ -878,12 +902,12 @@ def build_logic(lib):
     for lv, (title, desc, intro) in C.LOGIC_LEVEL.items():
         secs = "".join(logic_html(p, i+1) for i, p in enumerate(lib["logic"][lv]))
         others = " · ".join(f'<a href="{BASE}/logic-puzzles/{o}/">{o.title()}</a>' for o in lib["logic"] if o != lv)
-        page(f"/logic-puzzles/{lv}/", title, desc, intro + secs + f'<p class="noprint">More logic puzzles: {others} · <a href="{BASE}/mystery-logic-puzzles/">Mystery whodunits</a></p>' + promo("logic"),
+        page(f"/logic-puzzles/{lv}/", title, desc, intro + secs + f'<p class="noprint">More logic puzzles: {others} · <a href="{BASE}/mystery-logic-puzzles/">Mystery whodunits</a></p>' + promo({"easy": "logic_easy"}.get(lv, "logic_hard")),
              crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1=title.replace(" with Answers", ""))
     title, desc, intro = C.MYSTERY
     secs = "".join(logic_html(p, i+1, mystery=True) for i, p in enumerate(lib["mystery"]))
     intro += f'<p>Hosting a game night? See <a href="{BASE}/guides/mystery-puzzle-party/">how to run a mystery puzzle party</a> with these cases.</p>'
-    page("/mystery-logic-puzzles/", title, desc, intro + secs + C.LOGIC_TIPS + promo("logic"), crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Printable Mystery Logic Puzzles")
+    page("/mystery-logic-puzzles/", title, desc, intro + secs + C.LOGIC_TIPS + promo("logic_mystery"), crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Printable Mystery Logic Puzzles")
 
 def build_lp_hub():
     data = json.load(open(os.path.join(ROOT, "data", "lp_logic.json")))
@@ -1110,13 +1134,15 @@ def build_daily():
 
 def build_books():
     items = [
-      ("Logic Grid Puzzles for Adults", "100 original logic grid puzzles from easy to hard, with a solving grid on every page and full answers.", [("Printable PDF, $4.99", PAY["logic1"]), ("Paperback, $9.99", AMZ["logic1"])]),
-      ("Logic Grid Puzzles for Adults, Volume 2", "100 hard and expert logic grid puzzles for experienced solvers.", [("Printable PDF, $4.99", PAY["logic2"]), ("Paperback, $9.99", AMZ["logic2"])]),
+      ("Logic Grid Puzzles for Adults", "100 original logic grid puzzles from easy to hard, with a solving grid on every page, hints and full answers.", [("Printable PDF, $4.99", PAY["logic1"]), ("Paperback, $9.99", AMZ["logic1"])]),
+      ("Logic Grid Puzzles for Adults, Volume 2", "50 hard and 50 expert logic grid puzzles, all with five people and four categories, with hints and full answers.", [("Printable PDF, $4.99", PAY["logic2"]), ("Paperback, $9.99", AMZ["logic2"])]),
+      ("Logic Grid Puzzles for Adults, Volume 3", "60 giant logic grids from hard to master level, each with its own story: clues on the left page, grid on the right, with hints and full answers.", [("Paperback, $12.99", AMZ["logic3"])]),
+      ("Cozy Mystery Logic Puzzles", "100 different village whodunits, from easy to hard. Every one ends with a culprit to name.", [("Paperback, $13.99", AMZ["cozy"])]),
       ("Murder in Crumb Harbor", "30 printable murder mystery sudoku cases set in a small Maine town, easy to hard, with a solved practice case and every solution.", [("Printable PDF, $3.99", "https://payhip.com/b/N0RmW")]),
       ("Moord achter de Dijk (in Dutch)", "50 murder mystery floor-plan puzzles in Dutch, set in the village of Stilwoude, with a worked practice case and all solutions.", [("Paperback on Amazon.nl, €14.99", "https://www.amazon.nl/dp/B0HXXP6DYX")]),
       ("Large Print Sudoku for Adults", "100 easy and medium sudoku, one extra-large grid per page.", [("Printable PDF, $3.99", PAY["sudoku"]), ("Paperback, $11.99", AMZ["sudoku"])]),
       ("Large Print Word Search for Adults", "100 themed word searches in big, bold letters, one per page.", [("Paperback, $12.99", AMZ["ws"])]),
-      ("Number Logic Puzzles: Futoshiki and Skyscrapers", "50 futoshiki and 50 skyscraper puzzles with rules, tips and answers.", [("Printable PDF, $3.99", PAY["numlogic"])]),
+      ("Number Logic Puzzles: Futoshiki and Skyscrapers", "50 futoshiki and 50 skyscraper puzzles with rules, tips and answers.", [("Printable PDF, $3.99", PAY["numlogic"]), ("Paperback, $10.99", AMZ["numlogic"])]),
       ("Mazes for Kids Ages 6 to 9", "100 mazes from easy to challenge, one per page, with answers.", [("Printable PDF, $3.99", PAY["mazes"])]),
       ("The Complete Printable Bundle", "Every printable pack in one download, at a discount.", [("Get the bundle, $14.99", PAY["bundle"])]),
     ]
