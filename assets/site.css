@@ -37,6 +37,8 @@ details.solution summary{cursor:pointer;color:var(--teal2);font-family:system-ui
 .printonly{display:none}
 .promo.soft{background:#fdf6e8;border-color:#efdcb3}
 .promo h2{margin-top:.8em}
+.promo .cover{float:left;width:120px;height:auto;margin:4px 16px 10px 0;border:1px solid #c9dcd9;border-radius:4px}
+.promo::after{content:"";display:block;clear:both}
 .small{font-size:.85rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;color:var(--muted);font-size:.92rem}
 .date{font-family:system-ui,sans-serif;color:var(--muted)}
