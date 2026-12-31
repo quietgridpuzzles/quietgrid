@@ -48,3 +48,4 @@
 - 2026-12-26: swapped in rebuilt murder sample PDFs (suspects shuffled) from the column thread
 - 2026-12-26: on-screen play: murder cases (place people, check, hint, saved progress, honest book line) + Check/Clear on every logic grid; FIXED mobile layout (nav forced 881px-wide pages on phones since 24 Dec) and puzzle overflow on 5 pages
 - 2026-12-27: linked Murder in Crumb Harbor (Payhip N0RmW) on EN murder pages + Moord achter de Dijk (amazon.nl B0HXXP6DYX) on NL pages, solve lines and /books/
+- 2026-12-31: merged PR 9 (free 10-puzzle PDF); /logic-puzzles/ gets free PDF block + 3 new puzzles (data/hub_logic.json, tools/make_hub_logic.py), 'Free PDF' in title; PDF linked from easy page + logic guide

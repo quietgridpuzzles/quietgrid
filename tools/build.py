@@ -605,6 +605,7 @@ def build_logic_guide(lib):
 """ + promo("logic")
     art = {"@context": "https://schema.org", "@type": "Article", "headline": "How to Solve Logic Grid Puzzles: A Step-by-Step Worked Example",
            "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}, "datePublished": "2026-12-14"}
+    body += f'<p class="noprint">Ready to practise? <a href="{BASE}/downloads/free-logic-grid-puzzles.pdf" download>Download 10 free logic grid puzzles as a PDF</a>, easy to hard, with answers.</p>'
     page("/guides/how-to-solve-logic-grid-puzzles/", "How to Solve Logic Grid Puzzles: Step-by-Step Worked Example",
          "Learn to solve logic grid puzzles with a full worked example, grid diagrams at every step, and an explanation of every type of clue: comparisons, either/or and more.",
          body, crumbs=[("Guides", "/guides/")], printable=False, jsonld=[art], h1="How to Solve Logic Grid Puzzles")
@@ -891,18 +892,25 @@ def build_kids_logic():
          "Free printable logic puzzles for kids aged 7 and up: eight easy logic grids with three children, short clues, a how-to and answers. Great for class and home.",
          body, crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1="Logic Puzzles for Kids")
 
+FREE_PDF = f"""<aside class="freepdf noprint"><h2>Free PDF: 10 logic grid puzzles with answers</h2>
+<p>3 easy, 4 medium and 3 hard puzzles, plus one giant five-category grid from <em>Logic Grid Puzzles for Adults, Volume 3</em>. 15 pages, US Letter (prints fine on A4), a how-to page and all the answers at the back. No sign-up, no email.</p>
+<p><a class="btn" href="{BASE}/downloads/free-logic-grid-puzzles.pdf" download>Download the free PDF</a></p></aside>"""
+
 def build_logic(lib):
     cards = "".join(f'<a class="card" href="{BASE}/logic-puzzles/{lv}/"><strong>{lv.title()} logic puzzles</strong><span>{len(lib["logic"][lv])} free puzzles</span></a>' for lv in lib["logic"])
     cards += f'<a class="card" href="{BASE}/mystery-logic-puzzles/"><strong>Mystery whodunits</strong><span>{len(lib["mystery"])} free puzzles</span></a>'
     cards += f'<a class="card" href="{BASE}/murder-mystery-sudoku/"><strong>Murder mystery sudoku</strong><span>Floor-plan whodunits</span></a>'
     cards += f'<a class="card" href="{BASE}/logic-puzzles/kids/"><strong>Logic puzzles for kids</strong><span>8 starter puzzles, ages 7+</span></a>'
-    body = C.LOGIC_HUB + f'<div class="cards noprint">{cards}</div>' + logic_html(lib["logic"]["easy"][0], 1) + C.LOGIC_TIPS + f'<p>Want to see it done? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> solves the puzzle above with a diagram at every step.</p>' + promo("logic") + sampler()
-    page("/logic-puzzles/", "Printable Logic Puzzles for Adults: Free Logic Grids with Answers", "Free printable logic grid puzzles for adults (and a kids section), easy to hard, with solving grids and full answers. Original puzzles, no sign-up.",
+    hub = json.load(open(os.path.join(ROOT, "data", "hub_logic.json")))
+    secs = "".join(logic_html(p, f"Free logic puzzle {i+1}") for i, p in enumerate(hub))
+    body = C.LOGIC_HUB + FREE_PDF + f'<div class="cards noprint">{cards}</div>' + '<h2>Three puzzles to start with</h2><p>One easy, one medium and one hard puzzle. Each prints on its own page with the answer on a separate page.</p>' + secs + C.LOGIC_TIPS + f'<p>Want to see it done? Our <a href="{BASE}/guides/how-to-solve-logic-grid-puzzles/">step-by-step logic puzzle guide</a> solves an easy puzzle with a diagram at every step.</p>' + promo("logic") + sampler()
+    page("/logic-puzzles/", "Printable Logic Puzzles for Adults: Free PDF with Answers", "Free printable logic grid puzzles for adults: a free PDF of 10 puzzles with answers, plus easy, medium and hard grids to print. Original puzzles, no sign-up.",
          body, h1="Printable Logic Puzzles for Adults")
     for lv, (title, desc, intro) in C.LOGIC_LEVEL.items():
         secs = "".join(logic_html(p, i+1) for i, p in enumerate(lib["logic"][lv]))
         others = " · ".join(f'<a href="{BASE}/logic-puzzles/{o}/">{o.title()}</a>' for o in lib["logic"] if o != lv)
-        page(f"/logic-puzzles/{lv}/", title, desc, intro + secs + f'<p class="noprint">More logic puzzles: {others} · <a href="{BASE}/mystery-logic-puzzles/">Mystery whodunits</a></p>' + promo({"easy": "logic_easy"}.get(lv, "logic_hard")),
+        pdf = f'<p class="noprint freeline">Want them all in one file? <a href="{BASE}/downloads/free-logic-grid-puzzles.pdf" download>Download 10 free logic grid puzzles as a PDF</a> (with answers, no sign-up).</p>' if lv == "easy" else ""
+        page(f"/logic-puzzles/{lv}/", title, desc, intro + pdf + secs + f'<p class="noprint">More logic puzzles: {others} · <a href="{BASE}/mystery-logic-puzzles/">Mystery whodunits</a></p>' + promo({"easy": "logic_easy"}.get(lv, "logic_hard")),
              crumbs=[("Logic Puzzles", "/logic-puzzles/")], h1=title.replace(" with Answers", ""))
     title, desc, intro = C.MYSTERY
     secs = "".join(logic_html(p, i+1, mystery=True) for i, p in enumerate(lib["mystery"]))

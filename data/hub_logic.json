@@ -1,0 +1,237 @@
+[
+{
+"title": "The Book Club",
+"intro": "Four friends each chose one month's book for their book club. Use the clues to match each friend to their book length and hosting month.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Alice",
+"Clara",
+"Elena",
+"Mila"
+]
+},
+{
+"label": "Pages",
+"items": [
+"200 pp",
+"250 pp",
+"300 pp",
+"350 pp"
+]
+},
+{
+"label": "Month",
+"items": [
+"April",
+"February",
+"January",
+"March"
+]
+}
+],
+"clues": [
+"The friend whose book had 300 pages hosted in January.",
+"Elena chose a book with 350 pages.",
+"Mila chose a book 100 pages longer than Alice.",
+"The friend whose book had 250 pages is either the January host or the February host.",
+"The January host chose a longer book than the April host."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+0,
+1,
+3,
+2
+],
+[
+0,
+1,
+3,
+2
+]
+],
+"n": 4,
+"k": 3,
+"rounds": 4,
+"level": "easy"
+},
+{
+"title": "The Charity Bake Sale",
+"intro": "Four volunteers ran stalls at the church bake sale. Use the clues to match each volunteer to their takings, bake and charity.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Dev",
+"Kira",
+"Leo",
+"Sam"
+]
+},
+{
+"label": "Takings",
+"items": [
+"\u00a320",
+"\u00a330",
+"\u00a340",
+"\u00a350"
+]
+},
+{
+"label": "Bake",
+"items": [
+"brownies",
+"flapjacks",
+"lemon cake",
+"scones"
+]
+},
+{
+"label": "Charity",
+"items": [
+"the animal shelter",
+"the food bank",
+"the hospice",
+"the lifeboats"
+]
+}
+],
+"clues": [
+"Sam took \u00a320 more than the volunteer raising money for the hospice.",
+"Sam took \u00a330 more than Leo.",
+"The volunteer who took \u00a350 raised money for the lifeboats.",
+"Of the volunteer who took \u00a330 and the volunteer who took \u00a340, one baked the flapjacks and the other baked the scones.",
+"Of the volunteer who baked the scones and the volunteer who baked the brownies, one raised money for the hospice and the other raised money for the food bank.",
+"Of the volunteer who baked the scones and the volunteer who baked the brownies, one is Dev and the other is Leo."
+],
+"sol": [
+[
+0,
+1,
+2,
+3
+],
+[
+1,
+2,
+0,
+3
+],
+[
+3,
+1,
+0,
+2
+],
+[
+2,
+0,
+1,
+3
+]
+],
+"n": 4,
+"k": 4,
+"rounds": 4,
+"level": "medium"
+},
+{
+"title": "Allotment Harvest",
+"intro": "Five neighbours share an allotment. Use the clues to match each neighbour to their plot, crop and harvest weight.",
+"cats": [
+{
+"label": "Name",
+"items": [
+"Clara",
+"Dev",
+"Leo",
+"Victor",
+"Yusuf"
+]
+},
+{
+"label": "Plot",
+"items": [
+"plot A",
+"plot B",
+"plot C",
+"plot D",
+"plot E"
+]
+},
+{
+"label": "Crop",
+"items": [
+"beetroot",
+"carrots",
+"kale",
+"leeks",
+"onions"
+]
+},
+{
+"label": "Harvest",
+"items": [
+"4 kg",
+"6 kg",
+"8 kg",
+"10 kg",
+"12 kg"
+]
+}
+],
+"clues": [
+"The neighbour on plot E harvested 4 kg.",
+"Of the beetroot grower and the leek grower, one is Dev and the other is Leo.",
+"The beetroot grower harvested 2 kg more than Victor.",
+"Of the neighbour on plot C and the neighbour on plot D, one harvested 8 kg and the other harvested 12 kg.",
+"The neighbour on plot C harvested 8 kg.",
+"The carrot grower harvested 4 kg more than Yusuf.",
+"Dev harvested 4 kg more than the onion grower.",
+"Dev works plot C.",
+"The neighbour on plot A harvested 6 kg more than Clara."
+],
+"sol": [
+[
+0,
+1,
+2,
+3,
+4
+],
+[
+4,
+2,
+3,
+0,
+1
+],
+[
+4,
+3,
+0,
+1,
+2
+],
+[
+0,
+2,
+4,
+3,
+1
+]
+],
+"n": 5,
+"k": 4,
+"rounds": 6,
+"level": "hard"
+}
+]
