@@ -1,0 +1,909 @@
+[
+ {
+  "title": "Pottery Class",
+  "intro": "Four students each finished a piece in pottery class. Match each student to the hours spent on the piece and the glaze.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Clara",
+     "Greta",
+     "Kira",
+     "Mila"
+    ]
+   },
+   {
+    "label": "Hours",
+    "items": [
+     "3 hours",
+     "4 hours",
+     "5 hours",
+     "6 hours"
+    ]
+   },
+   {
+    "label": "Glaze",
+    "items": [
+     "ash",
+     "black",
+     "celadon",
+     "rust"
+    ]
+   }
+  ],
+  "clues": [
+   "Kira spent longer than the student who used rust glaze.",
+   "The student who used black glaze spent 1 hour longer than Greta.",
+   "Greta spent 2 hours longer than Clara.",
+   "The student who spent 4 hours did not use celadon glaze.",
+   "Clara used ash glaze."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    2,
+    3,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    3
+   ]
+  ],
+  "n": 4,
+  "k": 3,
+  "rounds": 5,
+  "level": "easy"
+ },
+ {
+  "title": "Dog Show",
+  "intro": "Four owners showed their dogs at the county fair. Match each owner to the breed of the dog and its final place.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Greta",
+     "Hugo",
+     "Victor",
+     "Wren"
+    ]
+   },
+   {
+    "label": "Breed",
+    "items": [
+     "beagle",
+     "collie",
+     "dachshund",
+     "poodle"
+    ]
+   },
+   {
+    "label": "Place",
+    "items": [
+     "1st",
+     "2nd",
+     "3rd",
+     "4th"
+    ]
+   }
+  ],
+  "clues": [
+   "Greta finished behind Hugo.",
+   "The collie owner finished behind the dachshund owner.",
+   "The beagle owner finished behind the poodle owner.",
+   "Wren does not own the dachshund.",
+   "Hugo finished 2 places behind Wren.",
+   "The dachshund owner did not finish 2nd."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    0,
+    3
+   ],
+   [
+    3,
+    2,
+    1,
+    0
+   ]
+  ],
+  "n": 4,
+  "k": 3,
+  "rounds": 5,
+  "level": "easy"
+ },
+ {
+  "title": "Morning Train",
+  "intro": "Four commuters caught the same morning train. Match each commuter to their stop and their train car. Car 1 is at the front of the train.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Bruno",
+     "Felix",
+     "Hugo",
+     "Uma"
+    ]
+   },
+   {
+    "label": "Stop",
+    "items": [
+     "Ashford",
+     "Brook Lane",
+     "Elm Park",
+     "Fairview"
+    ]
+   },
+   {
+    "label": "Car",
+    "items": [
+     "car 1",
+     "car 2",
+     "car 3",
+     "car 4"
+    ]
+   }
+  ],
+  "clues": [
+   "Uma is either the commuter in car 4 or the commuter going to Fairview.",
+   "Felix gets off at Elm Park.",
+   "The commuter in car 4 is either Uma or the commuter going to Elm Park.",
+   "The commuter going to Brook Lane sat 2 cars farther back than Uma.",
+   "Bruno sat farther back than Hugo."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    0,
+    3
+   ],
+   [
+    2,
+    3,
+    1,
+    0
+   ]
+  ],
+  "n": 4,
+  "k": 3,
+  "rounds": 4,
+  "level": "easy"
+ },
+ {
+  "title": "Knitting Circle",
+  "intro": "Four knitters each finished a project this month. Match each knitter to the project, the yarn color and the number of balls of yarn.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Felix",
+     "Priya",
+     "Uma",
+     "Zoe"
+    ]
+   },
+   {
+    "label": "Project",
+    "items": [
+     "blanket",
+     "hat",
+     "scarf",
+     "socks"
+    ]
+   },
+   {
+    "label": "Yarn",
+    "items": [
+     "gray",
+     "navy",
+     "plum",
+     "rose"
+    ]
+   },
+   {
+    "label": "Balls",
+    "items": [
+     "2 balls",
+     "3 balls",
+     "4 balls",
+     "5 balls"
+    ]
+   }
+  ],
+  "clues": [
+   "Uma is either the knitter who used 2 balls or the knitter using gray yarn.",
+   "The knitter who used 4 balls did not use plum yarn.",
+   "The knitter who used 2 balls is either the knitter using rose yarn or the knitter using gray yarn.",
+   "Priya did not use 3 balls.",
+   "Of Zoe and Priya, one used navy yarn and the other used plum yarn.",
+   "Uma made the socks.",
+   "The knitter using plum yarn used more yarn than the knitter who made the blanket.",
+   "The knitter who made the blanket used 1 more ball than Felix.",
+   "Of the knitter who used 3 balls and the knitter who used 2 balls, one made the hat and the other made the blanket."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3,
+    0
+   ],
+   [
+    3,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    3,
+    2,
+    1
+   ]
+  ],
+  "n": 4,
+  "k": 4,
+  "rounds": 7,
+  "level": "medium"
+ },
+ {
+  "title": "Weekend Hikers",
+  "intro": "Four hikers each walked a different trail last weekend. Match each hiker to the animal they saw, the trail and the distance.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Elena",
+     "Tara",
+     "Victor",
+     "Zoe"
+    ]
+   },
+   {
+    "label": "Spotted",
+    "items": [
+     "a fox",
+     "a hawk",
+     "a heron",
+     "an owl"
+    ]
+   },
+   {
+    "label": "Trail",
+    "items": [
+     "Falls Walk",
+     "Heath Way",
+     "Lakeshore",
+     "Pine Loop"
+    ]
+   },
+   {
+    "label": "Distance",
+    "items": [
+     "6 miles",
+     "8 miles",
+     "10 miles",
+     "12 miles"
+    ]
+   }
+  ],
+  "clues": [
+   "The hiker who saw a heron is either Tara or the hiker on Lakeshore.",
+   "Zoe walked farther than Elena.",
+   "Tara walked farther than the hiker on Pine Loop.",
+   "Elena walked Lakeshore.",
+   "The hiker who saw a hawk walked 6 miles farther than the hiker on Heath Way.",
+   "Of the hiker who saw a fox and the hiker who saw a heron, one walked Pine Loop and the other walked Lakeshore."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    2,
+    1,
+    3,
+    0
+   ],
+   [
+    2,
+    0,
+    1,
+    3
+   ],
+   [
+    1,
+    3,
+    0,
+    2
+   ]
+  ],
+  "n": 4,
+  "k": 4,
+  "rounds": 4,
+  "level": "medium"
+ },
+ {
+  "title": "Food Truck Festival",
+  "intro": "Four food trucks lined up at the summer festival. Match each owner to the truck color, the dish and the number of meals sold.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Greta",
+     "Jonas",
+     "Tara",
+     "Wren"
+    ]
+   },
+   {
+    "label": "Truck",
+    "items": [
+     "purple",
+     "red",
+     "teal",
+     "white"
+    ]
+   },
+   {
+    "label": "Dish",
+    "items": [
+     "burgers",
+     "dumplings",
+     "falafel",
+     "tacos"
+    ]
+   },
+   {
+    "label": "Meals",
+    "items": [
+     "80",
+     "90",
+     "100",
+     "110"
+    ]
+   }
+  ],
+  "clues": [
+   "Jonas sold 110 meals.",
+   "Greta sold more meals than the burger seller.",
+   "Tara sold more meals than the dumpling seller.",
+   "The burger seller does not run the purple truck.",
+   "The dumpling seller is either the owner of the white truck or the owner who sold 110 meals.",
+   "The owner of the teal truck sold 20 more meals than Wren.",
+   "Of the owner who sold 110 meals and the owner who sold 80 meals, one sold burgers and the other sold falafel."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    3,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    3,
+    0
+   ],
+   [
+    1,
+    3,
+    2,
+    0
+   ]
+  ],
+  "n": 4,
+  "k": 4,
+  "rounds": 6,
+  "level": "medium"
+ },
+ {
+  "title": "Book Club Picks",
+  "intro": "Four friends each chose one book for their book club this year. Match each friend to the month they hosted, the kind of book and the snack they brought.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Bruno",
+     "Jonas",
+     "Priya",
+     "Tara"
+    ]
+   },
+   {
+    "label": "Month",
+    "items": [
+     "January",
+     "February",
+     "March",
+     "April"
+    ]
+   },
+   {
+    "label": "Genre",
+    "items": [
+     "fantasy",
+     "romance",
+     "sci-fi",
+     "travel"
+    ]
+   },
+   {
+    "label": "Snack",
+    "items": [
+     "brownies",
+     "olives",
+     "popcorn",
+     "scones"
+    ]
+   }
+  ],
+  "clues": [
+   "Bruno did not pick a romance book.",
+   "Bruno brought olives.",
+   "The reader who brought scones did not host in April.",
+   "The reader who brought olives did not host in April.",
+   "Jonas did not bring brownies.",
+   "The reader who brought brownies hosted 1 month later than Priya.",
+   "Tara did not host in March.",
+   "The romance fan hosted later than Tara.",
+   "The sci-fi fan hosted 2 months later than the travel fan."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    2,
+    3,
+    0,
+    1
+   ],
+   [
+    2,
+    1,
+    3,
+    0
+   ],
+   [
+    1,
+    2,
+    3,
+    0
+   ]
+  ],
+  "n": 4,
+  "k": 4,
+  "rounds": 6,
+  "level": "medium"
+ },
+ {
+  "title": "Quiz Night",
+  "intro": "Five team captains played at quiz night. Match each captain to their score, their best round and their team.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Elena",
+     "Oscar",
+     "Quinn",
+     "Victor",
+     "Yusuf"
+    ]
+   },
+   {
+    "label": "Score",
+    "items": [
+     "40",
+     "42",
+     "44",
+     "46",
+     "48"
+    ]
+   },
+   {
+    "label": "Round",
+    "items": [
+     "film",
+     "geography",
+     "music",
+     "science",
+     "sports"
+    ]
+   },
+   {
+    "label": "Team",
+    "items": [
+     "Brainstormers",
+     "Know-Alls",
+     "Pundits",
+     "Quizzards",
+     "Smarties"
+    ]
+   }
+  ],
+  "clues": [
+   "The captain who did best in science scored 4 more points than the captain who did best in geography.",
+   "The captain of the Brainstormers scored 2 more points than the captain of the Quizzards.",
+   "Oscar scored more than the captain who did best in music.",
+   "The captain of the Quizzards is either the captain who did best in geography or the captain who did best in film.",
+   "Victor scored 6 more points than Elena.",
+   "The captain of the Quizzards scored 2 more points than Quinn.",
+   "Yusuf scored 2 more points than Victor.",
+   "Elena is either the captain who did best in film or the captain of the Know-Alls.",
+   "Yusuf scored 2 more points than the captain who did best in science.",
+   "The captain who scored 48 is the captain of the Pundits."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    0,
+    2,
+    1,
+    3,
+    4
+   ],
+   [
+    2,
+    0,
+    1,
+    3,
+    4
+   ],
+   [
+    1,
+    3,
+    4,
+    0,
+    2
+   ]
+  ],
+  "n": 5,
+  "k": 4,
+  "rounds": 6,
+  "level": "hard"
+ },
+ {
+  "title": "Music Lessons",
+  "intro": "Five adults signed up for music lessons, each on a different weekday. Match each student to their lesson day, instrument and teacher.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Clara",
+     "Elena",
+     "Kira",
+     "Uma",
+     "Yusuf"
+    ]
+   },
+   {
+    "label": "Day",
+    "items": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ]
+   },
+   {
+    "label": "Instrument",
+    "items": [
+     "cello",
+     "drums",
+     "flute",
+     "guitar",
+     "piano"
+    ]
+   },
+   {
+    "label": "Teacher",
+    "items": [
+     "Mr. Holt",
+     "Mr. Ivanov",
+     "Ms. Okafor",
+     "Ms. Park",
+     "Ms. Reyes"
+    ]
+   }
+  ],
+  "clues": [
+   "The student taught by Mr. Ivanov has lessons 1 day later in the week than the student taught by Ms. Park.",
+   "Of Yusuf and Elena, one learns the drums and the other learns the guitar.",
+   "The student taught by Ms. Park is either the cello student or Clara.",
+   "The cello student has lessons 1 day later in the week than the piano student.",
+   "Kira does not have lessons on Friday.",
+   "Of Uma and Clara, one is taught by Ms. Park and the other is taught by Ms. Reyes.",
+   "Elena is either the student taught by Ms. Reyes or the drums student.",
+   "The guitar student has lessons on Tuesday.",
+   "The cello student is either the Thursday student or Elena.",
+   "Kira has lessons 3 days later in the week than the student taught by Mr. Holt."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    2,
+    0,
+    3,
+    4,
+    1
+   ],
+   [
+    4,
+    1,
+    0,
+    2,
+    3
+   ],
+   [
+    3,
+    0,
+    1,
+    4,
+    2
+   ]
+  ],
+  "n": 5,
+  "k": 4,
+  "rounds": 7,
+  "level": "hard"
+ },
+ {
+  "title": "Lighthouse Keepers",
+  "intro": "Five keepers once looked after lighthouses along the coast. Match each keeper to the color of the tower, the years served and the lighthouse.",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Jonas",
+     "Kira",
+     "Mila",
+     "Yusuf",
+     "Zoe"
+    ]
+   },
+   {
+    "label": "Color",
+    "items": [
+     "all-white",
+     "black and white",
+     "green",
+     "red and white",
+     "yellow"
+    ]
+   },
+   {
+    "label": "Years",
+    "items": [
+     "8 years",
+     "10 years",
+     "12 years",
+     "14 years",
+     "16 years"
+    ]
+   },
+   {
+    "label": "Lighthouse",
+    "items": [
+     "Black Rock",
+     "Gull Point",
+     "North Spit",
+     "Seal Bay",
+     "Storm Head"
+    ]
+   }
+  ],
+  "clues": [
+   "Of the keeper of the black and white tower and the keeper of the all-white tower, one is Zoe and the other is Yusuf.",
+   "The keeper of the yellow tower is either the keeper who served 12 years or the keeper who served 10 years.",
+   "Mila served 4 years longer than the keeper of the all-white tower.",
+   "Yusuf served 2 years longer than Mila.",
+   "Of Kira and Zoe, one kept Black Rock and the other kept Gull Point.",
+   "Jonas served 12 years.",
+   "Yusuf is either the keeper of Seal Bay or the keeper of the yellow tower.",
+   "The keeper who served 10 years is either the keeper of Seal Bay or the keeper of Black Rock.",
+   "Jonas is either the keeper of Storm Head or the keeper of the all-white tower.",
+   "Jonas served longer than the keeper of the green tower."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    4,
+    2,
+    3,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    3,
+    4,
+    1
+   ],
+   [
+    4,
+    1,
+    2,
+    3,
+    0
+   ]
+  ],
+  "n": 5,
+  "k": 4,
+  "rounds": 4,
+  "level": "hard"
+ },
+ {
+  "title": "Tuesday Dance Class",
+  "intro": "On Tuesdays the furniture in the community center is pushed aside for dancing. Five beginners each fell in love with a different dance. Match each person to their dance, dance partner, shoe color and number of lessons.",
+  "n": 5,
+  "k": 5,
+  "level": "HARD",
+  "cats": [
+   {
+    "label": "Name",
+    "items": [
+     "Conrad",
+     "Julia",
+     "Kevin",
+     "Laura",
+     "Yuri"
+    ]
+   },
+   {
+    "label": "Dance",
+    "items": [
+     "jive",
+     "rumba",
+     "salsa",
+     "tango",
+     "waltz"
+    ]
+   },
+   {
+    "label": "Partner",
+    "items": [
+     "brother",
+     "daughter",
+     "husband",
+     "neighbor",
+     "sister-in-law"
+    ]
+   },
+   {
+    "label": "Shoes",
+    "items": [
+     "black",
+     "gold",
+     "pink",
+     "silver",
+     "white"
+    ]
+   },
+   {
+    "label": "Lessons",
+    "items": [
+     "3",
+     "5",
+     "7",
+     "9",
+     "11"
+    ]
+   }
+  ],
+  "clues": [
+   "The salsa dancer took 9 lessons.",
+   "Of the dancer who took 11 lessons and the dancer who took 5 lessons, one wore pink shoes and the other wore white shoes.",
+   "Of the dancer who brought a daughter and the dancer who brought a husband, one prefers the waltz and the other prefers the jive.",
+   "The dancer who brought a husband took 8 more lessons than Conrad.",
+   "Kevin prefers the jive.",
+   "Neither Kevin nor the dancer who took 3 lessons wore black shoes.",
+   "Of the dancer who brought a brother and the dancer who brought a sister-in-law, one took 9 lessons and the other took 3 lessons.",
+   "The tango dancer, the dancer in the gold shoes and the dancer who took 5 lessons are three different people.",
+   "Julia took 11 lessons.",
+   "The dancer in the pink shoes is either Laura or the rumba dancer.",
+   "The dancer who brought a sister-in-law took more lessons than the jive dancer.",
+   "Laura did not dance with a neighbor."
+  ],
+  "sol": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    3,
+    4,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    4,
+    3
+   ],
+   [
+    3,
+    4,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    4,
+    2,
+    3,
+    1
+   ]
+  ],
+  "rounds": 6
+ }
+]
