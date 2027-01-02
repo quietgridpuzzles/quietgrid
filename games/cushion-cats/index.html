@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Cushion Cats</title>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#ffe3cc;color:#5a3d4a;
+ font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+ -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;z-index:2;
+ padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));pointer-events:none}
+#hud .grow{flex:1;min-width:0;text-align:center}
+#lvl{font-weight:900;font-size:20px;color:#6b3f55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lvlsub{font-size:14px;font-weight:700;color:#9a6a7e;white-space:nowrap}
+.btn{pointer-events:auto;border:0;cursor:pointer;color:#6b3f55;background:#fff;border-radius:999px;
+ font:inherit;font-weight:800;font-size:16px;height:44px;min-width:44px;padding:0 14px;
+ box-shadow:0 4px 0 #f0c4cf,0 6px 12px rgba(120,60,80,.18);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #f0c4cf}
+.btn.big{height:54px;font-size:20px;padding:0 26px;border-radius:18px}
+.btn.go{background:#ff8fa3;color:#fff;box-shadow:0 4px 0 #d8607a,0 6px 12px rgba(120,60,80,.2)}.btn.go:active{box-shadow:0 1px 0 #d8607a}
+.btn.alt{background:#6fb8ef;color:#fff;box-shadow:0 4px 0 #4489c7,0 6px 12px rgba(120,60,80,.2)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.icon{font-size:20px;padding:0}
+#tip{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 58px);transform:translateX(-50%);color:#6b3f55;font-weight:700;z-index:2;
+ background:#fff;box-shadow:0 6px 14px rgba(120,60,80,.25);padding:9px 16px;border-radius:14px;
+ font-size:16px;text-align:center;max-width:92%;pointer-events:none;transition:opacity .4s;opacity:0}
+.panel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(90,50,70,.45);z-index:5}
+.panel.on{display:flex}
+.card{background:#fff8f2;color:#6b3f55;border:4px solid #fff;border-radius:24px;padding:22px 24px;text-align:center;
+ max-width:min(440px,94vw);max-height:94vh;overflow:auto;box-shadow:0 12px 40px rgba(90,40,60,.35)}
+.card h2{font-size:28px;margin-bottom:6px}
+.card p{opacity:.85;margin:6px 0 14px;font-size:16px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stars{font-size:46px;letter-spacing:6px;margin:4px 0;color:#ead9de}
+.stars .on{color:#ffc52e;text-shadow:0 3px 0 #e59a12}
+#menu .card{max-width:min(600px,96vw);width:100%}
+#title{font-size:44px;font-weight:900;color:#ff7f98;text-shadow:0 3px 0 #c9566f;line-height:1.05}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+.tab{pointer-events:auto;border:2px solid transparent;border-radius:999px;padding:6px 12px;cursor:pointer;
+ background:#fbe6ea;color:#6b3f55;font:inherit;font-size:14px;font-weight:700}
+.tab.sel{border-color:#ff8fa3;background:#fff}.tab.locked{opacity:.45}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 14px}
+.lv{height:52px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:18px;cursor:pointer;background:#ffb3c1;color:#fff;line-height:1.1;box-shadow:0 4px 0 #e08397}
+.lv small{display:block;font-size:11px;color:#fff3a8;letter-spacing:1px}
+.lv.locked{background:#efe3e6;color:#c9b3ba;box-shadow:0 4px 0 #dfcdd2;cursor:default}
+.best{font-weight:800;color:#4489c7}
+#coverTitle{display:none}
+#busy{position:absolute;inset:0;display:none;z-index:9;background:rgba(0,0,0,.3)}#busy.on{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+ <button class="btn icon" id="bMenu" aria-label="Menu">&#9776;</button>
+ <div class="grow"><div id="lvl"></div><div id="lvlsub"></div></div>
+ <button class="btn icon" id="bRestart" aria-label="Restart">&#10227;</button>
+ <button class="btn icon" id="bSound" aria-label="Sound">&#128266;</button>
+</div>
+<div id="tip"></div>
+<div class="panel" id="menu"><div class="card">
+ <div id="title">Cushion Cats</div>
+ <p>Fit the cushions, fill a row or column, and wake every sleepy cat.</p>
+ <div class="row"><button class="btn alt big" id="bClassic">Endless</button></div>
+ <div class="best" id="bestTxt"></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="grid" id="grid"></div>
+ <div class="row"><button class="btn go big" id="bPlay">Play</button></div>
+</div></div>
+<div class="panel" id="dlg"><div class="card">
+ <h2 id="dlgT"></h2>
+ <div class="stars" id="dlgStars"></div>
+ <p id="dlgP"></p>
+ <div class="row" id="dlgRow"></div>
+</div></div>
+<div id="busy"></div>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
